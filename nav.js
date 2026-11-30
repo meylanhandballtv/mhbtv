@@ -9,7 +9,7 @@
       </a>
       <ul class="topbar-nav" id="mainNav">
         <li><a href="index.html" ${currentPage==='index.html'?'class="active"':''}>Accueil</a></li>
-        <li><a href="accreditations.html" ${currentPage==='accreditations.html'?'class="active"':''}>Accréditations</a></li>
+        <li><a href="registre-accreditations.html" ${currentPage==='registre-accreditations.html'?'class="active"':''}>Accréditations</a></li>
         <li><a href="equipe.html" ${currentPage==='equipe.html'?'class="active"':''}>L'Équipe</a></li>
         <li><a href="classement.html" ${currentPage==='classement.html'?'class="active"':''}>Classement</a></li>
         <li><a href="documentation.html" ${currentPage==='documentation.html'?'class="active"':''}>Documentation</a></li>

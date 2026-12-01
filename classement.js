@@ -8,17 +8,17 @@
 const PERIODES = {
   // 2026-2027 (en cours)
   jan: {
-    maj: "22 novembre 2026",
+    maj: "01 décembre 2026",
     membres: [
-      { prenom: "Manu",    nom: "", score: 665 },
+      { prenom: "Manu",    nom: "", score: 795 },
       { prenom: "Marie",   nom: "", score: 615 },
-      { prenom: "Xavier",  nom: "", score: 480 },
-      { prenom: "Nicolas", nom: "", score: 405 },
+      { prenom: "Nicolas", nom: "", score: 605 },
+      { prenom: "Xavier",  nom: "", score: 580 },
       { prenom: "Enzo",    nom: "", score: 275 },
-      { prenom: "Tanguy",  nom: "", score: 180 },
+      { prenom: "Tanguy",  nom: "", score: 270 },
       { prenom: "Tim",     nom: "", score: 165 },
+      { prenom: "Elisa",   nom: "", score: 120 },
       { prenom: "Ennio",   nom: "", score: 115 },
-      { prenom: "Elisa",   nom: "", score: 50 },
       { prenom: "Yoan",    nom: "", score: 45 },
       { prenom: "Younes",  nom: "", score: 40 },
       { prenom: "Kylian",  nom: "", score: 35 },

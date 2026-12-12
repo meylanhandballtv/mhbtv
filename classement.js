@@ -8,13 +8,13 @@
 const PERIODES = {
   // 2026-2027 (en cours)
   jan: {
-    maj: "01 décembre 2026",
+    maj: "12 décembre 2026",
     membres: [
       { prenom: "Manu",    nom: "", score: 795 },
-      { prenom: "Marie",   nom: "", score: 615 },
+      { prenom: "Marie",   nom: "", score: 785 },
+      { prenom: "Xavier",  nom: "", score: 750 },
       { prenom: "Nicolas", nom: "", score: 605 },
-      { prenom: "Xavier",  nom: "", score: 580 },
-      { prenom: "Enzo",    nom: "", score: 275 },
+      { prenom: "Enzo",    nom: "", score: 445 },
       { prenom: "Tanguy",  nom: "", score: 270 },
       { prenom: "Tim",     nom: "", score: 165 },
       { prenom: "Elisa",   nom: "", score: 120 },

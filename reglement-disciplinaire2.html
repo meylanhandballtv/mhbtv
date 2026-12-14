@@ -6,69 +6,54 @@
   <title>Règlement Disciplinaire — Département Inspection générale | Meylan Handball TV</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .doc-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem; }
-    .doc-meta span { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 1rem; }
-    .doc-meta span strong { color: var(--gold); }
-
-    .doc-body { margin: 0 auto; }
-    .doc-body-wide { margin: 0 auto; }
-
-    .doc-titre { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; letter-spacing: 0.06em; color: var(--red); margin-top: 3.5rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
-    .doc-titre:first-of-type { margin-top: 0; }
-
-    .doc-article { margin-bottom: 2rem; }
-    .doc-article h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
-    .doc-article h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; color: var(--muted); margin-top: 1.25rem; margin-bottom: 0.5rem; }
-    .doc-article h5 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); margin-top: 1.75rem; margin-bottom: 0.6rem; }
-    .doc-article p { font-size: 0.92rem; line-height: 1.75; color: var(--muted); margin-bottom: 0.9rem; }
-    .doc-article ul { margin: 0 0 0.9rem 1.4rem; padding: 0; }
-    .doc-article li { font-size: 0.92rem; line-height: 1.75; color: var(--muted); margin-bottom: 0.4rem; }
-    .doc-article strong { color: var(--white); }
-
-    /* Petits tableaux (rôles, décisions...) */
-    .doc-table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem 0; border: 1px solid var(--border); border-radius: 8px; }
-    .doc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    .doc-table th { background: rgba(232,0,29,0.08); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.72rem; text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
-    .doc-table td { padding: 0.75rem 1rem; color: var(--muted); line-height: 1.6; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .doc-table tr:last-child td { border-bottom: none; }
-    .doc-table td strong, .doc-table td.doc-td-label { color: var(--white); font-weight: 600; }
-
-    /* Barème disciplinaire — table dense */
-    .doc-annexe-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0 2.5rem 0; }
-    .doc-annexe-legend-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.25rem; }
-    .doc-annexe-legend-item h5 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.4rem; }
-    .doc-annexe-legend-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 0; }
-
-    .doc-cat-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.05em; color: var(--white); margin-top: 2.5rem; margin-bottom: 0.25rem; }
-    .doc-cat-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1.5rem; margin-bottom: 0.75rem; }
-
-    .bareme-table-wrap { overflow-x: auto; margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 8px; }
-    .bareme-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.78rem; }
-    .bareme-table th { background: rgba(232,0,29,0.08); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.02em; text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    .bareme-table td { padding: 0.65rem 0.9rem; color: var(--muted); line-height: 1.5; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .bareme-table td:first-child { color: var(--white); font-weight: 500; min-width: 220px; }
-    .bareme-table tr:last-child td { border-bottom: none; }
-    .bareme-table tr:hover td { background: rgba(255,255,255,0.02); }
-
-    .doc-example { background: rgba(240,180,41,0.07); border: 1px solid rgba(240,180,41,0.2); border-left: 4px solid var(--gold); border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; }
-    .doc-example p { font-size: 0.85rem; color: var(--muted); margin-bottom: 0; }
-    .doc-example p strong { color: var(--gold); }
-
-    .doc-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 0 auto 2.5rem auto; }
-
-    .doc-back { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s; }
-    .doc-back:hover { color: var(--red); }
-
-    .doc-closing { margin: 3rem auto 0 auto; padding: 1.75rem 2rem; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 6px; }
-    .doc-closing p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
-
-    .doc-notes { margin-top: 1rem; }
-    .doc-notes li { margin-bottom: 0.9rem; }
-    .doc-notes li strong { color: var(--white); }
-
-    @media (max-width: 700px) {
-      .doc-annexe-legend { grid-template-columns: 1fr; }
-    }
+.doc-meta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.5rem}
+.doc-meta span{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:.4rem 1rem}
+.doc-meta span strong{color:var(--gold)}
+.doc-body{margin:0 auto}
+.doc-preamble{margin:0 auto 3rem auto;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:6px;padding:1.75rem 2rem}
+.doc-preamble h4{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.doc-preamble p{font-size:.88rem;line-height:1.75;color:var(--muted);margin-bottom:.9rem}
+.doc-preamble p:last-child{margin-bottom:0}
+.doc-titre{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.06em;color:var(--red);margin-top:3.5rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.doc-titre:first-of-type{margin-top:0}
+.doc-article{margin-bottom:2rem}
+.doc-article h3{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.doc-article h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--muted);margin-top:1.25rem;margin-bottom:.5rem}
+.doc-article h5{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;color:var(--muted);margin-top:1rem;margin-bottom:.4rem;opacity:.85}
+.doc-article p{font-size:.92rem;line-height:1.75;color:var(--muted);margin-bottom:.9rem}
+.doc-article ul,.doc-article ol{margin:0 0 .9rem 1.4rem;padding:0}
+.doc-article li{font-size:.92rem;line-height:1.75;color:var(--muted);margin-bottom:.4rem}
+.doc-article strong{color:var(--white)}
+.doc-table-wrap{overflow-x:auto;margin:1rem 0 1.5rem 0;border:1px solid var(--border);border-radius:8px}
+.doc-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.doc-table th{background:rgba(232,0,29,.08);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+.doc-table td{padding:.75rem 1rem;color:var(--muted);line-height:1.6;border-bottom:1px solid var(--border);vertical-align:top}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table td.doc-td-label{color:var(--white);font-weight:600}
+.grade-cards{display:flex;flex-direction:column;gap:1.25rem;margin:1rem 0 1.5rem 0}
+.grade-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.grade-card-header{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.5rem;background:linear-gradient(135deg,rgba(232,0,29,.12),rgba(232,0,29,.02));border-bottom:1px solid var(--border)}
+.grade-badge{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.05em;color:var(--white);background:var(--red);border-radius:6px;padding:.3rem .75rem;flex-shrink:0}
+.grade-card-header h4{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin:0}
+.grade-card-body{padding:1.25rem 1.5rem}
+.grade-card-body p{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:.9rem}
+.grade-card-body p:last-child{margin-bottom:0}
+.priority-level{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.priority-level h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.75rem}
+.priority-level ul{margin:0 0 0 1.4rem;padding:0}
+.priority-level li{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:.4rem}
+.priority-level p{font-size:.88rem;color:var(--muted);line-height:1.7;margin:.75rem 0 0 0}
+.incident-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:6px;padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.incident-card h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.incident-card p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:.75rem}
+.incident-card p:last-child{margin-bottom:0}
+.incident-card ul{margin:0 0 .75rem 1.4rem;padding:0}
+.incident-card li{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:.35rem}
+.doc-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin:0 auto 2.5rem auto}
+.doc-back{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:color .2s}
+.doc-back:hover{color:var(--red)}
+.doc-closing{margin:3rem auto 0 auto;padding:1.75rem 2rem;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:6px}
+.doc-closing p{font-size:.88rem;color:var(--muted);line-height:1.7}
   </style>
 </head>
 <body>
@@ -80,382 +65,163 @@
       <div class="hero-content">
         <div class="hero-eyebrow">Document officiel</div>
         <h1>Règlement <em>Disciplinaire</em></h1>
-        <p class="hero-sub">Département Inspection générale de l'ICR : procédure disciplinaire et barème des manquements applicables aux membres de Meylan Handball TV.</p>
+        <p class="hero-sub">Département de l'Inspection générale de l'ICR : devoirs des membres, niveaux de gravité et procédure applicables aux membres de Meylan Handball TV.</p>
       </div>
     </div>
+
     <section class="section">
       <div class="doc-toolbar">
         <a href="statuts.html" class="doc-back">← Retour aux statuts &amp; règlements</a>
       </div>
+
       <div class="doc-meta">
-        <span>Version du <strong>2 octobre 2026</strong></span>
-        <span>20 articles</span>
-        <span>Annexe : barème des manquements</span>
+        <span>Version du <strong>13 décembre 2026</strong></span>
+        <span>10 articles</span>
+        <span>5 titres</span>
       </div>
+
       <div class="doc-body">
+
 <div class="doc-titre">Titre I — Le Département de l'Inspection générale</div>
 <div class="doc-article">
-  <h3>Article 1 — Création et mission</h3>
-  <p><strong>Le Département de l'Inspection générale</strong> est l'organe par lequel l'ICR exerce son pouvoir disciplinaire et veille au respect des statuts et règlements de Meylan Handball TV.</p>
-  <p>Le Département reçoit les signalements, fait enquêter, prononce les sanctions et conduit des missions de contrôle. Les autres compétences de l'ICR, notamment la planification et l'accréditation, ne relèvent pas du Département de l'Inspection générale.</p>
+<h3>Article 1 — Mission</h3>
+<p>Le Département de l'Inspection générale (« le Département ») est l'organe par lequel l'ICR veille au respect des statuts et règlements de MHBTV. Il reçoit les signalements, enquête, décide des suites et prononce les mesures. Il peut aussi mener des contrôles (inspections de retransmission, audits du matériel et des accès) et des actions de prévention.</p>
 </div>
 <div class="doc-article">
-  <h3>Article 2 — Composition et suppléance</h3>
-  <p>Le Département de l'Inspection générale est composé de 3 membres :</p>
-  <ul>
-    <li>le chef de département de l'Inspection générale, qui <strong>préside</strong> ;</li>
-    <li>les <strong>2 chefs de département de l'ICR</strong> (Inspection générale ; Gestion et Planification des Diffusions ; Officiels de Retransmission), membres de droit pour la durée de leur mandat ;</li>
-    <li><strong>Un membre de la Coordination générale</strong></li>
-  </ul>
-  <p>Un chef de département absent, empêché ou déporté est remplacé par son adjoint pour l'affaire concernée. Le membre de la Coordination générale absent, empêché ou déporté est remplacé par un autre membre de celle-ci désigné par la Coordination générale. Le BIG ne siège valablement qu'à trois membres et décide à la majorité.</p><p>La perte de la qualité de chef de département ou de membre de la Coordination générale met fin de plein droit à la fonction au BIG.</p>
+<h3>Article 2 — Composition et impartialité</h3>
+<p>Le Département est composé de 3 membres : le chef du département de l'Inspection générale, qui préside, le chef d'un autre département de l'ICR, désigné pour chaque affaire à tour de rôle, et un membre de la Coordination générale désigné par elle. Il décide à la majorité. Un chef de département absent ou déporté est remplacé par son adjoint ; le membre de la Coordination générale absent ou déporté est remplacé par l'autre membre de celle-ci.</p>
+<p>Le Département ne reçoit d'instruction de personne dans le traitement d'une affaire, y compris de la Coordination générale, et ses membres sont tenus à la confidentialité. Un membre concerné par une affaire (lien personnel ou hiérarchique, partie, témoin, décision à l'origine des faits) se déporte sans délai. La personne mise en cause peut demander la récusation d'un membre par écrit motivé, et les deux autres membres tranchent. Les membres du Département peuvent eux-mêmes être poursuivis, auquel cas ils sont remplacés pour l'affaire.</p>
+</div>
+<div class="doc-titre">Titre II — Devoirs et gravité</div>
+<div class="doc-article">
+<h3>Article 3 — Les quatre devoirs</h3>
+<p>Tout membre de MHBTV, y compris au sein des instances, respecte quatre devoirs :</p>
+<ul>
+<li><strong>Engagement</strong> : être présent, ponctuel et fiable, et prévenir en cas d'empêchement.</li>
+<li><strong>Professionnalisme</strong> : respecter les consignes, le conducteur, les accréditations et la qualité du direct, et prendre soin du matériel et des ressources du collectif.</li>
+<li><strong>Loyauté et confidentialité</strong> : défendre l'image du collectif, ne pas parler en son nom sans mandat, protéger les données internes et personnelles, respecter les droits de diffusion.</li>
+<li><strong>Respect</strong> : respecter chaque membre, sans discrimination ni harcèlement, ainsi que l'Inspection générale et les décisions des instances.</li>
+</ul>
+<p>Constitue un manquement tout comportement contraire à l'un de ces devoirs, aux statuts, aux règlements ou aux décisions des instances.</p>
 </div>
 <div class="doc-article">
-  <h3>Article 3 — Indépendance et déport</h3>
-  <p>Dans le traitement d'une affaire, l'Inspection générale ne reçoit aucune instruction, ni de l'ICR dans ses autres attributions, ni de la Coordination générale. Ses membres sont tenus à la confidentialité des dossiers.</p>
-  <p>Tout membre du Département en situation de conflit d'intérêts (lien familial, amical ou hiérarchique, litige personnel, qualité de partie, de témoin ou de personne mise en cause, décision de planification ou d'accréditation prise par lui et à l'origine de l'affaire) se déporte sans délai et est remplacé selon l'article 2. La personne mise en cause peut demander la récusation d'un membre par écrit motivé ; les deux autres membres tranchent. Un membre déporté ne participe à aucun acte relatif à l'affaire.</p>
+<h3>Article 4 — Trois niveaux de gravité</h3>
+<p>Le Département qualifie chaque manquement selon son impact réel sur les personnes, les retransmissions et le collectif. Les exemples suivants sont indicatifs et non limitatifs.</p>
+<ul>
+<li><strong>Niveau 1, léger</strong> : retard isolé, absence prévenue tardivement, oubli de gilet, consigne ou conducteur non respecté, remarque déplacée.</li>
+<li><strong>Niveau 2, sérieux</strong> : désistement sans motif, retards ou absences répétés, abandon de poste, négligence ayant dégradé le direct, poste occupé sans accréditation, matériel dégradé ou prêté sans accord, usage non autorisé du nom ou du logo, propos inappropriés en direct, moqueries ou mise à l'écart d'un membre.</li>
+<li><strong>Niveau 3, grave</strong> : désistement entraînant l'annulation du direct, faux justificatif ou falsification d'accréditation, dégradation volontaire ou détournement de ressources, divulgation de données confidentielles, fausses informations ou parole publique sans mandat portant atteinte au collectif, discrimination, harcèlement, violence, pressions sur l'Inspection.</li>
+</ul>
+<p>Le Département tient compte de la place occupée dans la retransmission : l'absence ou la faute d'une personne sans laquelle le direct est compromis peut justifier de retenir le niveau supérieur.</p>
 </div>
 <div class="doc-article">
-  <h3>Article 4 — Compétence</h3>
-  <p>Relèvent du Département les manquements aux statuts et règlements, aux décisions des instances, aux obligations de loyauté, de respect et d'éthique, à l'intégrité des processus électoraux et à l'image et aux intérêts du collectif.</p>
-  <p>Peut être poursuivi tout membre actif ou occasionnel, tout membre d'une instance (y compris de la Coordination générale, de l'ICR et du Département lui-même) et tout représentant agissant au nom de MHBTV. Le membre du Département mis en cause est remplacé pour l'affaire selon l'article 2.</p>
-</div>
-<div class="doc-article">
-  <h3>Article 5 — Missions de contrôle et rapport annuel</h3>
-  <p>Le Département de l'Inspection générale peut, de sa propre initiative ou à la demande de la Coordination générale, conduire :</p>
-  <ul>
-    <li>des <strong>inspections de retransmission</strong> (accréditations, gilets, matériel, conformité au conducteur et à la charte graphique) ;</li>
-    <li>des <strong>audits</strong> du matériel, des accès aux outils numériques et des registres internes ;</li>
-    <li>des <strong>missions de prévention</strong> : rappels réglementaires, recommandations.</li>
-  </ul>
-  <p>Une inspection constatant un manquement peut conduire à l'auto-saisine du Département. Chaque saison, le·la président·e du Département de l'Inspection générale présente à l'Assemblée générale un <strong>rapport annuel</strong> anonymisé : nombre de signalements, décisions, délais, recommandations.</p>
-</div>
-        
-<div class="doc-titre">Titre II — Principes et comportements proscrits</div>
-<div class="doc-article">
-  <h3>Article 6 — Principes de la procédure</h3>
-  <p>Toute procédure devant le Département respecte le principe du contradictoire, le droit à l'information, le droit à la défense, l'impartialité, la proportionnalité et la motivation écrite des décisions. Aucune décision défavorable n'est prise sans que la personne concernée ait pu présenter ses observations.</p>
-</div>
-<div class="doc-article">
-  <h3>Article 7 — Comportements proscrits</h3>
-  <p>Sont proscrits, et classés par gravité à l'annexe, les manquements relevant des huit catégories suivantes :</p>
-    <ul>
-      <li>I — présence, ponctualité et engagement ;</li>
-      <li>II — accréditation, rôles et identité opérationnelle ;</li>
-      <li>III — production, qualité technique et éditorial ;</li>
-      <li>IV — matériel, équipements et ressources ;</li>
-      <li>V — image du collectif et représentation externe ;</li>
-      <li>VI — droits de diffusion, données personnelles et confidentialité ;</li>
-      <li>VII — vie interne et relations entre membres ;</li>
-      <li>VIII — responsabilités, gouvernance et atteintes à l'Inspection.</li>
-    </ul>    
-</div>
-        
-<div class="doc-titre">Titre III — Signalement et examen préliminaire</div>
-<div class="doc-article">
-  <h3>Article 8 — Signalement et prescription</h3>
-  <p>Tout signalement est adressé <strong>directement au Département</strong>, point d'entrée unique, par le formulaire du site interne ou par écrit. Il est circonstancié et accompagné des éléments utiles. Le Département en accuse réception. Les signalements anonymes sont irrecevables, sauf auto-saisine du Département sur des éléments matériels qu'il a lui-même constatés.</p>
-  <p>Les faits se prescrivent par <strong>4 mois</strong> à compter de leur découverte ; 3 ans pour les faits de harcèlement, de violence ou de discrimination.</p>
-</div>
-<div class="doc-article">
-  <h3>Article 9 — Examen préliminaire</h3>
-  <p>Dans un délai de 3 jours, le Département examine la recevabilité et la qualification des faits, et prend l'une des décisions suivantes, motivée et notifiée à l'auteur·e du signalement :</p>
-  <div class="doc-table-wrap">
-    <table class="doc-table">
-      <thead>
-        <tr>
-          <th>Décision</th>
-          <th>Effets</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="doc-td-label">Classement</td>
-          <td>Signalement irrecevable (infondé, abusif, malveillant, hors délai) ou faits non établis ni sanctionnables. Aucune suite.</td>
-        </tr>
-        <tr>
-          <td class="doc-td-label">Procédure simplifiée</td>
-          <td>Faits établis de classe 1 (annexe) : traitement par le Département selon l'article 10.</td>
-        </tr>
-        <tr>
-          <td class="doc-td-label">Ouverture de la procédure complète</td>
-          <td>Faits de classe 2 à 4 ou contestés.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Les signalements abusifs ou malveillants établis peuvent eux-mêmes être poursuivis.</p>
-</div>
-<div class="doc-article">
-  <h3>Article 10 — Procédure simplifiée</h3>
-  <p>La personne mise en cause est informée par écrit des faits et dispose de 3 jours pour présenter ses observations. Le Département peut alors prononcer un <strong>avertissement</strong> ou un <strong>blâme</strong>, ou classer.</p>
-</div>
-<div class="doc-article">
-  <h3>Article 11 — Mesures conservatoires</h3>
-  <p>En cas de risque pour une personne, pour le matériel ou pour une retransmission, le Département peut ordonner par décision motivée un retrait de poste, une suspension d'accès aux outils ou un retrait provisoire d'accréditation. La mesure dure 7 jours au plus, renouvelable une fois par décision motivée. Elle n'est pas une sanction et se déduit de la sanction éventuelle.</p>
-</div>
-        
-<div class="doc-titre">Titre IV — L'Inspection générale</div>
-<div class="doc-article">
-  <h3>Article 12 — Séance</h3>
-  <p>Le Département se réunit en visioconférence dans un délai de 3 jours après l'ouverture de la procédure complète, pour motif sérieux. Il entend le rapport, puis la personne mise en cause, puis les témoins utiles ; la personne mise en cause a la parole en dernier. Si elle ne se présente pas malgré une convocation régulière, le Département peut statuer en son absence après un report unique.</p>
-</div>
-<div class="doc-article">
-  <h3>Article 13 — Délibération et notification</h3>
-  <p>Le Département délibère à huis clos le jour même. Il décide à la majorité ; l'<strong>exclusion définitive</strong> requiert l'unanimité. Les délibérations sont confidentielles. La décision, écrite et motivée, est transmise à la Coordination générale le lendemain et notifiée aux parties sous 2 jours. Aucune communication n'intervient avant ces délais.</p>
-</div>
-<div class="doc-article">
-  <h3>Article 14 — Sanctions et modulation</h3>
-  <p>Les sanctions sont, par gravité croissante : <strong>l'avertissement, le blâme, la suspension temporaire de retransmission, la suspension saison, l'exclusion temporaire, l'exclusion définitive</strong>. Elles peuvent être assorties des sanctions accessoires de l'annexe (retrait d'accréditation, inéligibilité à la Coordination générale, retrait du droit de vote, formation obligatoire, période probatoire, remboursement). Le retrait d'accréditation prononcé par le Département est mis en œuvre par l'ICR.</p>
-  <p>La sanction est choisie dans le barème de l'annexe selon la classe du manquement et les circonstances retenues, de manière proportionnée. Le Département peut classer sans suite par décision motivée.</p>
-</div>
-        
-<div class="doc-titre">Titre VI — Recours</div>
-<div class="doc-article">
-  <h3>Article 15 — Appel</h3>
-  <p>Toute sanction peut être contestée par écrit motivé dans les 5 jours de sa notification, devant le <strong>Département siégeant en formation d'appel</strong>. Les motifs admis sont le vice de procédure, l'erreur d'appréciation, la disproportion et la méconnaissance des textes.</p><p>L'appel n'est pas suspensif ; la personne sanctionnée peut demander la suspension provisoire de la sanction. La formation d'appel statue dans les 7 jours de l'appel ; elle peut confirmer, réduire ou annuler la sanction ou annuler la procédure en cas de vice substantiel ; <strong>elle ne peut pas aggraver la sanction</strong>. Sa décision, motivée, est notifiée sous 2 jours et définitive. L'appel ne peut être exercé qu'une fois par affaire.</p>
-</div>
-        
-<div class="doc-titre">Titre VII — Dispositions finales</div>
-<div class="doc-article">
-  <h3>Article 16 — Modification et entrée en vigueur</h3>
-  <p>Le présent règlement ne peut être modifié que par l'Assemblée générale, sur proposition de la Coordination générale ou du Département. La Coordination générale peut procéder seule aux modifications purement formelles.</p>
-</div>
-        
-<div class="doc-titre">Annexe — Barème des manquements</div>
-<p>Les manquements sont répartis en <strong>quatre classes de gravité</strong>. Les circonstances retenues (art. 16) déterminent le palier ; toute circonstance aggravante avérée impose au minimum le palier 2.</p>
+<h3>Article 5 — Catégories de postes</h3>
+<p>Les postes d'une retransmission sont classés en trois catégories, selon l'effet de leur absence ou de leur défaillance sur le direct.</p>
 <div class="doc-table-wrap">
   <table class="doc-table">
     <thead>
       <tr>
-        <th>Classe</th>
-        <th>Palier 1 — sans circonstance aggravante</th>
-        <th>Palier 2 — circonstance(s) aggravante(s)</th>
-        <th>Palier 3 — très aggravante(s)</th>
+        <th>Catégorie</th>
+        <th>Critère</th>
+        <th>Exemples</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td class="doc-td-label">1 — Léger</td>
-        <td>Avertissement</td>
-        <td>Blâme</td>
-        <td>Suspension 2 retransmissions</td>
+        <td class="doc-td-label">Critique</td>
+        <td>Le direct est impossible ou compromis sans ce poste</td>
+        <td>Réalisateur (OBS) / OTS</td>
       </tr>
       <tr>
-        <td class="doc-td-label">2 — Sérieux</td>
-        <td>Blâme</td>
-        <td>Suspension 3 retransmissions (+ formation si accréditation)</td>
-        <td>Suspension 5 retransmissions + retrait d'accréditation 1 mois</td>
+        <td class="doc-td-label">Important</td>
+        <td>Le direct reste possible, mais il est nettement dégradé sans ce poste.</td>
+        <td>Commentateurs, caméra principale (plan large)</td>
       </tr>
       <tr>
-        <td class="doc-td-label">3 — Grave</td>
-        <td>Suspension 4 retransmissions</td>
-        <td>Suspension saison + inéligibilité CG 1 an</td>
-        <td>Exclusion temporaire + inéligibilité CG 2 ans</td>
-      </tr>
-      <tr>
-        <td class="doc-td-label">4 — Très grave</td>
-        <td>Exclusion temporaire + retrait d'accréditation + inéligibilité CG 2 ans</td>
-        <td>Exclusion définitive</td>
-        <td>Exclusion définitive</td>
+        <td class="doc-td-label">Secondaire</td>
+        <td>Le poste peut être remplacé sur place et son absence n'a qu'un effet limité sur le direct.</td>
+        <td>Caméras supplémentaires, interviews</td>
       </tr>
     </tbody>
   </table>
 </div>
-        
-<style>
-  .bareme-table td.ref { min-width: 0; white-space: nowrap; color: var(--gold); font-weight: 700; }
-  .bareme-table td.cl { min-width: 0; white-space: nowrap; font-weight: 700; color: var(--white); text-align: center; }
-  .bareme-table td.cl3 { color: var(--gold); }
-  .bareme-table td.cl4 { color: var(--red); }
-  .bareme-table th.cl { text-align: center; }
-  .bareme-table td.faute { color: var(--muted); font-weight: 400; }
-  .bareme-table td em { color: var(--gold); font-style: normal; font-size: 0.72rem; }
-</style>
-
-<div class="doc-article"><h5>Liste des manquements par catégorie</h5>
-  <p>Chaque manquement porte une <strong>référence</strong> (catégorie de l'article 7, puis numéro) et une <strong>classe</strong> de gravité (1 à 4), à laquelle s'applique le barème ci-dessus. Les références sont stables : un numéro supprimé n'est pas réattribué.</p>
+</div>
+<div class="doc-titre">Titre III — Procédure</div>
+<div class="doc-article">
+<h3>Article 6 — Signalement</h3>
+<p>Tout membre peut saisir le Département par le formulaire du site ou par écrit, avec les éléments utiles. Le Département accuse réception, et peut aussi se saisir seul, notamment après une inspection. Les signalements anonymes ne sont recevables que si le Département peut vérifier les faits lui-même.</p>
+</div>
+<div class="doc-article">
+<h3>Article 7 — Examen et décision</h3>
+<p>Dans un délai de 7 jours après réception du signalement, le Département examine les faits, entend si nécessaire les personnes concernées et décide soit de classer sans suite, soit de prononcer une mesure. La procédure s'adapte à la gravité :</p>
+<ul>
+<li>pour un manquement de niveau 1, un échange écrit ou oral suffit ;</li>
+<li>pour un manquement de niveau 2, la personne reçoit les faits par écrit et dispose de 5 jours pour présenter ses observations ;</li>
+<li>pour un manquement de niveau 3, la personne est convoquée en séance, entendue après le rapport et les témoins utiles, et a la parole en dernier. Le Département délibère à huis clos. Si la personne ne se présente pas malgré une convocation régulière, il peut statuer en son absence après un report unique.</li>
+</ul>
+<p>Dans tous les cas, la personne mise en cause connaît les faits reprochés, peut se faire accompagner par un membre de son choix, et reçoit une décision écrite et motivée, notifiée sans autre communication et transmise à la Coordination générale. Lorsque la situation le justifie (enquête, séance), le Département peut dépasser le délai de 7 jours en en informant les parties.</p>
+</div>
+<div class="doc-article">
+<h3>Article 8 — Mesures conservatoires</h3>
+<p>En cas de risque pour une personne, pour le matériel ou pour une retransmission, le Département peut décider par une décision motivée d'un retrait de poste, d'une suspension d'accès aux outils ou d'un retrait provisoire d'accréditation. La mesure dure 7 jours au maximum, renouvelable une fois. Elle n'est pas une sanction et se déduit de la mesure éventuelle.</p>
+</div>
+<div class="doc-titre">Titre IV — Mesures</div>
+<div class="doc-article">
+<h3>Article 9 — Mesures</h3>
+<p>Le Département choisit la mesure la plus proportionnée, seule ou combinée, selon le niveau retenu.</p>
+<div class="doc-table-wrap">
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th>Niveau</th>
+        <th>Mesures possibles</th>
+        <th>Limites</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="doc-td-label">1</td>
+        <td>Rappel à l'ordre, avertissement, excuses ou réparation</td>
+        <td>Sans objet</td>
+      </tr>
+      <tr>
+        <td class="doc-td-label">2</td>
+        <td>Mentorat, mission d'intérêt collectif, période probatoire, poste restreint, suspension de retransmission, retrait temporaire d'accréditation</td>
+        <td>Suspension : 5 retransmissions max<br>Retrait d'accréditation : 2 mois max<br>Période probatoire : 1 saison max</td>
+      </tr>
+      <tr>
+        <td class="doc-td-label">3</td>
+        <td>Retrait de fonction, inéligibilité à la DCO, retrait du droit de vote en AG, suspension saison, mise à l'écart prolongée</td>
+        <td>Inéligibilité : 7 mois max<br>Mise à l'écart : 2 saison max, avec réexamen avant le retour</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>Chaque mesure a une durée et, si possible, des conditions de levée (par exemple "retour possible après la formation"). Une mesure d'un niveau peut s'ajouter à celles des niveaux inférieurs. La suspension saison et la mise à l'écart prolongée requièrent l'unanimité. Aucune mesure ne retire la qualité de membre.</p>
+</div>
+<div class="doc-article">
+<h3>Article 10 — Criconstances et récidive</h3>
+<p>Le Département apprécie librement les circonstances. Peuvent notamment atténuer la mesure : l'absence d'antécédents, la reconnaissance spontanée des faits, la coopération, les excuses ou la réparation. peuvent notamment l'aggraver : l'abus d'autorité ou de position, une victime minueure ou vulnérable, la préméditation ou l'action concertée, une perturbation importante d'une retransmission, une atteinte aux instances.</p>
+<p>Le Département peut sortir de la fourchette du niveau par décision motivée. En cas de récidive pendant la durée de conservation du dossier, il retient une mesure du niveau supérieur ou à la limite haute de la fourchette.</p>
+</div>
+<div class="doc-titre">Titre IV — Dossier et effacement</div>
+<div class="doc-article">
+<h3>Article 9 — Dossier et effacement</h3>
+<p>Les décisions sont consignées dans un dossier confidentiel, accessible au seul Département et à la personne concernée, la Coordination générale ne recevant que la décision. Les mesures de niveau 1 sont effacées après une demi-saison sans nouveau fait, celles de niveau 2 après une saison. Celles de niveau 3 sont conservées. Aucune décision effacée ne peut être invoquée comme antécédent.</p>
+</div>
+<div class="doc-titre">Titre V — Recours</div>
+<div class="doc-article">
+<h3>Article 10 — Appel</h3>
+<p>Toute mesure de niveau 2 ou 3 peut être contestée par écrit motivé dans les 5 jours de sa notification. L'appel est examiné par le Département en formation d'appel, sans les membres qui ont statué en premier lieu s'il est possible de les remplacer. Il n'est pas suspensif, mais la personne peut demander la suspension provisoire de la mesure. L'appel est jugé sous 7 jours. Le Département peut confirmer, réduire ou annuler la mesure, mais ne peut pas l'aggraver. Sa décision est définitive.</p>
 </div>
 
-<div class="doc-cat-title">I — Présence, ponctualité et engagement</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">I-01</td><td class="faute">Absence justifiée, prévenue entre 24h et 48h (72h sur poste critique), sans remplaçant proposé</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">I-02</td><td class="faute">Absence justifiée, prévenue moins de 24h, motif légitime mais non prouvé ou tardif</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">I-03</td><td class="faute">Désistement de dernière minute (moins de 24h) sans motif légitime <em>(classe 3 sur poste critique)</em></td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">I-04</td><td class="faute">Désistement de dernière minute ayant entraîné l'annulation ou une retransmission dégradée</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">I-07</td><td class="faute">Désistements de dernière minute ou absences non justifiées répétés (2 ou plus sur la saison)</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">I-09</td><td class="faute">Départ anticipé avant la fin du bilan post-retransmission</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">I-10</td><td class="faute">Abandon de poste en cours de retransmission, poste secondaire</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">I-11</td><td class="faute">Abandon de poste en cours de retransmission, poste majeur ou critique</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">I-13</td><td class="faute">Retard injustifié de plus de 5 min entraînant un démarrage tardif de la retransmission</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">I-14</td><td class="faute">Retard de plus de 30 min sur un poste majeur ou critique</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">I-15</td><td class="faute">Retards injustifiés répétés (3 occurrences ou plus sur la saison)</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">I-16</td><td class="faute">Absence non justifiée à une réunion, un bilan ou une session obligatoire</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">I-17</td><td class="faute">Absence non justifiée à une formation obligatoire</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">I-18</td><td class="faute">Faux motif d'absence ou justificatif falsifié</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">I-19</td><td class="faute">Participation passive et volontaire lors d'une retransmission</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">I-20</td><td class="faute">Consommation d'alcool ou de substances avant ou pendant une retransmission</td><td class="cl cl2">2</td></tr>
-</tbody></table></div>
+      </div>
 
-<div class="doc-cat-title">II — Accréditation, rôles et identité opérationnelle</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">II-01</td><td class="faute">Non-port du gilet identifié MHBTV pendant la durée complète de l'événement</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">II-02</td><td class="faute">Changement de poste sans accord</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">II-03</td><td class="faute">Occupation d'un poste sans accréditation valide <em>(classe 3 sur poste critique)</em></td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">II-04</td><td class="faute">Refus d'appliquer une consigne du responsable de retransmission désigné en cours d'événement</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">II-05</td><td class="faute">Falsification d'une accréditation ou d'un questionnaire d'aptitude</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">II-06</td><td class="faute">Usurpation de rôle ou d'identité lors d'une retransmission</td><td class="cl cl4">4</td></tr>
-</tbody></table></div>
-
-<div class="doc-cat-title">III — Production, qualité technique et éditorial</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">III-01</td><td class="faute">Qualité image ou son volontairement négligée (flou persistant, micro coupé, larsen non corrigé…)</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">III-02</td><td class="faute">Coupure intempestive du direct causée par une négligence technique évitable</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">III-03</td><td class="faute">Non-vérification du matériel avant la retransmission entraînant un dysfonctionnement</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">III-04</td><td class="faute">Non-respect du conducteur ou du plan de retransmission</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">III-05</td><td class="faute">Non-déclaration d'un incident technique, comportemental ou matériel constaté lors d'un événement</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">III-06</td><td class="faute">Utilisation non autorisée d'effets, filtres, overlays ou incrustations non validés</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">III-07</td><td class="faute">Intervention non autorisée d'une personne extérieure pendant une retransmission en direct</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">III-08</td><td class="faute">Introduction de personnes non autorisées dans les espaces du collectif pendant une retransmission</td><td class="cl cl1">1</td></tr>
-<tr><td class="ref">III-09</td><td class="faute">Modification ou suppression non autorisée du générique, de l'habillage graphique ou du jingle officiel</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">III-10</td><td class="faute">Propos inappropriés en direct (insultes, humour déplacé, hors-sujet, irrespectueux)</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">III-11</td><td class="faute">Prise de position polémique, partisane ou politique en direct sans lien avec la retransmission</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">III-12</td><td class="faute">Dénigrement public d'un membre du collectif, du club ou d'un adversaire en direct</td><td class="cl cl4">4</td></tr>
-</tbody></table></div>
-
-<div class="doc-cat-title">IV — Matériel, équipements et ressources</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">IV-01</td><td class="faute">Non-respect des procédures d'utilisation ou de rangement, non-retour du matériel dans les délais</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">IV-02</td><td class="faute">Utilisation du matériel à des fins personnelles sans autorisation, ou prêt non autorisé à un tiers</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">IV-03</td><td class="faute">Dégradation de matériel par négligence (caméra, micro, câbles, trépied, régie…)</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">IV-04</td><td class="faute">Perte de matériel lors d'un déplacement sans signalement immédiat</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">IV-05</td><td class="faute">Dégradation volontaire de matériel ou d'équipements du collectif</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">IV-06</td><td class="faute">Détournement à profit personnel de ressources ou d'équipements du collectif</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">IV-07</td><td class="faute">Suppression non autorisée de fichiers, archives ou projets du collectif</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">IV-08</td><td class="faute">Accès non autorisé ou partage d'identifiants et mots de passe des comptes et outils du collectif</td><td class="cl cl3">3</td></tr>
-</tbody></table></div>
-
-<div class="doc-cat-title">V — Image du collectif et représentation externe</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">V-01</td><td class="faute">Utilisation du nom, du logo ou de l'identité visuelle MHBTV à des fins personnelles sans autorisation</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">V-02</td><td class="faute">Publication, modification ou suppression non autorisée de contenus au nom ou sous l'identité du collectif</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">V-03</td><td class="faute">Prise de parole publique au nom du collectif sans mandat, ou partage de contenus attentatoires à son image</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">V-04</td><td class="faute">Création d'un compte ou d'une page imitant le collectif ou l'un de ses membres</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">V-05</td><td class="faute">Prise de contact non autorisée avec des partenaires ou sponsors au nom du collectif</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">V-06</td><td class="faute">Propos dénigrants ou diffamatoires envers le collectif ou ses membres (réseaux sociaux, espace public)</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">V-07</td><td class="faute">Diffusion de fausses informations concernant le collectif ou ses membres</td><td class="cl cl4">4</td></tr>
-</tbody></table></div>
-
-<div class="doc-cat-title">VI — Droits de diffusion, données personnelles et confidentialité</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">VI-01</td><td class="faute">Retransmission non autorisée d'un événement privé ou protégé par des droits de diffusion</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">VI-02</td><td class="faute">Publication de photos ou vidéos de membres sans consentement explicite des personnes concernées</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VI-03</td><td class="faute">Enregistrement non autorisé d'une réunion interne du collectif</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">VI-04</td><td class="faute">Révélation d'informations confidentielles en direct (données internes, privées ou réservées)</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VI-05</td><td class="faute">Partage non autorisé de rushes, archives ou projets internes du collectif à l'extérieur</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VI-06</td><td class="faute">Divulgation d'informations confidentielles internes (décisions, finances, données personnelles) à l'extérieur</td><td class="cl cl4">4</td></tr>
-</tbody></table></div>
-
-<div class="doc-cat-title">VII — Vie interne et relations entre membres</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">VII-01</td><td class="faute">Comportement irrespectueux, moqueries ou propos humiliants ou vexatoires envers un membre</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">VII-02</td><td class="faute">Comportement perturbateur lors d'une réunion ou session interne, ou nuisant à la concentration de l'équipe</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">VII-03</td><td class="faute">Refus persistant de coopérer avec un autre membre dans le cadre d'une production</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">VII-04</td><td class="faute">Commentaires blessants ou moqueries publiques envers un membre du collectif</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VII-05</td><td class="faute">Mise à l'écart volontaire d'un membre (ostracisme, exclusion sociale au sein du groupe)</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VII-06</td><td class="faute">Conflit ouvert ou sabotage délibéré de la réputation d'un membre pendant une production ou session</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VII-07</td><td class="faute">Propos ou attitudes discriminatoires (racisme, sexisme, homophobie, validisme, etc.), en direct ou non</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">VII-08</td><td class="faute">Cyberharcèlement envers un membre du collectif (messages répétés, intimidation en ligne)</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">VII-09</td><td class="faute">Harcèlement moral répété envers un membre du collectif</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">VII-10</td><td class="faute">Harcèlement sexuel (paroles, gestes, messages à caractère sexuel non consentis)</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">VII-11</td><td class="faute">Violence psychologique, manipulation ou intimidation envers un membre</td><td class="cl cl4">4</td></tr>
-</tbody></table></div>
-
-<div class="doc-cat-title">VIII — Responsabilités, gouvernance et atteintes à l'Inspection</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Réf.</th><th>Manquement</th><th class="cl">Classe</th></tr></thead>
-<tbody>
-<tr><td class="ref">VIII-01</td><td class="faute">Conflit d'intérêts non déclaré dans une décision engageant le collectif</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">VIII-02</td><td class="faute">Non-réponse aux convocations ou sollicitations de la Coordination générale dans un délai raisonnable</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">VIII-03</td><td class="faute">Inactivité caractérisée d'un responsable</td><td class="cl cl2">2</td></tr>
-<tr><td class="ref">VIII-04</td><td class="faute">Opacité, refus de rendre compte ou dépense non validée au nom du collectif</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VIII-05</td><td class="faute">Abus de position hiérarchique</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VIII-06</td><td class="faute">Prise de décision engageant le collectif sans mandat, ou non-respect d'une décision collective</td><td class="cl cl3">3</td></tr>
-<tr><td class="ref">VIII-07</td><td class="faute">Tentative d'intimidation ou de pression sur un membre de la commission disciplinaire (ICR)</td><td class="cl cl4">4</td></tr>
-<tr><td class="ref">VIII-08</td><td class="faute">Absence de désignation d'un suppléant sur un poste critique par la personne chargée de l'organisation</td><td class="cl cl2">2</td></tr>
-</tbody></table></div>
-
-<div class="doc-cat-sub">Index par classe</div>
-<div class="bareme-table-wrap"><table class="bareme-table">
-<thead><tr><th>Classe</th><th>Références</th></tr></thead>
-<tbody>
-<tr><td>1 — Léger (11)</td><td>I-01, I-02, I-09, I-13, I-16, II-01, II-02, III-02, III-03, III-04, III-08</td></tr>
-<tr><td>2 — Sérieux (24)</td><td>I-03, I-10, I-14, I-15, I-17, I-19, I-20, II-03, II-04, III-01, III-05, III-06, III-07, IV-01, V-01, V-02, VI-03, VII-01, VII-02, VII-03, VIII-01, VIII-02, VIII-03, VIII-08</td></tr>
-<tr><td>3 — Grave (24)</td><td>I-04, I-07, I-11, I-18, II-05, III-09, III-10, III-11, IV-02, IV-03, IV-04, IV-07, IV-08, V-03, V-05, VI-02, VI-04, VI-05, VII-04, VII-05, VII-06, VIII-04, VIII-05, VIII-06</td></tr>
-<tr><td>4 — Très grave (15)</td><td>II-06, III-12, IV-05, IV-06, V-04, V-06, V-07, VI-01, VI-06, VII-07, VII-08, VII-09, VII-10, VII-11, VIII-07</td></tr>
-</tbody></table></div>
-
-<div class="doc-article"><h5>Postes critiques</h5>
-  <p>Les postes d'une retransmission sont classés en trois niveaux selon l'effet de leur absence sur le direct. Le niveau de chaque poste est fixé pour chaque retransmission par le responsable de retransmission : il dépend de l'événement et non de la personne.</p>
-  <div class="doc-table-wrap">
-    <table class="doc-table">
-      <thead>
-        <tr><th>Niveau</th><th>Critère</th><th>Exemples</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="doc-td-label">Critique</td>
-          <td>Le direct est impossible ou compromis sans ce poste, et il ne peut être tenu sur place dans un délai de 10 minutes.</td>
-          <td>Responsable de retransmission, réalisateur / régie (OBS)</td>
-        </tr>
-        <tr>
-          <td class="doc-td-label">Majeur</td>
-          <td>Le direct reste possible mais est nettement dégradé en l'absence de ce poste.</td>
-          <td>Commentateurs, opérateur score / chrono, caméra principale (plan large)</td>
-        </tr>
-        <tr>
-          <td class="doc-td-label">Secondaire</td>
-          <td>Le poste est substituable sur place et son absence n'a qu'un effet limité sur le direct.</td>
-          <td>Caméras supplémentaires, replay, interviews, photo</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Pour déterminer le niveau d'un poste, le responsable de retransmission se demande : le direct peut-il démarrer sans lui ? quelqu'un d'autre présent sur place peut-il le tenir en moins de 10 minutes sans formation ? le public perçoit-il la différence (image, son, score, commentaire absents) ?</p>
-  <ul>
-    <li>Pour les manquements I-03 et II-03, la classe est majorée d'un cran sur poste critique.</li>
-    <li>La conséquence sur le direct (annulation, interruption) joue sur le palier et non sur la classe : elle ne se cumule pas avec la circonstance aggravante « perturbation ou interruption d'une retransmission » pour un même fait.</li>
-    <li>Un suppléant est désigné pour chaque poste critique avant l'événement ; la présence est confirmée la veille, et la personne arrive 45 minutes avant le début du direct.</li>
-  </ul>
-</div>
-<div class="doc-article"><h5>Circonstances</h5></div>
-  <ul>
-    <li><strong>Atténuantes</strong> (le BIG peut retenir le palier inférieur, jamais en classe 4) : absence d'antécédents ; reconnaissance spontanée des faits ; coopération avec l'enquête ; excuses acceptées avant saisine ; comportement irréprochable sur deux saisons.</li>
-    <li><strong>Aggravantes</strong> : victime officielle ; faits après avertissement ; atteinte avérée à l'image du collectif ; abus d'autorité ; faits d'une personne investie de responsabilités ; perturbation ou interruption d'une retransmission ; mise en danger ; présence de mineurs ou de personnes en formation.</li>
-    <li><strong>Très aggravantes</strong> : récidive répétée (3 fois ou plus) ; victime mineure ou vulnérable ; préméditation ou action concertée ; faits ayant entraîné le départ d'un membre ; refus de se conformer aux décisions ; atteinte directe aux instances ; plainte externe ou médiatisation.</li>
-  </ul>
-<div class="doc-article"><h5>Dispositions générales</h5></div>
-  <ul>
-    <li><strong>Récidive</strong> : une nouvelle faute de même classe dans la saison relève au minimum du palier supérieur.</li>
-    <li><strong>Cumul</strong> : trois avertissements, deux blâmes ou deux suspensions dans la saison entraînent la sanction du palier supérieur de la classe 2 ; des fautes multiples lors d'un même événement conduisent à la sanction la plus lourde, majorable.</li>
-    <li><strong>Accessoires</strong> : l'inéligibilité à la CG, le retrait du droit de vote en AG, le retrait d'accréditation (nouveau questionnaire requis au retour), la formation obligatoire (module défini par la Coordination générale), la période probatoire (tout nouveau manquement relève alors du palier 3) et le remboursement du préjudice réel sur inventaire sont fixés par le BIG dans la limite du barème.</li>
-  </ul>
-</div>
-</section>
-</main>
+      <div class="doc-closing">
+        <p><strong>Meylan Handball TV — Règlement Disciplinaire.</strong> Version du 13 décembre 2026. Pour toute question relative à l'interprétation de ce règlement, contactez le Département de l'Inspection générale.</p>
+      </div>
+    </section>
+  </main>
 
   <script src="footer.js"></script>
 </body>

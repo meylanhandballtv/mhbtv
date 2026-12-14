@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labels des membres | Meylan Handball TV</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .lab{--c-red:var(--red,#e8001d);--c-gold:var(--gold,#f0b429);--c-card:var(--card,#141417);--c-dark:var(--darker,#0b0b0d);--c-border:var(--border,#2a2a31);--c-muted:var(--muted,#8d8d98);--c-white:var(--white,#f4f4f5);--c-ok:#3ddc84;--f-antenne:#e8001d;--f-technique:#3b9dff;--f-collectif:#f0b429;--f-terrain:#3ddc84}
+    .lab [hidden]{display:none!important}
+    .hero-home{position:relative;min-height:280px;display:flex;align-items:center;padding:6rem 4rem 3rem;overflow:hidden;background:var(--black,#0a0a0b)}
+    .hero-home::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,0,29,.08) 0%,transparent 60%)}
+    .hero-content{position:relative;z-index:1;max-width:760px}
+    .live-badge{display:inline-flex;background:var(--c-red);color:var(--c-white);font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.3rem .8rem;border-radius:3px;margin-bottom:1.5rem}
+    .hero-home h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,5.5rem);line-height:.9;letter-spacing:.02em;color:var(--c-white);margin-bottom:1rem}
+    .hero-home h1 em{color:var(--c-red);font-style:normal;display:block}
+    .hero-home p{font-size:1rem;color:var(--c-muted);max-width:620px;line-height:1.7}
+    .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--c-card);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border)}
+    .stat-item{padding:1.4rem;text-align:center;border-right:1px solid var(--c-border)}
+    .stat-item:last-child{border-right:none}
+    .stat-value{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--c-red);line-height:1;display:block}
+    .stat-value.warn{color:var(--c-gold)}
+    .stat-label{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--c-muted)}
+    .lab code{background:var(--c-dark);padding:.1rem .35rem;border-radius:3px;color:var(--c-gold)}
+
+    .sync{font-size:.82rem;color:var(--c-muted);margin-bottom:1rem;line-height:1.6}
+    .sync.ko{color:var(--c-gold)}
+    .sync a{color:inherit;text-decoration:underline}
+    .alert{border:1px solid rgba(240,180,41,.4);background:rgba(240,180,41,.07);border-radius:8px;padding:.7rem 1rem;margin-bottom:1rem;color:var(--c-white);font-size:.88rem}
+    .alert summary{cursor:pointer;font-weight:700;color:var(--c-gold)}
+    .alert ul{margin:.6rem 0 0 1.1rem;color:var(--c-muted);line-height:1.6}
+
+    .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+    .tab{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .8rem;border-radius:3px;border:1px solid var(--c-border);background:transparent;color:var(--c-muted);cursor:pointer}
+    .tab.on{background:var(--c-red);border-color:var(--c-red);color:var(--c-white)}
+    .tab:focus-visible,.cell:focus-visible,.who:focus-visible,.x:focus-visible,.btn:focus-visible{outline:2px solid var(--c-gold);outline-offset:2px}
+    .views{padding-bottom:.75rem;margin-bottom:1.25rem;border-bottom:1px solid var(--c-border)}
+    .toolbar{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+    .toolbar input,.toolbar select{background:var(--c-dark);border:1px solid var(--c-border);border-radius:4px;color:var(--c-white);padding:.55rem .75rem;font-size:.88rem;font-family:inherit}
+    .toolbar input{flex:1;min-width:180px}
+    .toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--c-red)}
+    .btn{background:transparent;border:1px solid var(--c-border);border-radius:4px;color:var(--c-white);padding:.55rem .9rem;font-size:.82rem;font-family:inherit;cursor:pointer}
+    .btn:hover{border-color:var(--c-gold);color:var(--c-gold)}
+
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--c-border);border-radius:8px;background:var(--c-card)}
+    table.mx{width:100%;border-collapse:separate;border-spacing:0}
+    .mx th,.mx td{border-bottom:1px solid var(--c-border)}
+    .mx tr:last-child td{border-bottom:none}
+    .mx th{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);font-weight:700}
+    .mx .col-m{position:sticky;left:0;z-index:2;background:var(--c-card);min-width:220px;text-align:left;padding:.6rem 1rem;border-right:1px solid var(--c-border)}
+    .mx th.fam{text-align:center;padding:.45rem .3rem;border-left:1px solid var(--c-border);border-bottom:3px solid var(--fc);color:var(--c-white)}
+    .mx th.lb{height:138px;min-width:48px;padding:.3rem 0;vertical-align:bottom;text-align:center;border-left:1px solid var(--c-border)}
+    .mx th.lb span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;white-space:nowrap;max-height:126px}
+    .mx td.c{text-align:center;padding:.4rem .2rem;border-left:1px solid var(--c-border)}
+    .mx td.n{text-align:center;padding:.4rem .6rem;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--c-gold);min-width:64px}
+    .mx td.n.z{color:var(--c-muted)}
+    .mx td.col-m{padding:.55rem 1rem}
+    .mx .sub{display:block;font-size:.75rem;color:var(--c-muted);margin-top:.2rem}
+    .mx .sub.late{color:var(--c-red);font-weight:700}
+    button.who{background:none;border:0;color:var(--c-white);font:inherit;text-align:left;cursor:pointer;padding:0;display:flex;align-items:center;gap:.75rem;width:100%}
+    .who b{font-size:.92rem}
+    .m-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.05em;overflow:hidden}
+    .m-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .cell{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:42px;height:42px;border-radius:6px;border:1px solid var(--c-border);background:transparent;color:var(--c-muted);font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;line-height:1.05;cursor:pointer;padding:0}
+    .cell b{font-size:1rem;line-height:1}
+    .cell:hover{border-color:var(--c-white)}
+    .cell.ok{background:rgba(240,180,41,.16);border-color:rgba(240,180,41,.55);color:var(--c-gold)}
+    .cell.recon{border-style:dashed}
+    .cell.cours{border-color:rgba(255,255,255,.3);color:var(--c-white)}
+    .cell.close{border-color:var(--c-gold);color:var(--c-gold)}
+    .cell.non{opacity:.55}
+    .cell.lock{opacity:.4;border-style:dashed}
+    .cell.susp{border-color:var(--c-red);color:var(--c-red)}
+
+    .legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;font-size:.82rem;color:var(--c-muted);align-items:center}
+    .legend .cell{width:34px;height:34px;cursor:default;font-size:.7rem}
+    .legend span.lg{display:inline-flex;align-items:center;gap:.4rem}
+    .bdg{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .55rem;border-radius:3px;border:1px solid var(--c-border);color:var(--c-muted);white-space:nowrap}
+    .bdg.ok{background:rgba(61,220,132,.12);color:var(--c-ok);border-color:rgba(61,220,132,.3)}
+    .bdg.gold{background:rgba(240,180,41,.15);color:var(--c-gold);border-color:rgba(240,180,41,.3)}
+    .bdg.red{background:rgba(232,0,29,.12);color:var(--c-red);border-color:rgba(232,0,29,.3)}
+    .empty{padding:2.5rem;text-align:center;color:var(--c-muted);font-size:.9rem}
+
+    .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+    .chip{font-size:.82rem;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--c-border);background:transparent;color:var(--c-muted);cursor:pointer;font-family:inherit;border-left:4px solid var(--fc)}
+    .chip.on{background:var(--c-white);color:#111;border-color:var(--c-white);border-left-color:var(--fc)}
+    .lg-card{border:1px solid var(--c-border);background:var(--c-card);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1rem}
+    .lg-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.03em;color:var(--c-white);margin-bottom:.2rem}
+    .lg-card p{color:var(--c-muted);font-size:.85rem;margin-bottom:.6rem}
+    .lg-card ol{margin-left:1.2rem;color:var(--c-white);font-size:.86rem;line-height:1.7}
+    .lg-card li.ob{color:var(--c-gold)}
+    .tbl-simple{width:100%;border-collapse:collapse}
+    .tbl-simple th,.tbl-simple td{padding:.7rem .8rem;border-bottom:1px solid var(--c-border);font-size:.88rem;color:var(--c-white);text-align:center}
+    .tbl-simple th{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted)}
+    .tbl-simple th:first-child,.tbl-simple td:first-child{text-align:left}
+    .tbl-simple tr:last-child td{border-bottom:none}
+    .tbl-simple td small{display:block;color:var(--c-muted);font-size:.72rem}
+    .tk{color:var(--c-ok);font-weight:700}
+    .kk{color:var(--c-muted)}
+    .note{color:var(--c-muted);font-size:.82rem;max-width:780px;margin-top:.9rem;line-height:1.6}
+
+    .ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:1000;display:flex;justify-content:flex-end}
+    .ov[hidden]{display:none}
+    .panel{width:min(740px,100%);height:100%;overflow-y:auto;background:var(--card,#141417);border-left:1px solid var(--border,#2a2a31);padding:1.5rem 1.5rem 3rem;color:var(--white,#f4f4f5);--c-red:var(--red,#e8001d);--c-gold:var(--gold,#f0b429);--c-card:var(--card,#141417);--c-dark:var(--darker,#0b0b0d);--c-border:var(--border,#2a2a31);--c-muted:var(--muted,#8d8d98);--c-white:var(--white,#f4f4f5);--c-ok:#3ddc84}
+    .panel h2{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.03em;line-height:1}
+    .panel h3{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted);margin:1.6rem 0 .6rem}
+    .dh{display:flex;gap:1rem;align-items:center;margin-bottom:.5rem}
+    .dh .m-avatar{width:56px;height:56px;font-size:1.2rem}
+    .dh>div:nth-child(2){flex:1}
+    .dsub{color:var(--c-muted);font-size:.85rem;margin-top:.25rem}
+    .x{background:transparent;border:1px solid var(--c-border);color:var(--c-white);border-radius:4px;padding:.4rem .8rem;cursor:pointer;font-family:inherit;font-size:.82rem}
+    .x:hover{border-color:var(--c-white)}
+    .pre,.ind,.next{list-style:none;margin:0;padding:0}
+    .pre li,.ind li{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--c-border);font-size:.88rem}
+    .pre li:last-child,.ind li:last-child{border-bottom:none}
+    .pre i,.ind i{font-style:normal;font-weight:700;width:1.2rem;text-align:center;flex-shrink:0}
+    .pre li.ok i,.ind li.ok i{color:var(--c-ok)}
+    .pre li.ko i,.ind li.ko i{color:var(--c-red)}
+    .pre li.na i{color:var(--c-muted)}
+    .pre small,.ind small{display:block;color:var(--c-muted);font-size:.78rem;margin-top:.1rem}
+    .ind li em{margin-left:auto;font-style:normal;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c-gold);border:1px solid rgba(240,180,41,.4);border-radius:3px;padding:.05rem .4rem;white-space:nowrap}
+    .next li{padding:.7rem .9rem;border:1px solid var(--c-border);border-radius:8px;margin-bottom:.5rem;cursor:pointer;background:var(--c-dark)}
+    .next li:hover{border-color:var(--c-gold)}
+    .next b{display:block;font-size:.92rem}
+    .next span{display:block;color:var(--c-gold);font-size:.8rem;margin-top:.15rem}
+    .next small{display:block;color:var(--c-muted);font-size:.78rem;margin-top:.2rem;line-height:1.5}
+    details.lbd{border:1px solid var(--c-border);border-radius:8px;margin-bottom:.5rem;background:var(--c-dark);border-left:4px solid var(--fc)}
+    details.lbd summary{cursor:pointer;padding:.7rem .9rem;display:flex;gap:.8rem;align-items:center;list-style:none}
+    details.lbd summary::-webkit-details-marker{display:none}
+    details.lbd summary b{flex:1;font-size:.92rem}
+    details.lbd summary small{color:var(--c-muted);font-size:.78rem;font-weight:400;display:block}
+    details.lbd .ind{padding:0 .9rem .6rem}
+    .bar{width:70px;height:6px;border-radius:3px;background:var(--c-border);overflow:hidden;flex-shrink:0}
+    .bar i{display:block;height:100%;background:var(--c-gold)}
+    .bar.full i{background:var(--c-ok)}
+    textarea.tpl{width:100%;min-height:360px;background:var(--c-dark);color:var(--c-white);border:1px solid var(--c-border);border-radius:6px;padding:.8rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+    .toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--white,#f4f4f5);color:#111;padding:.6rem 1.1rem;border-radius:6px;font-size:.88rem;z-index:1100}
+    @media(max-width:900px){.hero-home{padding:5rem 1.5rem 2.5rem}.stats-bar{grid-template-columns:1fr 1fr}.stat-item:nth-child(2){border-right:none}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <script src="nav.js"></script>
+  <main class="page lab" id="app">
+    <section class="hero-home">
+      <div class="hero-content">
+        <div class="live-badge" id="h-badge">Labellisation</div>
+        <h1>Labels<em>des membres</em></h1>
+        <p>Un label s'obtient en validant son indicateur obligatoire et au moins 2 des 5 autres. Tout est calculé automatiquement : les accréditations sont lues en direct sur le registre, le reste vient du fichier <code>labels-data.js</code>.</p>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat-item"><span class="stat-value" id="s-elig">0</span><span class="stat-label">Membres éligibles</span></div>
+      <div class="stat-item"><span class="stat-value" id="s-lab">0</span><span class="stat-label">Labels obtenus</span></div>
+      <div class="stat-item"><span class="stat-value warn" id="s-near">0</span><span class="stat-label">Labels à 1 indicateur près</span></div>
+      <div class="stat-item"><span class="stat-value" id="s-lock">0</span><span class="stat-label">Prérequis manquants</span></div>
+    </div>
+
+    <section class="section">
+      <p class="sync" id="sync">Chargement du registre des accréditations…</p>
+      <details class="alert" id="warn" hidden><summary id="warn-s"></summary><ul id="warn-l"></ul></details>
+      <div class="tabs views" id="views"></div>
+
+      <div id="v-mx">
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="Rechercher un membre…" aria-label="Rechercher un membre">
+          <select id="fam" aria-label="Famille de labels"></select>
+          <select id="sort" aria-label="Ordre">
+            <option value="az">Ordre alphabétique</option>
+            <option value="nb">Nombre de labels</option>
+          </select>
+          <button class="btn" type="button" id="mod-c">Modèle court</button>
+          <button class="btn" type="button" id="mod-f">Modèle complet</button>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div class="tbl-wrap">
+          <table class="mx"><thead id="mx-h"></thead><tbody id="mx-b"></tbody></table>
+          <div class="empty" id="empty" hidden>Aucun membre ne correspond.</div>
+        </div>
+        <div class="legend">
+          <span class="lg"><span class="cell ok"><b>★</b>6/6</span> Label obtenu</span>
+          <span class="lg"><span class="cell ok recon"><b>↻</b>4/6</span> Reconduit</span>
+          <span class="lg"><span class="cell cours">3/6</span> En cours</span>
+          <span class="lg"><span class="cell close">4/6</span> À 1 indicateur près</span>
+          <span class="lg"><span class="cell lock">5/6</span> Prérequis manquants</span>
+          <span class="lg"><span class="cell susp">✕</span> Suspendu</span>
+        </div>
+        <p class="note">Cliquez sur un membre ou sur une case pour ouvrir sa fiche : prérequis, prochains labels à portée et détail des six indicateurs de chaque label.</p>
+      </div>
+
+      <div id="v-lb" hidden>
+        <div id="lb-chips"></div>
+        <div id="lb-card"></div>
+        <div class="tbl-wrap"><table class="tbl-simple"><thead id="lb-h"></thead><tbody id="lb-b"></tbody></table></div>
+      </div>
+
+      <div id="v-cl" hidden>
+        <div class="tbl-wrap"><table class="tbl-simple"><thead id="cl-h"></thead><tbody id="cl-b"></tbody></table></div>
+        <p class="note">Classement calculé comme celui des clubs FFHandball : nombre de labels obtenus, puis nombre de labels à 6, 5, 4, 3, 2 puis 1 indicateur, puis ancienneté. Seuls les membres qui ont validé les trois prérequis y figurent. Il se désactive avec <code>classement: false</code> dans <code>labels-data.js</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="ov" id="ov" hidden>
+    <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Fiche du membre"></div>
+  </div>
+
+  <script src="labels-data.js"></script>
+  <script>
+  function demarrer(RAP){
+    var $=function(i){return document.getElementById(i)};
+    if(typeof MEMBRES==='undefined'||typeof CHAMPS==='undefined'){
+      $('app').innerHTML='<section class="section"><p style="padding:7rem 1.5rem 2rem;color:#f0b429;max-width:640px">Le fichier <code>labels-data.js</code> est introuvable ou contient une erreur. Placez-le dans le même dossier que cette page et ouvrez la console du navigateur pour voir le détail.</p></section>';
+      return;
+    }
+    var CFG={saison:(typeof CONFIG!=='undefined'&&CONFIG.saison)||'',alerte:(typeof CONFIG!=='undefined'&&CONFIG.alerte!=null)?CONFIG.alerte:30,classement:!(typeof CONFIG!=='undefined'&&CONFIG.classement===false),prerequis:(typeof CONFIG!=='undefined'&&CONFIG.prerequis)||{}};
+    var SEU=(typeof SEUILS!=='undefined')?SEUILS:{};
+    if(CFG.saison)$('h-badge').textContent='Labellisation '+CFG.saison;
+
+    /* ───────────── Utilitaires ───────────── */
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    function pd(s){
+      if(!s)return null;s=String(s).trim();
+      var m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/),y,mo,d;
+      if(m){d=+m[1];mo=+m[2];y=+m[3]}
+      else{m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m)return null;y=+m[1];mo=+m[2];d=+m[3]}
+      var dt=new Date(y,mo-1,d);
+      return(dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d)?dt:null;
+    }
+    function fr(d){return d.toLocaleDateString('fr-FR')}
+    function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+    function num(m,k){var v=m[k];if(v===true)return 1;var n=Number(v);return isFinite(n)?n:0}
+    function seuil(cle,def){var v=SEU[cle];return(typeof v==='number')?v:def}
+
+    /* Accréditations (même logique que le registre) */
+    var FN=['RR','DO','CS'];
+    var ACC_LBL={accredite:'Accrédité',bientot:'Accrédité (expire bientôt)',attente:'En attente',non:'Non accrédité',suspendu:'Suspendu',expiree:'Expirée','':'Non renseigné'};
+    function stAcc(m,f){
+      var v=m[f];if(!v)return'';if(v!=='accredite')return v;
+      var d=pd(m[f+'_fin']);if(!d)return'accredite';
+      var n=Math.round((d-today())/864e5);
+      if(n<0)return'expiree';
+      return n<=CFG.alerte?'bientot':'accredite';
+    }
+    function accActive(m,f){var s=stAcc(m,f);return s==='accredite'||s==='bientot'}
+    function libAcc(m,f){var s=stAcc(m,f);return ACC_LBL[s]||s}
+
+    /* ───────────── Champs connus ───────────── */
+    var BASE=['nom','depuis','notes','couleur','charte','honorabilite_fin','RR','RR_fin','DO','DO_fin','CS','CS_fin','discipline_en_cours','suspendus','reconduits'];
+    var KNOWN={},CNT={};
+    BASE.forEach(function(k){KNOWN[k]=1});
+    CHAMPS.forEach(function(g){Object.keys(g.champs).forEach(function(k){KNOWN[k]=1;CNT[k]=1})});
+
+    /* ───────────── Définition des indicateurs ───────────── */
+    function MIN(champ,def,texte,cle){
+      return{champs:[champ],ev:function(m){
+        var s=seuil(cle||champ,def),v=num(m,champ);
+        return{ok:v>=s,lib:texte.replace('{n}',s),val:v+' / '+s,v:v,s:s};
+      }};
+    }
+    function TEST(texte,champs,fn,aff){
+      return{champs:champs,ev:function(m){return{ok:!!fn(m),lib:texte,val:aff?aff(m):'',v:0,s:0}}};
+    }
+    var P_ANT=['commente','presente'],P_TEC=['regie','camera','sequences_publiees'],P_ORG=['direction'],P_ALL=P_ANT.concat(P_TEC,P_ORG);
+    function nbPostes(m){return P_ALL.filter(function(k){return num(m,k)>0}).length}
+    function aUn(m,l){return l.some(function(k){return num(m,k)>0})}
+
+    var FAM=[
+      {id:'antenne',nom:"À l'antenne",c:'var(--f-antenne)'},
+      {id:'technique',nom:'Technique et image',c:'var(--f-technique)'},
+      {id:'collectif',nom:'Le collectif',c:'var(--f-collectif)'},
+      {id:'terrain',nom:'Terrain et déontologie',c:'var(--f-terrain)'}
+    ];
+
+    /* Le premier indicateur de chaque label est l'indicateur OBLIGATOIRE. */
+    var LABELS=[
+      {id:'au-micro',fam:'antenne',nom:'Au Micro',court:'Micro',sous:'Commentaire sportif',ind:[
+        TEST('Être accrédité Commentateur sportif',['CS','CS_fin'],function(m){return accActive(m,'CS')},function(m){return libAcc(m,'CS')}),
+        MIN('commente',1,'Matchs commentés : au moins {n}'),
+        TEST('Aucun manquement au Règlement du Commentaire Sportif (au moins 1 match commenté)',['commente','manquements_commentaire'],function(m){return num(m,'commente')>=1&&num(m,'manquements_commentaire')===0},function(m){return num(m,'manquements_commentaire')+' manquement(s)'}),
+        MIN('commente_enjeu',1,'Matchs à enjeu commentés (finale, derby…) : au moins {n}'),
+        MIN('second_role',1,"Matchs en second rôle d'antenne (consultant, bord de terrain) : au moins {n}"),
+        MIN('commentaires_relus',1,'Commentaires relus par un tuteur : au moins {n}')
+      ]},
+      {id:'premier-plan',fam:'antenne',nom:'Premier Plan',court:'Plan',sous:'Présentation et interviews',ind:[
+        MIN('presente',1,'Retransmissions présentées : au moins {n}'),
+        MIN('interviews',1,"Interviews d'avant ou d'après-match menées : au moins {n}"),
+        MIN('fiches_avant_match',1,"Fiches d'avant-match préparées : au moins {n}"),
+        MIN('presente_academie',1,"Matchs de l'Académie présentés : au moins {n}"),
+        MIN('mi_temps',1,'Mi-temps animées : au moins {n}'),
+        MIN('formats_antenne',1,"Formats d'antenne proposés et adoptés : au moins {n}")
+      ]},
+      {id:'grand-soir',fam:'antenne',nom:'Le Grand Soir',court:'Soir',sous:'Événements majeurs',ind:[
+        MIN('enjeu',1,'Retransmissions à enjeu (finale, phase finale, grand événement) : au moins {n}'),
+        MIN('enjeu_critique',1,'Postes critiques tenus sur un match à enjeu : au moins {n}'),
+        MIN('multicam',1,'Retransmissions multi-caméras : au moins {n}'),
+        MIN('preparation_evt',1,"Réunions de préparation d'un grand événement suivies : au moins {n}"),
+        MIN('bilans_evt',1,'Bilans post-événement auxquels il a participé : au moins {n}'),
+        MIN('enjeu',2,'Retransmissions à enjeu sur la saison : au moins {n}','enjeu_2')
+      ]},
+      {id:'regie-hd',fam:'technique',nom:'Régie Haute Définition',court:'Régie',sous:'Régie vidéo',ind:[
+        MIN('regie',1,'Matchs en régie : au moins {n}'),
+        MIN('regie',5,'Volume de régie : au moins {n} matchs','regie_volume'),
+        MIN('regie_sans_coupure',1,"Retransmissions sans coupure d'antenne en régie : au moins {n}"),
+        MIN('pannes_gerees',1,'Pannes gérées en direct avec succès : au moins {n}'),
+        MIN('regie_formes',1,'Membres formés au mixage ou au switch : au moins {n}'),
+        MIN('ameliorations_chaine',1,'Améliorations de la chaîne de production adoptées : au moins {n}')
+      ]},
+      {id:'oeil-cadreur',fam:'technique',nom:"L'Œil du Cadreur",court:'Cadreur',sous:'Caméra',ind:[
+        MIN('camera',3,'Matchs sur un poste de caméra : au moins {n}'),
+        MIN('camera_principale',1,'Matchs en caméra principale : au moins {n}'),
+        MIN('formations_cadrage',1,'Sessions de formation au cadrage suivies : au moins {n}'),
+        MIN('camera_academie',1,"Matchs de l'Académie cadrés : au moins {n}"),
+        MIN('multi_camera_gerees',1,'Retransmissions avec plusieurs caméras gérées : au moins {n}'),
+        MIN('sequences_retenues',1,'Séquences cadrées retenues pour un montage ou un replay : au moins {n}')
+      ]},
+      {id:'code-source',fam:'technique',nom:'Code Source',court:'Code',sous:'Outils numériques',ind:[
+        MIN('outils_contribues',1,'Outils numériques MHBTV sur lesquels il a contribué : au moins {n}'),
+        MIN('outils_maintenus',1,'Outils maintenus sur toute la saison : au moins {n}'),
+        MIN('outils_documentes',1,'Outils documentés pour les autres membres : au moins {n}'),
+        MIN('corrections_direct',1,'Anomalies corrigées en direct pendant un match : au moins {n}'),
+        MIN('formes_outil',1,'Membres formés à un outil : au moins {n}'),
+        MIN('outils_adoptes',1,'Nouveaux outils proposés et adoptés : au moins {n}')
+      ]},
+      {id:'memoire-match',fam:'technique',nom:'Mémoire du Match',court:'Mémoire',sous:'Replay, archives, montage',ind:[
+        MIN('sequences_publiees',1,'Résumés, replays ou montages publiés : au moins {n}'),
+        MIN('sequences_publiees',5,'Volume de séquences publiées : au moins {n}','sequences_volume'),
+        MIN('archives',1,'Matchs dont il a classé et archivé les rushes : au moins {n}'),
+        MIN('montages_48h',1,'Montages livrés dans les 48 h : au moins {n}'),
+        TEST("Droit à l'image respecté sur tous ses montages (au moins 1 publié)",['sequences_publiees','non_conformites_image'],function(m){return num(m,'sequences_publiees')>=1&&num(m,'non_conformites_image')===0},function(m){return num(m,'non_conformites_image')+' non-conformité(s)'}),
+        MIN('formats_recurrents',1,'Formats récurrents créés : au moins {n}')
+      ]},
+      {id:'chef-orchestre',fam:'collectif',nom:"Chef d'Orchestre",court:'Chef',sous:'Direction de retransmission',ind:[
+        TEST("Détenir l'accréditation Responsable de retransmission",['RR','RR_fin'],function(m){return accActive(m,'RR')},function(m){return libAcc(m,'RR')}),
+        MIN('direction',3,'Retransmissions dirigées : au moins {n}'),
+        TEST("Détenir l'accréditation Sous-Directeur / Directeur des Opérations",['DO','DO_fin'],function(m){return accActive(m,'DO')},function(m){return libAcc(m,'DO')}),
+        TEST("Tous les rapports d'incident rendus dans les délais (au moins 1 à rendre)",['rapports_dus','rapports_rendus'],function(m){return num(m,'rapports_dus')>=1&&num(m,'rapports_rendus')>=num(m,'rapports_dus')},function(m){return num(m,'rapports_rendus')+' / '+num(m,'rapports_dus')}),
+        MIN('direction_academie',1,"Matchs de l'Académie ou déplacements extérieurs dirigés : au moins {n}"),
+        MIN('responsables_encadres',1,"Nouveaux responsables encadrés lors d'une retransmission : au moins {n}")
+      ]},
+      {id:'passeur-savoir',fam:'collectif',nom:'Passeur de Savoir',court:'Passeur',sous:'Transmission',ind:[
+        MIN('nouveaux_accompagnes',1,'Nouveaux membres accompagnés sur un match : au moins {n}'),
+        MIN('tutorats_periode',1,'Tutorats menés sur toute une période : au moins {n}'),
+        MIN('formations_animees',1,'Sessions de formation animées : au moins {n}'),
+        MIN('supports_rediges',1,'Supports de formation rédigés : au moins {n}'),
+        MIN('nouveaux_valides',1,'Nouveaux membres ayant validé leur QCM grâce à son accompagnement : au moins {n}'),
+        MIN('presentations_externes',1,"Présentations de MHBTV à l'extérieur (club, lycée, forum) : au moins {n}")
+      ]},
+      {id:'pilier-collectif',fam:'collectif',nom:'Pilier du Collectif',court:'Pilier',sous:'Vie associative',ind:[
+        MIN('ag',1,'Assemblées générales auxquelles il a participé : au moins {n}'),
+        MIN('commissions',1,'Commissions ou groupes de travail dont il est membre : au moins {n}'),
+        MIN('reglements_rediges',1,'Règlements ou textes officiels auxquels il a contribué : au moins {n}'),
+        MIN('reunions',3,"Réunions d'organisation suivies : au moins {n}"),
+        MIN('taches_recurrentes',1,'Tâches récurrentes prises en charge (logistique, matériel…) : au moins {n}'),
+        MIN('candidatures',1,'Candidatures à une fonction élective : au moins {n}')
+      ]},
+      {id:'polyvalent',fam:'collectif',nom:'Polyvalent',court:'Poly',sous:'Couteau suisse',ind:[
+        {champs:P_ALL,ev:function(m){var s=seuil('postes_distincts',3),v=nbPostes(m);return{ok:v>=s,lib:'Postes différents tenus (commentaire, présentation, régie, caméra, replay, direction) : au moins '+s,val:v+' / '+s,v:v,s:s}}},
+        TEST("Avoir tenu un poste d'antenne, un poste technique et un poste d'organisation",P_ALL,function(m){return aUn(m,P_ANT)&&aUn(m,P_TEC)&&aUn(m,P_ORG)},function(m){return(aUn(m,P_ANT)?'antenne ✓ ':'antenne ✗ ')+(aUn(m,P_TEC)?'technique ✓ ':'technique ✗ ')+(aUn(m,P_ORG)?'organisation ✓':'organisation ✗')}),
+        MIN('remplacements',1,"Remplacements au pied levé d'un absent : au moins {n}"),
+        MIN('postes_critiques',1,'Retransmissions avec un poste critique tenu : au moins {n}'),
+        MIN('matchs',8,'Retransmissions assurées dans la saison : au moins {n}'),
+        MIN('designations',1,"Désignations sur un poste par un chef d'équipe : au moins {n}")
+      ]},
+      {id:'cap-academie',fam:'terrain',nom:'Cap Académie',court:'Académie',sous:'Jeunes et mineurs',ind:[
+        MIN('academie',1,"Matchs de l'Académie couverts : au moins {n}"),
+        TEST("Module « droit à l'image des mineurs » validé",['module_image'],function(m){return num(m,'module_image')>=1},function(m){return num(m,'module_image')>=1?'Oui':'Non'}),
+        MIN('deplacements',2,"Déplacements à l'extérieur : au moins {n}",'deplacements_volume'),
+        MIN('checklists',1,'Déplacements avec la checklist de pré-départ utilisée : au moins {n}'),
+        MIN('conventions',1,'Conventions avec un club hôte auxquelles il a contribué : au moins {n}'),
+        MIN('actions_jeunes',1,'Actions de promotion auprès des jeunes : au moins {n}')
+      ]},
+      {id:'tour-salles',fam:'terrain',nom:'Tour des Salles',court:'Salles',sous:'Déplacements',ind:[
+        MIN('deplacements',1,"Déplacements à l'extérieur : au moins {n}"),
+        MIN('clubs_couverts',4,'Clubs membres différents couverts (sur 8) : au moins {n}'),
+        MIN('logistiques',1,"Déplacements dont il a géré la logistique : au moins {n}"),
+        MIN('installations_autonomes',1,'Installations en autonomie dans une salle inconnue : au moins {n}'),
+        MIN('retours_experience',1,"Retours d'expérience écrits : au moins {n}"),
+        MIN('transports_materiel',1,'Transports de matériel assurés : au moins {n}')
+      ]},
+      {id:'fair-play',fam:'terrain',nom:'Fair-Play Antenne',court:'Fair-play',sous:'Déontologie et fiabilité',ind:[
+        TEST('Aucune mesure disciplinaire en cours (et au moins 1 retransmission dans la saison)',['discipline_en_cours','matchs'],function(m){return!m.discipline_en_cours&&num(m,'matchs')>=1},function(m){return m.discipline_en_cours?'Mesure en cours':'Aucune'}),
+        TEST('Ponctualité totale : aucun retard ni absence non signalée (au moins 1 retransmission)',['retards','matchs'],function(m){return num(m,'matchs')>=1&&num(m,'retards')===0},function(m){return num(m,'retards')+' retard(s)'}),
+        MIN('signalements',1,'Incidents ou risques signalés à temps : au moins {n}'),
+        MIN('qcm_reglements',100,'Note au QCM des règlements (sur 100) : au moins {n}'),
+        TEST('Aucun manquement à la confidentialité des documents internes (au moins 1 retransmission)',['manquements_confidentialite','matchs'],function(m){return num(m,'matchs')>=1&&num(m,'manquements_confidentialite')===0},function(m){return num(m,'manquements_confidentialite')+' manquement(s)'}),
+        MIN('mediations',1,'Médiations auxquelles il a contribué : au moins {n}')
+      ]},
+      {id:'regard-arbitral',fam:'terrain',nom:'Regard Arbitral',court:'Arbitral',sous:"Lien avec l'arbitrage",ind:[
+        MIN('actions_arbitrage',1,"Actions communes avec la commission d'arbitrage : au moins {n}"),
+        MIN('sequences_arbitrage',1,'Séquences vidéo fournies pour le suivi ou la formation des arbitres : au moins {n}'),
+        MIN('matchs_jaj',1,'Matchs de jeunes arbitres (JAJ) couverts : au moins {n}'),
+        MIN('presentations_regles',1,'Présentations des règles du jeu suivies : au moins {n}'),
+        MIN('relectures_regles',1,"Commentaires relus sur le plan des règles d'arbitrage : au moins {n}"),
+        MIN('outils_arbitrage',1,"Outils réalisés pour la commission d'arbitrage : au moins {n}")
+      ]},
+      {id:'lien-clubs',fam:'terrain',nom:'Lien Clubs',court:'Clubs',sous:'Relations extérieures',ind:[
+        MIN('clubs_interlocuteur',1,'Clubs hôtes dont il est l\'interlocuteur : au moins {n}'),
+        MIN('conventions_signees',1,'Conventions ou accords signés obtenus : au moins {n}'),
+        MIN('retours_clubs',1,'Retours diffusés aux clubs : au moins {n}'),
+        MIN('representations',1,'Représentations de MHBTV à une réunion extérieure : au moins {n}'),
+        MIN('clubs_nouveaux',1,'Nouveaux clubs ayant découvert MHBTV grâce à lui : au moins {n}'),
+        MIN('presentations_clubs',1,'Présentations des règles de retransmission à un club : au moins {n}')
+      ]}
+    ];
+    var LB_ID={},FAM_BY={};
+    LABELS.forEach(function(L,i){L.n=i+1;LB_ID[L.id]=L});
+    FAM.forEach(function(f){FAM_BY[f.id]=f});
+
+    /* ───────────── Évaluation ───────────── */
+    var ST_LBL={obtenu:'Obtenu',reconduit:'Reconduit',cours:'En cours',non:'Non engagé',bloque:'Prérequis manquants',suspendu:'Suspendu'};
+
+    function prerequis(m){
+      var P=CFG.prerequis,out=[];
+      out.push({id:'charte',requis:P.charte!==false,ok:!!m.charte,txt:'Charte du membre signée',det:m.charte?'Signée':'Non signée'});
+      var h=pd(m.honorabilite_fin),hok=false,hdet;
+      if(!m.honorabilite_fin)hdet='Aucune attestation enregistrée';
+      else if(!h)hdet='Date invalide : '+m.honorabilite_fin;
+      else if(h<today())hdet='Expirée le '+fr(h);
+      else{hok=true;hdet="Valable jusqu'au "+fr(h)}
+      out.push({id:'honorabilite',requis:P.honorabilite!==false,ok:hok,txt:"Attestation d'honorabilité valable",det:hdet});
+      var parts=[],aok=false;
+      FN.forEach(function(f){
+        var s=stAcc(m,f);
+        if(s==='accredite'||s==='bientot'||s==='attente')aok=true;
+        if(s&&s!=='non')parts.push(f+' : '+(ACC_LBL[s]||s));
+      });
+      out.push({id:'accreditation',requis:P.accreditation!==false,ok:aok,txt:'Au moins une accréditation (accréditée ou en attente)',det:parts.length?parts.join(' · '):'Aucune accréditation'});
+      var ok=out.every(function(p){return!p.requis||p.ok});
+      return{liste:out,ok:ok,manque:out.filter(function(p){return p.requis&&!p.ok}).length};
+    }
+
+    function evalLabel(m,L,pre){
+      var r=L.ind.map(function(I){return I.ev(m)});
+      var oblig=r[0].ok,autres=r.slice(1).filter(function(x){return x.ok}).length;
+      var total=autres+(oblig?1:0),gagne=oblig&&autres>=2;
+      var reste=(oblig?0:1)+Math.max(0,2-autres);
+      var susp=(m.suspendus||[]).indexOf(L.id)>-1,rec=(m.reconduits||[]).indexOf(L.id)>-1,st;
+      if(susp)st='suspendu';
+      else if(!pre.ok)st='bloque';
+      else if(gagne)st='obtenu';
+      else if(rec)st='reconduit';
+      else if(oblig)st='cours';
+      else st='non';
+      return{L:L,r:r,oblig:oblig,autres:autres,total:total,gagne:gagne,reste:reste,st:st};
+    }
+    function aLabel(l){return l.st==='obtenu'||l.st==='reconduit'}
+    function proche(l){return(l.st==='cours'||l.st==='non')&&l.reste===1}
+
+    var EV=MEMBRES.map(function(m,i){
+      var pre=prerequis(m);
+      var labels=LABELS.map(function(L){return evalLabel(m,L,pre)});
+      return{i:i,m:m,pre:pre,labels:labels,nb:labels.filter(aLabel).length,near:labels.filter(proche).length};
+    });
+
+    /* Classement façon FFHandball */
+    function cmpDate(a,b){
+      var da=pd(a.e.m.depuis),db=pd(b.e.m.depuis);
+      if(da&&db)return da-db;if(da)return-1;if(db)return 1;return 0;
+    }
+    var RANK={},CLASS=[];
+    (function(){
+      CLASS=EV.filter(function(e){return e.pre.ok}).map(function(e){
+        var obt=e.labels.filter(aLabel),c={};
+        for(var k=1;k<=6;k++)c[k]=obt.filter(function(l){return l.total===k}).length;
+        return{e:e,n:obt.length,c:c};
+      });
+      function cmp(a,b){
+        if(b.n!==a.n)return b.n-a.n;
+        for(var k=6;k>=1;k--)if(b.c[k]!==a.c[k])return b.c[k]-a.c[k];
+        return cmpDate(a,b);
+      }
+      CLASS.sort(function(a,b){return cmp(a,b)||a.e.m.nom.localeCompare(b.e.m.nom,'fr')});
+      CLASS.forEach(function(x,i){
+        RANK[x.e.i]=(i>0&&cmp(CLASS[i-1],x)===0)?RANK[CLASS[i-1].e.i]:i+1;
+      });
+    })();
+
+    /* ───────────── Vérification des données ───────────── */
+    function verifier(){
+      var w=[],seen={};
+      MEMBRES.forEach(function(m){
+        var nom=m.nom||'(sans nom)';
+        if(!m.nom)w.push("Un membre n'a pas de nom.");
+        if(seen[nom])w.push('Doublon : « '+nom+' » apparaît plusieurs fois.');seen[nom]=1;
+        Object.keys(m).forEach(function(k){
+          if(!KNOWN[k])w.push(nom+' : champ inconnu « '+k+' » (faute de frappe ?)');
+          else if(CNT[k]&&m[k]!==true&&m[k]!==false&&typeof m[k]!=='number')w.push(nom+' : « '+k+' » doit être un nombre (valeur : '+m[k]+')');
+        });
+        ['depuis','honorabilite_fin','RR_fin','DO_fin','CS_fin'].forEach(function(k){
+          if(m[k]&&!pd(m[k]))w.push(nom+' : date invalide dans « '+k+' » ('+m[k]+'). Format JJ/MM/AAAA, jour existant.');
+        });
+        FN.forEach(function(f){
+          if(m[f]&&['accredite','attente','non','suspendu'].indexOf(m[f])<0)w.push(nom+' : statut inconnu « '+m[f]+' » dans '+f+'.');
+        });
+        (m.suspendus||[]).concat(m.reconduits||[]).forEach(function(id){
+          if(!LB_ID[id])w.push(nom+' : identifiant de label inconnu « '+id+' » (suspendus / reconduits).');
+        });
+      });
+      LABELS.forEach(function(L){L.ind.forEach(function(I){I.champs.forEach(function(c){
+        if(!KNOWN[c])w.push('Règle interne : le champ « '+c+' » (label '+L.nom+') est absent de CHAMPS.');
+      })})});
+      return w;
+    }
+
+    /* ───────────── Avatars (même rendu que le registre) ───────────── */
+    var COUL=['#c0392b','#8e44ad','#2980b9','#27ae60','#e67e22','#16a085','#d35400','#7f8c8d','#1abc9c','#e74c3c'];
+    function initiales(n){var p=String(n||'').trim().split(/\s+/).filter(Boolean);return p.length?(p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase():'?'}
+    function couleur(m){if(m.couleur)return m.couleur;var h=0,s=String(m.nom||'');for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return COUL[h%COUL.length]}
+    function avatar(e){
+      var c=couleur(e.m);
+      return'<div class="m-avatar" data-i="'+e.i+'" style="background:'+c+'22;border:1px solid '+c+'55;color:'+c+'">'+esc(initiales(e.m.nom))+'</div>';
+    }
+
+    /* ───────────── État ───────────── */
+    var S={view:'mx',flt:'all',fam:'all',sort:'az',lab:LABELS[0].id};
+    function resteTxt(l){
+      if(l.reste===0)return'';
+      var a=[];if(!l.oblig)a.push("l'indicateur obligatoire");
+      var k=Math.max(0,2-l.autres);
+      if(k>0)a.push(k+' autre'+(k>1?'s':'')+' indicateur'+(k>1?'s':''));
+      return'Il manque '+a.join(' et ');
+    }
+
+    /* ───────────── Statistiques ───────────── */
+    function stats(){
+      var elig=EV.filter(function(e){return e.pre.ok}).length;
+      var lab=0,near=0;
+      EV.forEach(function(e){if(e.pre.ok){lab+=e.nb;near+=e.near}});
+      $('s-elig').textContent=elig;$('s-lab').textContent=lab;$('s-near').textContent=near;
+      $('s-lock').textContent=EV.length-elig;
+    }
+
+    /* ───────────── Vue d'ensemble ───────────── */
+    function cellHtml(e,l){
+      var cl,haut='',bas=l.total+'/6';
+      switch(l.st){
+        case'obtenu':cl='ok';haut='<b>★</b>';break;
+        case'reconduit':cl='ok recon';haut='<b>↻</b>';break;
+        case'cours':cl='cours'+(l.reste===1?' close':'');bas=l.total+'/6';break;
+        case'bloque':cl='lock';break;
+        case'suspendu':cl='susp';haut='<b>✕</b>';bas='';break;
+        default:cl='non';if(l.total===0)bas='·';
+      }
+      var t=e.m.nom+' — '+l.L.nom+' : '+ST_LBL[l.st]+' ('+l.total+'/6)'+(l.reste>0&&l.st!=='bloque'&&l.st!=='suspendu'?'. '+resteTxt(l):'');
+      return'<button type="button" class="cell '+cl+'" data-open="'+e.i+'" data-l="'+l.L.id+'" title="'+esc(t)+'" aria-label="'+esc(t)+'">'+haut+bas+'</button>';
+    }
+    function visibles(){
+      var q=$('q').value.toLowerCase().trim();
+      var l=EV.filter(function(e){
+        if(q&&String(e.m.nom||'').toLowerCase().indexOf(q)<0)return false;
+        if(S.flt==='lab')return e.nb>0;
+        if(S.flt==='near')return e.pre.ok&&e.near>0;
+        if(S.flt==='lock')return!e.pre.ok;
+        return true;
+      });
+      if(S.sort==='nb')l.sort(function(a,b){return b.nb-a.nb||a.m.nom.localeCompare(b.m.nom,'fr')});
+      else l.sort(function(a,b){return String(a.m.nom).localeCompare(String(b.m.nom),'fr')});
+      return l;
+    }
+    function renderMx(){
+      var labs=LABELS.filter(function(L){return S.fam==='all'||L.fam===S.fam});
+      var h1='<tr><th class="col-m" rowspan="2">Membre</th><th rowspan="2">Labels</th>';
+      FAM.forEach(function(f){
+        var n=labs.filter(function(L){return L.fam===f.id}).length;
+        if(n)h1+='<th class="fam" colspan="'+n+'" style="--fc:'+f.c+'">'+esc(f.nom)+'</th>';
+      });
+      h1+='</tr><tr>'+labs.map(function(L){return'<th class="lb" title="'+esc(L.n+'. '+L.nom+' — '+L.sous)+'"><span>'+L.n+' · '+esc(L.court)+'</span></th>'}).join('')+'</tr>';
+      $('mx-h').innerHTML=h1;
+      var rows=visibles();
+      $('mx-b').innerHTML=rows.map(function(e){
+        var sub='';
+        if(!e.pre.ok)sub='<span class="sub late">Prérequis manquants : '+e.pre.manque+'</span>';
+        else if(e.m.notes)sub='<span class="sub">'+esc(e.m.notes)+'</span>';
+        return'<tr><td class="col-m"><button type="button" class="who" data-open="'+e.i+'">'+avatar(e)+'<span><b class="m-fullname">'+esc(e.m.nom)+'</b>'+sub+'</span></button></td>'
+          +'<td class="n'+(e.nb?'':' z')+'">'+(e.pre.ok?e.nb:'—')+'</td>'
+          +labs.map(function(L){return'<td class="c">'+cellHtml(e,e.labels[L.n-1])+'</td>'}).join('')+'</tr>';
+      }).join('');
+      $('empty').hidden=rows.length>0;
+      var T=[['all','Tous'],['lab','Avec au moins un label'],['near','Proches d\'un label'],['lock','Prérequis manquants']];
+      $('tabs').innerHTML=T.map(function(t){return'<button type="button" class="tab'+(S.flt===t[0]?' on':'')+'" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('');
+    }
+
+    /* ───────────── Vue « Par label » ───────────── */
+    function renderLb(){
+      $('lb-chips').innerHTML='<div class="chips">'+LABELS.map(function(L){
+        return'<button type="button" class="chip'+(S.lab===L.id?' on':'')+'" data-lab="'+L.id+'" style="--fc:'+FAM_BY[L.fam].c+'">'+L.n+'. '+esc(L.nom)+'</button>';
+      }).join('')+'</div>';
+      var L=LB_ID[S.lab],ref=L.ind.map(function(I){return I.ev({})});
+      $('lb-card').innerHTML='<div class="lg-card"><h3>'+L.n+'. '+esc(L.nom)+'</h3><p>'+esc(L.sous)+' · '+esc(FAM_BY[L.fam].nom)+'. Pour obtenir ce label : l\'indicateur 1 (obligatoire) et au moins 2 des 5 autres.</p><ol>'
+        +ref.map(function(x,i){return'<li'+(i===0?' class="ob"':'')+'>'+esc(x.lib)+(i===0?' (obligatoire)':'')+'</li>'}).join('')+'</ol></div>';
+      $('lb-h').innerHTML='<tr><th>Membre</th>'+[1,2,3,4,5,6].map(function(n){return'<th title="'+esc(ref[n-1].lib)+'">'+n+(n===1?' · obl.':'')+'</th>'}).join('')+'<th>Total</th><th>Statut</th></tr>';
+      var ordre={obtenu:0,reconduit:1,cours:2,non:3,bloque:4,suspendu:5};
+      var list=EV.map(function(e){return{e:e,l:e.labels[L.n-1]}}).sort(function(a,b){
+        return(ordre[a.l.st]-ordre[b.l.st])||(b.l.total-a.l.total)||a.e.m.nom.localeCompare(b.e.m.nom,'fr');
+      });
+      $('lb-b').innerHTML=list.map(function(x){
+        var cls={obtenu:'ok',reconduit:'ok',cours:'gold',non:'',bloque:'red',suspendu:'red'}[x.l.st];
+        return'<tr><td><button type="button" class="who" data-open="'+x.e.i+'" data-l="'+L.id+'"><b>'+esc(x.e.m.nom)+'</b></button></td>'
+          +x.l.r.map(function(r){
+            return'<td>'+(r.ok?'<span class="tk">✓</span>':'<span class="kk">'+(r.s?esc(r.val):'—')+'</span>')+'</td>';
+          }).join('')
+          +'<td><b>'+x.l.total+'/6</b></td><td><span class="bdg '+cls+'">'+ST_LBL[x.l.st]+'</span></td></tr>';
+      }).join('');
+    }
+
+    /* ───────────── Vue « Constellation » ───────────── */
+    function renderCl(){
+      $('cl-h').innerHTML='<tr><th>Rang</th><th>Membre</th><th>Labels</th><th>à 6</th><th>à 5</th><th>à 4</th><th>à 3</th><th>à 2</th><th>à 1</th><th>Depuis</th></tr>';
+      if(!CLASS.length){$('cl-b').innerHTML='<tr><td colspan="10" class="empty">Aucun membre n\'a encore validé les trois prérequis.</td></tr>';return}
+      $('cl-b').innerHTML=CLASS.map(function(x){
+        var d=pd(x.e.m.depuis);
+        return'<tr><td><b>'+RANK[x.e.i]+'</b></td><td><button type="button" class="who" data-open="'+x.e.i+'"><b>'+esc(x.e.m.nom)+'</b></button></td><td><b class="tk">★ '+x.n+'</b></td>'
+          +[6,5,4,3,2,1].map(function(k){return'<td>'+(x.c[k]||'<span class="kk">·</span>')+'</td>'}).join('')
+          +'<td>'+(d?fr(d):'<span class="kk">—</span>')+'</td></tr>';
+      }).join('');
+    }
+
+    /* ───────────── Fiche membre ───────────── */
+    function aFaire(l){
+      var need=Math.max(0,2-l.autres),out=[];
+      if(!l.oblig)out.push({x:l.r[0],ob:true});
+      var autres=[];
+      l.r.forEach(function(x,i){if(i>0&&!x.ok)autres.push({x:x,i:i})});
+      autres.sort(function(a,b){
+        var ra=a.x.s?Math.min(1,a.x.v/a.x.s):0,rb=b.x.s?Math.min(1,b.x.v/b.x.s):0;
+        return(rb-ra)||(a.i-b.i);
+      });
+      autres.slice(0,need).forEach(function(a){out.push({x:a.x,ob:false})});
+      return out;
+    }
+    function indHtml(l){
+      return'<ul class="ind">'+l.r.map(function(x,i){
+        return'<li class="'+(x.ok?'ok':'ko')+'"><i>'+(x.ok?'✓':'✗')+'</i><span>'+esc(x.lib)+(x.val?'<small>'+esc(x.val)+'</small>':'')+'</span>'+(i===0?'<em>Obligatoire</em>':'')+'</li>';
+      }).join('')+'</ul>';
+    }
+    function openPanel(html){
+      $('panel').innerHTML=html;$('ov').hidden=false;document.body.style.overflow='hidden';$('panel').scrollTop=0;
+    }
+    function closePanel(){$('ov').hidden=true;document.body.style.overflow=''}
+    function openDetail(i,lid){
+      var e=EV[i],m=e.m,h='';
+      var src=document.querySelector('.m-avatar[data-i="'+i+'"]');
+      var av=src?src.outerHTML:avatar(e);
+      var d=pd(m.depuis),sub=[];
+      if(d)sub.push('Membre depuis le '+fr(d));
+      if(m.notes)sub.push(esc(m.notes));
+      if(e.pre.ok&&CFG.classement)sub.push('Rang '+RANK[i]+' sur '+CLASS.length);
+      h+='<div class="dh">'+av+'<div><h2>'+esc(m.nom)+'</h2><div class="dsub">'+(sub.join(' · ')||'&nbsp;')+'</div></div><button type="button" class="x" data-close>Fermer</button></div>';
+      h+='<div class="dsub">'+(e.pre.ok?'<b class="tk">★ '+e.nb+' label'+(e.nb>1?'s':'')+'</b> obtenu'+(e.nb>1?'s':''):'<span class="bdg red">Labellisation bloquée : '+e.pre.manque+' prérequis manquant'+(e.pre.manque>1?'s':'')+'</span>')+'</div>';
+      h+='<h3>Prérequis</h3><ul class="pre">'+e.pre.liste.map(function(p){
+        var c=!p.requis?'na':(p.ok?'ok':'ko'),ic=!p.requis?'–':(p.ok?'✓':'✗');
+        return'<li class="'+c+'"><i>'+ic+'</i><span>'+esc(p.txt)+'<small>'+(p.requis?esc(p.det):'Non requis')+'</small></span></li>';
+      }).join('')+'</ul>';
+      var next=e.labels.filter(function(l){return!aLabel(l)&&l.st!=='suspendu'&&l.total>0}).sort(function(a,b){return(a.reste-b.reste)||(b.total-a.total)}).slice(0,4);
+      if(next.length){
+        h+='<h3>Prochains labels à portée</h3><ul class="next">'+next.map(function(l){
+          var todo=aFaire(l);
+          return'<li data-l="'+l.L.id+'"><b>'+l.L.n+'. '+esc(l.L.nom)+'</b><span>'+esc(resteTxt(l))+'</span><small>'+todo.map(function(t){return(t.ob?'Obligatoire : ':'À valider : ')+esc(t.x.lib)+(t.x.val?' ('+esc(t.x.val)+')':'')}).join('<br>')+'</small></li>';
+        }).join('')+'</ul>';
+      }
+      h+='<h3>Les 16 labels</h3>';
+      FAM.forEach(function(f){
+        h+='<div class="dsub" style="margin:.9rem 0 .4rem">'+esc(f.nom)+'</div>';
+        e.labels.filter(function(l){return l.L.fam===f.id}).forEach(function(l){
+          var cls={obtenu:'ok',reconduit:'ok',cours:'gold',non:'',bloque:'red',suspendu:'red'}[l.st];
+          h+='<details class="lbd" id="d-'+l.L.id+'" style="--fc:'+f.c+'"'+(l.L.id===lid?' open':'')+'><summary><b>'+l.L.n+'. '+esc(l.L.nom)+'<small>'+esc(l.L.sous)+'</small></b><span class="bar'+(l.total===6?' full':'')+'" aria-hidden="true"><i style="width:'+Math.round(l.total/6*100)+'%"></i></span><span class="bdg '+cls+'">'+ST_LBL[l.st]+' · '+l.total+'/6</span></summary>'+indHtml(l)+'</details>';
+        });
+      });
+      openPanel(h);
+      if(lid){var t=$('d-'+lid);if(t&&t.scrollIntoView)t.scrollIntoView({block:'center'})}
+    }
+
+    /* ───────────── Modèles de saisie ───────────── */
+    function modele(complet){
+      var L=['  { nom: "Prénom NOM", depuis: "JJ/MM/AAAA", notes: "",',
+             '    charte: false, honorabilite_fin: "",',
+             '    RR: "", RR_fin: "", DO: "", DO_fin: "", CS: "", CS_fin: "",',
+             '    discipline_en_cours: false, suspendus: [], reconduits: []'];
+      if(complet){
+        L[L.length-1]+=',';
+        CHAMPS.forEach(function(g,gi){
+          L.push('    // '+g.groupe);
+          var ks=Object.keys(g.champs);
+          ks.forEach(function(k,ki){
+            var last=(gi===CHAMPS.length-1&&ki===ks.length-1);
+            L.push('    '+k+': 0'+(last?' ':',')+' // '+g.champs[k]);
+          });
+        });
+      }
+      L.push('  },');
+      return L.join('\n');
+    }
+    function toast(t){
+      var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);
+      setTimeout(function(){d.remove()},2200);
+    }
+    function fallbackCopie(txt){
+      openPanel('<div class="dh"><div><h2>Modèle à copier</h2><div class="dsub">Sélectionnez tout (Ctrl+A), copiez, puis collez dans MEMBRES.</div></div><button type="button" class="x" data-close>Fermer</button></div><textarea class="tpl" readonly>'+esc(txt)+'</textarea>');
+      var ta=document.querySelector('textarea.tpl');if(ta){ta.focus();ta.select()}
+    }
+    function copier(txt){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){toast('Modèle copié dans le presse-papiers')},function(){fallbackCopie(txt)});
+      }else fallbackCopie(txt);
+    }
+
+    /* ───────────── Navigation ───────────── */
+    function renderViews(){
+      var V=[['mx',"Vue d'ensemble"],['lb','Par label']];
+      if(CFG.classement)V.push(['cl','Constellation']);
+      if(S.view==='cl'&&!CFG.classement)S.view='mx';
+      $('views').innerHTML=V.map(function(v){return'<button type="button" class="tab'+(S.view===v[0]?' on':'')+'" data-v="'+v[0]+'">'+v[1]+'</button>'}).join('');
+      $('v-mx').hidden=S.view!=='mx';$('v-lb').hidden=S.view!=='lb';$('v-cl').hidden=S.view!=='cl';
+      if(S.view==='mx')renderMx();else if(S.view==='lb')renderLb();else renderCl();
+    }
+
+    $('views').addEventListener('click',function(ev){var v=ev.target.getAttribute('data-v');if(v){S.view=v;renderViews()}});
+    $('tabs').addEventListener('click',function(ev){var f=ev.target.getAttribute('data-f');if(f){S.flt=f;renderMx()}});
+    $('q').addEventListener('input',renderMx);
+    $('fam').innerHTML='<option value="all">Toutes les familles</option>'+FAM.map(function(f){return'<option value="'+f.id+'">'+esc(f.nom)+'</option>'}).join('');
+    $('fam').addEventListener('change',function(){S.fam=this.value;renderMx()});
+    $('sort').addEventListener('change',function(){S.sort=this.value;renderMx()});
+    $('mod-c').addEventListener('click',function(){copier(modele(false))});
+    $('mod-f').addEventListener('click',function(){copier(modele(true))});
+    document.addEventListener('click',function(ev){
+      var t=ev.target;
+      var o=t.closest&&t.closest('[data-open]');
+      if(o){openDetail(+o.getAttribute('data-open'),o.getAttribute('data-l')||'');return}
+      var c=t.closest&&t.closest('[data-lab]');
+      if(c){S.lab=c.getAttribute('data-lab');renderLb();return}
+      var n=t.closest&&t.closest('.next li');
+      if(n){var id=n.getAttribute('data-l'),d=$('d-'+id);if(d){d.open=true;d.scrollIntoView({block:'center'})}return}
+      if(t.hasAttribute&&t.hasAttribute('data-close')){closePanel();return}
+      if(t===$('ov'))closePanel();
+    });
+    document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!$('ov').hidden)closePanel()});
+
+    /* ───────────── Démarrage ───────────── */
+    (function(){
+      var s=$('sync'),u=(RAP.url||(typeof CONFIG!=='undefined'&&CONFIG.registre&&CONFIG.registre.url)||'#');
+      var lien='<a href="'+esc(u)+'" target="_blank" rel="noopener">registre des accréditations</a>';
+      if(RAP.etat==='ok'){
+        var hh=RAP.date.toLocaleDateString('fr-FR')+' à '+RAP.date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+        s.innerHTML='Accréditations synchronisées avec le '+lien+' : '+RAP.total+' membre'+(RAP.total>1?'s':'')+' lus le '+hh+'.'
+          +(RAP.ajoutes.length?' Ajoutés automatiquement : '+esc(RAP.ajoutes.join(', '))+'.':'');
+      }else if(RAP.etat==='off'){
+        s.className='sync ko';
+        s.innerHTML='Synchronisation avec le '+lien+' désactivée : seules les accréditations saisies dans <code>labels-data.js</code> sont prises en compte.';
+      }else{
+        s.className='sync ko';
+        s.innerHTML='Le '+lien+' est injoignable ('+esc(RAP.message||'erreur inconnue')+'). Les accréditations du registre ne sont pas à jour : seules celles saisies dans <code>labels-data.js</code> sont utilisées. Rechargez la page pour réessayer.';
+      }
+    })();
+    var W=verifier();
+    if(RAP.etat==='ok'&&RAP.absents.length)W.push('Membre'+(RAP.absents.length>1?'s':'')+' de labels-data.js absent'+(RAP.absents.length>1?'s':'')+' du registre des accréditations (accréditations non synchronisées) : '+RAP.absents.join(', ')+'.');
+    if(W.length){
+      $('warn').hidden=false;
+      $('warn-s').textContent=W.length+' point'+(W.length>1?'s':'')+' à vérifier dans labels-data.js';
+      $('warn-l').innerHTML=W.map(function(x){return'<li>'+esc(x)+'</li>'}).join('');
+    }
+    stats();renderViews();
+  }
+
+  /* Synchronisation du registre (définie dans labels-data.js), puis calcul */
+  if(typeof chargerRegistre==='function'){
+    chargerRegistre().then(demarrer,function(e){demarrer({etat:'erreur',message:String(e&&e.message||e)})});
+  }else{
+    demarrer({etat:'off'});
+  }
+  </script>
+  <script src="footer.js"></script>
+  <script src="avatars.js"></script>
+</body>
+</html>

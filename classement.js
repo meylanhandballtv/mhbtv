@@ -12,7 +12,7 @@ const PERIODES = {
     membres: [
       { prenom: "Manu",    nom: "", score: 795 },
       { prenom: "Marie",   nom: "", score: 785 },
-      { prenom: "Xavier",  nom: "", score: 750 },
+      { prenom: "Xavier",  nom: "", score: 750, horsClassement: true},
       { prenom: "Nicolas", nom: "", score: 605 },
       { prenom: "Enzo",    nom: "", score: 445 },
       { prenom: "Tanguy",  nom: "", score: 270 },
@@ -23,6 +23,7 @@ const PERIODES = {
       { prenom: "Younes",  nom: "", score: 40 },
       { prenom: "Kylian",  nom: "", score: 35 },
       { prenom: "Nabil",   nom: "", score: 30 },
+      { prenom: "Lancelot",nom: "", score: 0 },
     ],
   },
 

@@ -6,139 +6,54 @@
   <title>Règlement Général | Meylan Handball TV</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .doc-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
-    }
-    .doc-meta span {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.4rem 1rem;
-    }
-    .doc-meta span strong { color: var(--gold); }
-
-    .doc-body {
-      margin: 0 auto;
-    }
-
-    .doc-titre {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      letter-spacing: 0.06em;
-      color: var(--red);
-      margin-top: 3.5rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .doc-titre:first-of-type { margin-top: 0; }
-
-    .doc-article {
-      margin-bottom: 2rem;
-    }
-    .doc-article h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 0.6rem;
-    }
-    .doc-article h4 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-    .doc-article h5 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 1rem;
-      margin-bottom: 0.4rem;
-      opacity: 0.85;
-    }
-    .doc-article p {
-      font-size: 0.92rem;
-      line-height: 1.75;
-      color: var(--muted);
-      margin-bottom: 0.9rem;
-    }
-    .doc-article ul {
-      margin: 0 0 0.9rem 1.4rem;
-      padding: 0;
-    }
-    .doc-article li {
-      font-size: 0.92rem;
-      line-height: 1.75;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-    }
-    .doc-article strong { color: var(--white); }
-
-    .doc-example {
-      background: rgba(240,180,41,0.07);
-      border: 1px solid rgba(240,180,41,0.2);
-      border-left: 4px solid var(--gold);
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1rem 0;
-    }
-    .doc-example p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0;
-    }
-    .doc-example p strong { color: var(--gold); }
-
-    .doc-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 0 auto 2.5rem auto;
-    }
-
-    .doc-back {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: color 0.2s;
-    }
-    .doc-back:hover { color: var(--red); }
-
-    .doc-closing {
-      margin: 3rem auto 0 auto;
-      padding: 1.75rem 2rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--red);
-      border-radius: 6px;
-    }
-    .doc-closing p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
+.doc-meta{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.5rem}
+.doc-meta span{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:.4rem 1rem}
+.doc-meta span strong{color:var(--gold)}
+.doc-body{margin:0 auto}
+.doc-preamble{margin:0 auto 3rem auto;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:6px;padding:1.75rem 2rem}
+.doc-preamble h4{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.doc-preamble p{font-size:.88rem;line-height:1.75;color:var(--muted);margin-bottom:.9rem}
+.doc-preamble p:last-child{margin-bottom:0}
+.doc-titre{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.06em;color:var(--red);margin-top:3.5rem;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.doc-titre:first-of-type{margin-top:0}
+.doc-article{margin-bottom:2rem}
+.doc-article h3{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.doc-article h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--muted);margin-top:1.25rem;margin-bottom:.5rem}
+.doc-article h5{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;color:var(--muted);margin-top:1rem;margin-bottom:.4rem;opacity:.85}
+.doc-article p{font-size:.92rem;line-height:1.75;color:var(--muted);margin-bottom:.9rem}
+.doc-article ul,.doc-article ol{margin:0 0 .9rem 1.4rem;padding:0}
+.doc-article li{font-size:.92rem;line-height:1.75;color:var(--muted);margin-bottom:.4rem}
+.doc-article strong{color:var(--white)}
+.doc-table-wrap{overflow-x:auto;margin:1rem 0 1.5rem 0;border:1px solid var(--border);border-radius:8px}
+.doc-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.doc-table th{background:rgba(232,0,29,.08);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+.doc-table td{padding:.75rem 1rem;color:var(--muted);line-height:1.6;border-bottom:1px solid var(--border);vertical-align:top}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table td.doc-td-label{color:var(--white);font-weight:600}
+.grade-cards{display:flex;flex-direction:column;gap:1.25rem;margin:1rem 0 1.5rem 0}
+.grade-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.grade-card-header{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.5rem;background:linear-gradient(135deg,rgba(232,0,29,.12),rgba(232,0,29,.02));border-bottom:1px solid var(--border)}
+.grade-badge{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.05em;color:var(--white);background:var(--red);border-radius:6px;padding:.3rem .75rem;flex-shrink:0}
+.grade-card-header h4{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin:0}
+.grade-card-body{padding:1.25rem 1.5rem}
+.grade-card-body p{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:.9rem}
+.grade-card-body p:last-child{margin-bottom:0}
+.priority-level{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.priority-level h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.75rem}
+.priority-level ul{margin:0 0 0 1.4rem;padding:0}
+.priority-level li{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:.4rem}
+.priority-level p{font-size:.88rem;color:var(--muted);line-height:1.7;margin:.75rem 0 0 0}
+.incident-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:6px;padding:1.25rem 1.5rem;margin-bottom:1.5rem}
+.incident-card h4{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.incident-card p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:.75rem}
+.incident-card p:last-child{margin-bottom:0}
+.incident-card ul{margin:0 0 .75rem 1.4rem;padding:0}
+.incident-card li{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:.35rem}
+.doc-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin:0 auto 2.5rem auto}
+.doc-back{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:color .2s}
+.doc-back:hover{color:var(--red)}
+.doc-closing{margin:3rem auto 0 auto;padding:1.75rem 2rem;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--red);border-radius:6px}
+.doc-closing p{font-size:.88rem;color:var(--muted);line-height:1.7}
   </style>
 </head>
 <body>
@@ -150,208 +65,176 @@
       <div class="hero-content">
         <div class="hero-eyebrow">Document officiel</div>
         <h1>Règlement <em>Général</em></h1>
-        <p class="hero-sub">Règles de fonctionnement interne, procédures électorales et cadre d'organisation des retransmissions de Meylan Handball TV.</p>
+        <p class="hero-sub">Règles de fonctionnement interne, gouvernance de l'ICR, adhésion, accréditation et dispositions communes à l'ensemble des règlements de Meylan Handball TV.</p>
       </div>
     </div>
 
     <section class="section">
       <div class="doc-toolbar">
-        <a href="statuts.html" class="doc-back">← Retour aux statuts & règlements</a>
+        <a href="statuts.html" class="doc-back">← Retour aux statuts &amp; règlements</a>
         <a href="reglement-general.pdf" class="btn btn-outline" style="padding:0.5rem 1.25rem;font-size:0.75rem;">Télécharger le PDF</a>
       </div>
 
       <div class="doc-meta">
-        <span>Version du <strong>26 septembre 2026</strong></span>
-        <span>20 articles</span>
-        <span>8 titres</span>
+        <span>Version du <strong>13 décembre 2026</strong></span>
+        <span>14 articles</span>
+        <span>6 titres</span>
       </div>
 
       <div class="doc-body">
 
-        <div class="doc-titre">Titre I — Dispositions générales</div>
-
-        <div class="doc-article">
-          <h3>Article 1 — Objet</h3>
-          <p>Le présent règlement général a pour but de fixer les règles de fonctionnement interne du collectif Meylan Handball TV (MHBTV), dans le cadre de ses activités de captation, production et diffusion de contenus audiovisuels liés au club de Meylan Handball.</p>
-          <p>Il définit également les modalités d'organisation, de candidature, de vote et de dépouillement lors des assemblées générales électives du collectif, en conformité avec ses statuts.</p>
-          <p>Il s'applique à tous les membres du collectif, qu'ils soient membres actifs, occasionnels ou d'honneur, et régit leur comportement, leurs engagements ainsi que leur participation aux projets.</p>
-        </div>
-
-        <div class="doc-article">
-          <h3>Article 2 — Valeurs fondamentales</h3>
-          <p>Le collectif repose sur des valeurs de respect, de bienveillance, de collaboration et d'engagement. Chaque membre s'engage à incarner ces principes dans toutes ses interactions internes et externes.</p>
-        </div>
-
-        <div class="doc-titre">Titre II — Organisation et gouvernance</div>
-
-        <div class="doc-article">
-          <h3>Article 3 — Bureau de la Coordination générale</h3>
-          <p>Le Bureau de la Coordination générale comprend les postes suivants, tels que définis par le/la Coordinateur/trice général/e conformément aux statuts :</p>
-
-          <h4>Article 3.1 — Coordinateur/trice adjoint/e</h4>
-          <p>Le/La Coordinateur/trice adjoint/e joue un rôle essentiel dans la vitalité et la cohésion du collectif. Aux côtés du/de la coordinateur/trice général/e, il/elle veille à animer la vie du collectif, à renforcer le lien entre les licenciés, les bénévoles et les partenaires, et à faire vivre les valeurs associatives qui fondent l'identité de Meylan Handball TV.</p>
-          <p>Il/Elle participe à l'organisation des temps forts qui rythment la saison (tournois, soirées, évènements festifs ou solidaires) en favorisant la participation de tous et en encourageant l'esprit de convivialité. Attentif/ve à la place des bénévoles, il/elle coordonne leur engagement, facilite leur intégration et veille à la reconnaissance de leur contribution.</p>
-          <p>Il/Elle contribue également à la circulation de l'information au sein du collectif et apporte un appui à la coordination générale dans les tâches administratives et organisationnelles.</p>
-          <p>Il/Elle assure l'établissement du planning général du collectif. Il/elle établit le planning mensuel des activités internes (montages, publications, réunions, formations), en concertation avec l'Instance Compétente des Retransmissions (ICR).</p>
-          
-          <h4>Article 3.2 — Secrétaire général/e</h4>
-          <p>Le/La Secrétaire général/e assure les fonctions administratives du Bureau. Il/Elle est notamment chargé/e de :</p>
-          <ul>
-            <li>Rédiger et diffuser les convocations aux assemblées générales et réunions de Bureau ;</li>
-            <li>Tenir à jour les listes de membres et les registres internes du collectif ;</li>
-            <li>Rédiger et conserver les procès-verbaux des assemblées générales et des réunions de Bureau ;</li>
-            <li>Gérer la correspondance officielle du collectif ;</li>
-            <li>Assurer le classement et l'archivage des documents officiels.</li>
-          </ul>
-          <p>En l'absence de Secrétaire général/e désigné/e, ces missions sont assurées par le/la Coordinateur/trice adjoint/e ou par tout autre membre du Bureau désigné par le/la Coordinateur/trice général/e.</p>
-        </div>
-
-        <div class="doc-titre">Titre III — Adhésion et accréditation</div>
-
-        <div class="doc-article">
-          <h3>Article 4 — Conditions d'adhésion</h3>
-
-          <h4>Article 4.1 — Procédure d'admission</h4>
-          <p>L'adhésion est conditionnée à un échange préalable avec au moins un membre du Bureau, suivi d'une validation formelle par le/la Coordinateur/trice général/e ou par le Bureau du collectif. Le Bureau se réserve le droit de refuser une adhésion sans obligation de justification écrite.</p>
-          <p>L'acceptation formelle du présent règlement général est requise préalablement à toute intégration effective au sein du collectif.</p>
-
-          <h4>Article 4.2 — Période d'intégration</h4>
-          <p>Une période d'intégration d'un mois peut être appliquée à toute nouvelle recrue. Pendant cette période, la personne pourra observer et participer de manière progressive afin d'évaluer son intérêt et son aptitude à intégrer le collectif de manière durable.</p>
-        </div>
-
-        <div class="doc-article">
-          <h3>Article 5 — Questionnaires d'accréditation et d'aptitude obligatoire</h3>
-          <p>Afin de garantir la qualité des retransmissions et la bonne répartition des responsabilités techniques, la Coordination générale a mis en place un questionnaire d'aptitude et d'accréditation destiné à évaluer les compétences, l'autonomie et la maîtrise des postes de Responsable de retransmission et de Commentateur sportif au sein de Meylan Handball TV.</p>
-          <p>L'obtention de l'accréditation correspondante est obligatoire pour pouvoir être désigné sur un des deux postes lors d'une retransmission. Aucune affectation ne peut être attribuée à un membre non accrédité pour les postes concernés.</p>
-          <p>En cas de non-obtention du niveau nécessaire, le membre ne peut pas être affecté au poste visé. La Coordination générale peut proposer un accompagnement, une formation interne ou une période d'observation. Le membre peut renouveler le questionnaire à une date fixée par la Coordination générale.</p>
-          <p>En cas de non-respect volontaire de cette obligation, la Coordination générale peut saisir l'Instance Compétente des Retransmissions (ICR) afin d'engager une procédure disciplinaire, conformément aux articles 5 et suivants du Règlement disciplinaire.</p>
-          <p>Les accréditations sont valables pour une saison sportive. Elles doivent être renouvelées au début de chaque saison en remplissant à nouveau le questionnaire d'aptitude prévu à l'article 12.</p>
-          <p>En cas de changement significatif de matériel, de procédure ou de règlement, la Coordination générale peut exiger un renouvellement anticipé des accréditations concernées, avec un préavis minimum de 15 jours communiqué aux membres.</p>
-        </div>
-
-        <div class="doc-titre">Titre IV — Organisation des retransmissions</div>
-
-        <div class="doc-article">
-          <h3>Article 6 — Composition d'une équipe de retransmission basique</h3>
-          <p>Une retransmission organisée par Meylan Handball TV repose idéalement sur une équipe comprenant les postes suivants :</p>
-          <ul>
-            <li>Un cadreur principal ;</li>
-            <li>Un cadreur secondaire ou opérateur mobile (si disponible) ;</li>
-            <li>Un réalisateur ou superviseur technique ;</li>
-            <li>Un commentateur ou duo de commentateurs lorsque cela est prévu.</li>
-          </ul>
-          <p>La composition exacte de l'équipe peut varier selon les ressources humaines disponibles, le matériel, les contraintes du lieu et l'importance de l'évènement.</p>
-          <p>Chaque membre participe à l'installation, au bon déroulement et au rangement de la retransmission, conformément aux consignes du responsable désigné.</p>
-        </div>
-
-        <div class="doc-article">
-          <h3>Article 7 — Règles à respecter lors de déplacements en extérieur</h3>
-          <p>Lorsqu'une retransmission implique un déplacement hors des installations de Meylan Handball, les membres du collectif doivent adopter une organisation rigoureuse, notamment :</p>
-          <ul>
-            <li>Respect scrupuleux des horaires fixés par la coordination de la planification ou l'équipe concernée (départ, installation, test du matériel) ;</li>
-            <li>Comportement irréprochable vis-à-vis du club hôte : respect des salles, des membres du staff, des consignes et des zones réservées ;</li>
-            <li>Gestion du matériel lors du transport : sécurisation des sacs, valises et caisses, précautions dans les véhicules, protection des caméras et des écrans ;</li>
-            <li>Installation adaptée aux conditions locales : prise en compte des contraintes du gymnase (angles possibles, luminosité, accessibilité aux prises, restrictions imposées) ;</li>
-            <li>Communication proactive en cas de retard, d'imprévu, de matériel oublié ou de problème d'accès ;</li>
-            <li>Rangement complet et propre avant le départ afin de laisser l'espace de captation en parfait état.</li>
-          </ul>
-          <p>Tout membre représentant Meylan Handball TV lors d'un déplacement incarne également l'image du club et doit agir en conséquence.</p>
-        </div>
-
-        <div class="doc-article">
-          <h3>Article 8 — Principe de neutralité</h3>
-          <p>Tout membre de Meylan Handball TV désigné sur une retransmission, quel que soit son poste (cadreur, réalisateur, commentateur, technicien, reporter ou tout autre rôle), est tenu de respecter le principe de neutralité du média.</p>
-          <p>Ce principe impose une attitude impartiale, respectueuse et exempte de tout propos ou comportement pouvant dégrader l'image de neutralité, d'équité ou de professionnalisme attendu.</p>
-          <p>La neutralité s'applique notamment :</p>
-          <ul>
-            <li>Aux commentaires et prises de parole ;</li>
-            <li>Aux interactions avec le public, les joueurs, le staff ou les officiels ;</li>
-            <li>Aux attitudes visibles à l'image ;</li>
-            <li>Aux choix techniques pouvant influencer la perception de la retransmission.</li>
-          </ul>
-          <p>Si un manquement avéré à ce principe est constaté sur plus de 5 minutes de la durée totale de la retransmission, la Coordination générale pourra saisir l'Instance Compétente des Retransmissions (ICR) afin d'engager une procédure disciplinaire, conformément aux articles 5 et suivants du Règlement disciplinaire</p>
-        </div>
-
-        <div class="doc-titre">Titre V — Sécurité et comportement</div>
-
-        <div class="doc-article">
-          <h3>Article 9 — Sécurité et comportement en salle</h3>
-
-          <h4>Article 9.1 — Accès aux zones techniques</h4>
-          <p>Certaines zones des installations sportives, notamment celles destinées à la captation vidéo ou à la régie, sont considérées comme espaces techniques.</p>
-          <p>L'accès à ces zones est strictement réservé :</p>
-          <ul>
-            <li>Aux membres du collectif identifiés et accrédités comme participants à la retransmission ou à la captation ;</li>
-            <li>Aux responsables d'équipe ayant un rôle technique clairement défini ;</li>
-            <li>A toute personne expressément autorisée par la Coordination générale.</li>
-          </ul>
-          <p>Il est interdit au public, aux joueurs, aux accompagnateurs ou aux enfants de circuler dans ces espaces afin de garantir la sécurité du matériel et des personnes, ainsi que la qualité de la captation.</p>
-
-          <h4>Article 9.2 — Sécurité du public et des joueurs</h4>
-          <p>Les membres de Meylan Handball TV doivent veiller à ce que l'ensemble du matériel installé ne représente aucun danger. A ce titre, ils doivent :</p>
-          <ul>
-            <li>Positionner les trépieds de façon stable, éloignée des zones de circulation rapide (bords de terrain, zones de remplacement, couloirs) ;</li>
-            <li>Éviter tout câblage traversant susceptible de provoquer une chute ;</li>
-            <li>Protéger ou masquer les câbles lorsque cela est nécessaire ;</li>
-            <li>Ne pas gêner les officiels, joueurs, coaches, bénévoles ou spectateurs ;</li>
-            <li>Respecter les distances de sécurité imposées par les organisateurs ou les règlements fédéraux.</li>
-          </ul>
-          <p>Toute situation dangereuse doit être immédiatement corrigée, même si cela implique une modification du dispositif initial.</p>
-
-          <h4>Article 9.3 — Respect des consignes des officiels</h4>
-          <p>Les officiels de rencontre (arbitres, délégués, responsables de salle) ont autorité sur l'organisation de l'évènement sportif.</p>
-          <p>Les membres du collectif s'engagent à :</p>
-          <ul>
-            <li>Appliquer sans discussion les consignes de sécurité ou de placement qu'ils formulent ;</li>
-            <li>Adapter la captation si un dispositif gêne le déroulement du match ;</li>
-            <li>Adopter une attitude neutre et respectueuse, même en cas de décision controversée ;</li>
-            <li>Éviter toute interaction pouvant perturber le déroulement d'une rencontre ou d'un protocole officiel.</li>
-          </ul>
-          <p>En cas de désaccord, la remontée de l'incident doit se faire uniquement auprès du Bureau de la Coordination générale, jamais directement auprès des officiels pendant un évènement.</p>
-        </div>
-
-        <div class="doc-titre">Titre VI — Matériel et production</div>
-
-        <div class="doc-article">
-          <h3>Article 10 — Respect de la charte graphique</h3>
-          <p>Une charte graphique (logos, typographies, palettes de couleurs) et éditoriale (ton, style, vocabulaire) est à respecter strictement. Les membres doivent se conformer aux templates fournis.</p>
-          <p>La charte graphique est disponible dans la section Documentation du site du collectif. Toute modification ou création de contenu ne respectant pas la charte doit être soumise au/à la Coordinateur/trice adjoint/e avant publication.</p>
-        </div>
-
-        <div class="doc-article">
-          <h3>Article 11 — Droit à l'image</h3>
-
-          <h4>Article 11.1 — Respect du droit à l'image</h4>
-          <p>Toutes les captations doivent respecter le droit à l'image des personnes concernées, y compris les joueurs, les officiels, les membres du staff, le public et les autres bénévoles incluant également les membres participants à la retransmission de Meylan Handball TV.</p>
-
-          <h4>Article 11.2 — Formulaires de consentement</h4>
-          <p>Le collectif peut exiger des formulaires de consentement écrits pour certaines productions spécifiques ou toutes les productions (portraits, interviews, vidéos d'ambiance intégrant des visages reconnaissables).</p>
-
-          <h5>Article 11.2.1 — Suivi des droits</h5>
-          <p>Le/La Coordinateur/trice général/e tient à jour un registre des droits à l'image et des formulaires de consentements signés.</p>
-
-          <h5>Article 11.2.2 — Accessibilité au registre</h5>
-          <p>Le registre des droits à l'image est accessible uniquement à la Coordination générale. Tout membre peut demander l'accès à ce registre auprès du Bureau de la Coordination générale.</p>
-        </div>
-
-        <div class="doc-titre">Titre VII — Dispositions finales</div>
-
-        <div class="doc-article">
-          <h3>Article 12 — Modification du règlement général</h3>
-
-          <h4>Article 12.1 — Dispositions relatives à la modification du règlement général</h4>
-          <p>Toute proposition de modification doit être soumise à la Coordination générale. Les modifications entrent en vigueur après l'adoption en Assemblée générale à la majorité absolue.</p>
-          <p>Toutefois, la Coordination générale peut procéder directement à la modification du règlement général, sans vote de l'Assemblée générale, lorsque les modifications proposées sont purement formelles, rédactionnelles ou ne portent pas atteinte au fonctionnement du collectif, ni aux droits et obligations de ses membres.</p>
-          <p>Le règlement électoral peut être modifié par le Bureau de la Coordination générale.</p>
-
-          <h4>Article 12.2 — Entrée en vigueur</h4>
-          <p>La version à jour du règlement est diffusée dans le mois qui suit l'Assemblée, sur les supports internes du collectif. Le présent règlement entre en vigueur dès son adoption par l'Assemblée générale. Il s'applique immédiatement à toutes les personnes membres ou souhaitant le devenir.</p>
-        </div>
+<div class="doc-titre">Titre I — Dispositions générales</div>
+<div class="doc-article">
+<h3>Article 1 — Objet</h3>
+<p>Le présent règlement général a pour but de fixer les règles de fonctionnement interne du collectif Meylan Handball TV (MHBTV), dans le cadre de ses activités de captation, production et diffusion de contenus audiovisuels liés au club de Meylan Handball.</p>
+<p>Les modalités d'organisation, de candidature, de vote et de dépouillement lors des assemblées générales sont fixées par le Règlement des procédures électorales, en conformité avec les statuts.</p>
+<p>Il s'applique à tous les membres du collectif, qu'ils soient membres actifs, occasionnels ou d'honneur, et régit leur comportement, leurs engagements ainsi que leur participation aux projets.</p>
+</div>
+<div class="doc-article">
+<h3>Article 2 — Valeurs fondamentales</h3>
+<p>Le collectif repose sur des valeurs de respect, de bienveillance, de collaboration et d'engagement. Chaque membre s'engage à incarner ces principes dans toutes ses interactions internes et externes.</p>
+</div>
+<div class="doc-titre">Titre II — Coordination générale</div>
+<div class="doc-article">
+<h3>Article 3 — Coordination générale</h3>
+<p>La gouvernance du collectif est assurée par la Direction de la Coordination Opérationnelle (DCO), qui regroupe la Coordination générale et l'Instance Compétente des Retransmissions (ICR), conformément aux statuts. Le présent article précise le rôle de la Coordination générale.</p>
+<h4>Article 3.1 — Coordinateur général</h4>
+<p>Le Coordinateur général assure la supervision globale des activités du collectif et veille à la bonne application des statuts et des règlements.</p>
+<h4>Article 3.2 — Coordinatrice générale adjointe</h4>
+<p>La Coordinatrice générale adjointe joue un rôle essentiel dans la vitalité et la cohésion du collectif. Aux côtés du Coordinateur général, elle veille à animer la vie du collectif, à renforcer le lien entre les licenciés, les bénévoles et les partenaires, et à faire vivre les valeurs associatives qui fondent l'identité de Meylan Handball TV.</p>
+<p>Elle participe à l'organisation des temps forts qui rythment la saison (tournois, soirées, évènements festifs ou solidaires) en favorisant la participation de tous et en encourageant l'esprit de convivialité. Attentive à la place des bénévoles, elle coordonne leur engagement, facilite leur intégration et veille à la reconnaissance de leur contribution.</p>
+<p>Elle contribue également à la circulation de l'information au sein du collectif et apporte un appui à la Coordination générale dans les tâches administratives et organisationnelles.</p>
+<p>Elle assure l'établissement du planning général du collectif. Elle établit le planning mensuel des activités internes (montages, publications, réunions, formations), en concertation avec le chef du département Gestion et Planification des Diffusions de l'ICR.</p>
+<h4>Article 3.3 — Fonctions administratives</h4>
+<p>Les fonctions administratives du collectif sont assurées par la Coordinatrice générale adjointe, qui peut les déléguer à tout membre. Elles comprennent notamment :</p>
+<ul>
+<li>La rédaction et la diffusion des convocations aux assemblées générales et aux réunions de la DCO ;</li>
+<li>La tenue à jour des listes de membres et des registres internes du collectif ;</li>
+<li>La rédaction et la conservation des procès-verbaux des assemblées générales et des réunions de la DCO ;</li>
+<li>La gestion de la correspondance officielle du collectif ;</li>
+<li>Le classement et l'archivage des documents officiels.</li>
+</ul>
+</div>
+<div class="doc-titre">Titre III — Instance Compétente des Retransmissions</div>
+<div class="doc-article">
+<h3>Article 4 — Nature et principes directeurs</h3>
+<p>L'Instance Compétente des Retransmissions (ICR) est une instance permanente, intégrée à la Direction de la Coordination Opérationnelle (DCO) aux côtés de la Coordination générale. Elle est l'organe de référence chargé de l'application, de l'interprétation et du respect des règlements du collectif, ainsi que de la régulation opérationnelle des retransmissions. Elle exerce ses attributions par ses trois départements, selon la répartition de l'article 5.</p>
+<p>Chaque chef de département siège à la DCO, porte la voix de son département dans les délibérations et assure la remontée des positions de l'ICR. Ses décisions s'imposent à l'ensemble des acteurs du dispositif et des membres du collectif.</p>
+<p>L'ICR exerce ses missions dans le respect :</p>
+<ul>
+<li>De la légalité interne ;</li>
+<li>De l'impartialité et de l'objectivité ;</li>
+<li>Du principe du contradictoire ;</li>
+<li>De l'égalité de traitement ;</li>
+<li>De la proportionnalité des décisions ;</li>
+<li>De la confidentialité des délibérations.</li>
+</ul>
+</div>
+<div class="doc-article">
+<h3>Article 5 — Départements et attributions</h3>
+<p>Chaque département de l'ICR est dirigé par un chef de département, dans les conditions des statuts, et exerce les attributions suivantes.</p>
+<h4>Article 5.1 — Gestion et Planification des Diffusions</h4>
+<p>Le département est notamment compétent, dans les conditions du Règlement applicable aux retransmissions des compétitions, pour :</p>
+<ul>
+<li>Établir le calendrier prévisionnel des retransmissions des compétitions ;</li>
+<li>Désigner les rencontres faisant l'objet d'une retransmission et les prioriser en fonction des moyens disponibles ;</li>
+<li>Définir et faire appliquer les protocoles applicables ;</li>
+<li>Autoriser, suspendre ou interdire une retransmission.</li>
+</ul>
+<h4>Article 5.2 — Officiels de Retransmission</h4>
+<p>Le département est notamment compétent, dans les conditions du Règlement des fonctions de retransmission, pour :</p>
+<ul>
+<li>Valider les équipes de retransmission et leurs rôles ;</li>
+<li>Désigner les responsables de retransmission pour chaque rencontre retransmise ;</li>
+<li>Instruire les accréditations et tenir le registre des accréditations ;</li>
+<li>Recevoir et suivre les comptes rendus de retransmission.</li>
+</ul>
+<h4>Article 5.3 — Inspection générale</h4>
+<p>Le département est notamment compétent, dans les conditions du Règlement disciplinaire et du Règlement des procédures électorales, pour :</p>
+<ul>
+<li>Veiller au respect des statuts et des règlements ;</li>
+<li>Traiter les signalements et les manquements aux obligations, engager et mener les procédures disciplinaires et prononcer les mesures appropriées ;</li>
+<li>Contrôler la régularité des processus électoraux et statuer sur les contestations ;</li>
+<li>Décider des mesures à prendre en cas d'incident ou de manquement.</li>
+</ul>
+<p>Toute situation non prévue par les règlements relève de la DCO.</p>
+</div>
+<div class="doc-article">
+<h3>Article 6 — Adjoints aux chefs de département</h3>
+<p>Chaque chef de département peut être assisté d'un ou plusieurs adjoints, nommés dans les conditions de l'article 7.2 des statuts, lorsque la complexité des missions du département le justifie. L'adjoint exerce les missions qui lui sont déléguées par le chef de département, sous l'autorité et la responsabilité de ce dernier, et le remplace en cas d'absence ou de déport.</p>
+<p>Peut être nommé adjoint tout membre remplissant les conditions d'éligibilité fixées pour les chefs de département par le Règlement des procédures électorales. La nomination intervient après consultation du chef de département concerné et du Coordinateur général ; cette consultation est informative et ne lie pas la décision de la Coordinatrice générale adjointe. La candidature peut être spontanée ou proposée par la Coordinatrice générale adjointe elle-même. La nomination précise le département et la date de prise d'effet et est communiquée sans délai à la DCO ainsi qu'à l'ensemble du collectif.</p>
+<p>Le mandat de l'adjoint prend fin par démission, empêchement définitif, révocation prononcée par la Coordinatrice générale adjointe, ou de plein droit avec celui du chef de département. En cas de vacance, la Coordinatrice générale adjointe procède à une nouvelle nomination dans les mêmes conditions.</p>
+</div>
+<div class="doc-article">
+<h3>Article 7 — Conflits d'intérêts et déport</h3>
+<p>Tout conflit d'intérêts réel ou potentiel d'un membre de la DCO impose une obligation immédiate de déport. Le déport est automatique, obligatoire et mentionné au procès-verbal.</p>
+<p>Lorsqu'un chef de département se trouve en situation de conflit d'intérêts sur une décision ou un dossier déterminé, les règles suivantes s'appliquent :</p>
+<ul>
+<li>Le chef de département concerné est automatiquement déporté pour toute la durée des délibérations et du vote relatifs à cette décision ;</li>
+<li>Son adjoint, s'il existe, le remplace pour le dossier concerné ; à défaut, la Coordination générale désigne un autre membre de la DCO pour assurer, à titre ad hoc, l'examen du dossier ;</li>
+<li>En aucun cas, un chef de département déporté ne peut participer aux débats, aux délibérations ni au vote portant sur la décision concernée.</li>
+</ul>
+<p>Ces dispositions s'appliquent sans préjudice des règles de déport propres au Département de l'Inspection générale, fixées par le Règlement disciplinaire.</p>
+</div>
+<div class="doc-article">
+<h3>Article 8 — Rapport annuel de l'ICR</h3>
+<p>L'Instance Compétente des Retransmissions établit, à l'issue de chaque saison sportive, un rapport annuel d'activité qu'elle présente à l'assemblée générale élective de fin de saison de Meylan Handball TV.</p>
+<p>Ce rapport est rédigé sous la responsabilité conjointe des trois chefs de département. Il est communiqué à la Coordination générale au moins 7 jours avant la tenue de l'assemblée générale.</p>
+<p>Le rapport annuel comprend obligatoirement les éléments suivants :</p>
+<ul>
+<li>Le nombre de signalements reçus au cours de la saison, ventilés par niveau de gravité ;</li>
+<li>Le nombre de signalements classés sans suite, avec mention des motifs retenus ;</li>
+<li>Le nombre de procédures ouvertes, closes et en cours ;</li>
+<li>La nature des mesures prononcées, présentées de manière anonymisée ;</li>
+<li>Un bilan des mesures conservatoires ordonnées ;</li>
+<li>Un état des contestations électorales traitées, le cas échéant ;</li>
+<li>Les éventuelles recommandations de l'ICR à destination de la Coordination générale ou de l'assemblée générale concernant l'évolution des règlements ou des pratiques internes.</li>
+</ul>
+<p>Les données nominatives ne figurent pas dans la version publique du rapport. Une version complète, incluant les éléments confidentiels, est conservée dans les archives internes de l'ICR et communicable à l'assemblée générale sur demande motivée, en session à huis clos.</p>
+</div>
+<div class="doc-titre">Titre IV — Adhésion et accréditation</div>
+<div class="doc-article">
+<h3>Article 9 — Conditions d'adhésion</h3>
+<h4>Article 9.1 — Procédure d'admission</h4>
+<p>L'adhésion est conditionnée à un échange préalable avec au moins un membre de la DCO, suivi d'une validation formelle par le Coordinateur général ou par la DCO. La DCO se réserve le droit de refuser une adhésion sans obligation de justification écrite.</p>
+<p>L'acceptation formelle du présent règlement général est requise préalablement à toute intégration effective au sein du collectif.</p>
+<h4>Article 9.2 — Période d'intégration</h4>
+<p>Une période d'intégration d'un mois peut être appliquée à toute nouvelle recrue. Pendant cette période, la personne pourra observer et participer de manière progressive afin d'évaluer son intérêt et son aptitude à intégrer le collectif de manière durable.</p>
+</div>
+<div class="doc-article">
+<h3>Article 10 — Questionnaires d'accréditation et d'aptitude obligatoire</h3>
+<p>Afin de garantir la qualité des retransmissions et la bonne répartition des responsabilités techniques, la Coordination générale a mis en place un questionnaire d'aptitude et d'accréditation destiné à évaluer les compétences, l'autonomie et la maîtrise des postes de Responsable de retransmission et de Commentateur sportif au sein de Meylan Handball TV. Les fonctions de responsable sont précisées par le Règlement des fonctions de retransmission.</p>
+<p>L'obtention de l'accréditation correspondante est obligatoire pour pouvoir être désigné sur un des deux postes lors d'une retransmission. Aucune affectation ne peut être attribuée à un membre non accrédité pour les postes concernés.</p>
+<p>En cas de non-obtention du niveau nécessaire, le membre ne peut pas être affecté au poste visé. La Coordination générale peut proposer un accompagnement, une formation interne ou une période d'observation. Le membre peut renouveler le questionnaire à une date fixée par la Coordination générale.</p>
+<p>En cas de non-respect volontaire de cette obligation, la Coordination générale peut saisir le Département de l'Inspection générale de l'ICR, conformément au Règlement disciplinaire.</p>
+<p>Les accréditations sont valables pour une saison sportive. Elles doivent être renouvelées au début de chaque saison en remplissant à nouveau le questionnaire d'aptitude prévu au présent article.</p>
+<p>En cas de changement significatif de matériel, de procédure ou de règlement, la Coordination générale peut exiger un renouvellement anticipé des accréditations concernées, avec un préavis minimum de 15 jours communiqué aux membres.</p>
+</div>
+<div class="doc-titre">Titre V — Matériel et production</div>
+<div class="doc-article">
+<h3>Article 11 — Respect de la charte graphique</h3>
+<p>Une charte graphique (logos, typographies, palettes de couleurs) et éditoriale (ton, style, vocabulaire) est à respecter strictement. Les membres doivent se conformer aux templates fournis.</p>
+<p>La charte graphique est disponible dans la section Documentation du site du collectif. Toute modification ou création de contenu ne respectant pas la charte doit être soumise à la Coordinatrice générale adjointe avant publication.</p>
+</div>
+<div class="doc-article">
+<h3>Article 12 — Respect du droit à l'image</h3>
+<p>Toutes les captations doivent respecter le droit à l'image des personnes concernées, y compris les joueurs, les officiels, les membres du staff, le public et les autres bénévoles incluant également les membres participants à la retransmission de Meylan Handball TV.</p>
+</div>
+<div class="doc-titre">Titre VI — Modification et entrée en vigueur des règlements</div>
+<div class="doc-article">
+<h3>Article 13 — Modification des règlements</h3>
+<p>Les règlements du collectif (règlement général, règlement applicable aux retransmissions des compétitions, règlement des fonctions de retransmission, règlement des procédures électorales et règlement disciplinaire) ne peuvent être modifiés que par l'assemblée générale, à la majorité absolue des voix exprimées, sur proposition de la DCO. Toute proposition de modification est soumise à la Coordination générale et toute modification est portée à la connaissance des membres.</p>
+<p>Toutefois, la Coordination générale peut procéder directement à la modification d'un règlement, sans vote de l'assemblée générale, lorsque les modifications proposées sont purement formelles, rédactionnelles ou ne portent pas atteinte au fonctionnement du collectif, ni aux droits et obligations de ses membres.</p>
+</div>
+<div class="doc-article">
+<h3>Article 14 — Entrée en vigueur</h3>
+<p>Chaque règlement entre en vigueur dès son adoption par l'assemblée générale. Il est opposable à l'ensemble des membres et des instances du collectif et s'applique immédiatement à toutes les personnes membres ou souhaitant le devenir. La version à jour est diffusée dans le mois qui suit l'assemblée, sur les supports internes du collectif.</p>
+</div>
 
       </div>
 
       <div class="doc-closing">
-        <p><strong>Meylan Handball TV — Règlement Général.</strong> Version du 26 septembre 2026. Pour toute question relative à l'interprétation de ce règlement, contactez le Bureau de la Coordination générale.</p>
+        <p><strong>Meylan Handball TV — Règlement Général.</strong> Version du 13 décembre 2026. Pour toute question relative à l'interprétation de ce règlement, contactez la Coordination générale.</p>
       </div>
     </section>
   </main>

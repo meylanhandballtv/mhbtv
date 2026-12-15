@@ -72,11 +72,8 @@ var CONFIG = {
      { id: "rr", texte: "Accrédité Responsable de retransmission", actif: true, type: "accreditation", fonctions: ["RR"], statuts: ["accredite"] }
    ─────────────────────────────────────────────────────────────────────── */
 var PREREQUIS = [
-  { id: "charte", texte: "Charte du membre signée", actif: true,
-    type: "booleen", champ: "charte" },
-  { id: "honorabilite", texte: "Attestation d'honorabilité valable", actif: true,
-    type: "date", champ: "honorabilite_fin" },
-  { id: "accreditation", texte: "Au moins une accréditation (accréditée ou en attente)", actif: true,
+  { id: "matchs", texte: "Au moins 3 retransmissions", actif: true, type: "nombre", champ: "matchs", min: 3 },
+  { id: "accreditation", texte: "Au moins une accréditation (accréditée ou en attente)", actif: false,
     type: "accreditation", fonctions: ["RR", "DO", "CS"], statuts: ["accredite", "attente"] }
 ];
 
@@ -163,7 +160,6 @@ var CHAMPS = [
   }},
   { groupe: "1. Au Micro", champs: {
     commente: "Matchs commentés",
-    manquements_commentaire: "Manquements au Règlement du Commentaire Sportif",
     presente: "Retransmissions présentées",
     interviews: "Interviews d'avant ou d'après-match menées",
     commente_enjeu: "Matchs à enjeu commentés ou présentés (finale, derby…)"
@@ -172,54 +168,37 @@ var CHAMPS = [
     regie: "Matchs en régie",
     camera: "Matchs sur un poste de caméra",
     pannes_gerees: "Pannes gérées en direct avec succès",
-    sequences_publiees: "Résumés, replays ou montages publiés",
-    regie_sans_coupure: "Retransmissions de régie sans coupure d'antenne"
   }},
-  { groupe: "3. Code Source", champs: {
-    outils_contribues: "Outils numériques MHBTV sur lesquels il a contribué (overlay, site, générateurs…)",
-    outils_maintenus: "Outils maintenus sur toute la saison",
-    outils_documentes: "Outils documentés pour les autres membres",
-    corrections_direct: "Anomalies corrigées en direct pendant un match",
-    outils_adoptes: "Nouveaux outils proposés et adoptés"
-  }},
-  { groupe: "4. Chef d'Orchestre", champs: {
+  { groupe: "3. Chef d'Orchestre", champs: {
     direction: "Retransmissions dirigées (en tant que Responsable de retransmission)",
-    rapports_dus: "Rapports d'incident à rendre",
-    rapports_rendus: "Rapports d'incident rendus dans les délais",
     direction_academie: "Matchs de l'Académie ou déplacements extérieurs dirigés",
     direction_enjeu: "Retransmissions à enjeu dirigées (finale, phase finale, grand événement)"
   }},
-  { groupe: "5. Tour de Contrôle", champs: {
+  { groupe: "4. Tour de Contrôle", champs: {
     operations_supervisees: "Retransmissions supervisées en tant que Sous-Directeur / Directeur des Opérations",
     plannings_etablis: "Plannings de retransmission établis",
     incidents_traites: "Incidents ou litiges traités",
     responsables_encadres: "Responsables de retransmission encadrés ou évalués"
   }},
-  { groupe: "6. Passeur de Savoir", champs: {
+  { groupe: "5. Passeur de Savoir", champs: {
     nouveaux_accompagnes: "Nouveaux membres accompagnés sur un match",
     tutorats_periode: "Tutorats menés sur toute une période",
-    formations_animees: "Sessions de formation animées",
-    supports_rediges: "Supports de formation rédigés",
     nouveaux_valides: "Nouveaux membres ayant validé leur QCM grâce à son accompagnement"
   }},
-  { groupe: "7. Pilier du Collectif", champs: {
+  { groupe: "6. Pilier du Collectif", champs: {
     ag: "Assemblées générales auxquelles il a participé",
     commissions: "Commissions ou groupes de travail dont il est membre",
-    reglements_rediges: "Règlements ou textes officiels auxquels il a contribué",
     reunions: "Réunions d'organisation suivies",
     actions_arbitrage: "Actions communes avec la commission d'arbitrage"
   }},
-  { groupe: "8. Cap Académie", champs: {
-    academie: "Matchs de l'Académie couverts",
+  { groupe: "7. Cap Académie", champs: {
     module_image: "Module « droit à l'image des mineurs » validé (true / false)",
     deplacements: "Déplacements à l'extérieur",
-    checklists: "Déplacements où la checklist de pré-départ a été utilisée",
-    clubs_couverts: "Clubs membres différents couverts (sur 8)"
+    clubs_couverts: "Clubs différents couverts (sur 8)"
   }},
-  { groupe: "9. Fair-Play Antenne", champs: {
+  { groupe: "8. Fair-Play Antenne", champs: {
     retards: "Retards ou absences non signalées",
     signalements: "Incidents ou risques signalés à temps",
-    qcm_reglements: "Note au QCM des règlements (sur 100, laisser à 0 si non passé)",
     manquements_confidentialite: "Manquements à la confidentialité des documents internes"
   }}
 ];

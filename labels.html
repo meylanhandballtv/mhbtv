@@ -321,7 +321,6 @@
       {id:'au-micro',fam:'antenne',nom:'Au Micro',court:'Micro',sous:'Commentaire, présentation, interviews',ind:[
         TEST('Être accrédité Commentateur sportif',['CS','CS_fin'],function(m){return accActive(m,'CS')},function(m){return libAcc(m,'CS')}),
         MIN('commente',1,'Matchs commentés : au moins {n}'),
-        TEST('Aucun manquement au Règlement du Commentaire Sportif (au moins 1 match commenté)',['commente','manquements_commentaire'],function(m){return num(m,'commente')>=1&&num(m,'manquements_commentaire')===0},function(m){return num(m,'manquements_commentaire')+' manquement(s)'}),
         SUM(['presente','interviews'],1,'Retransmissions présentées ou interviews menées : au moins {n}','antenne_plateau'),
         MIN('commente_enjeu',1,'Matchs à enjeu commentés ou présentés (finale, derby…) : au moins {n}')
       ]},
@@ -329,20 +328,10 @@
         SUM(['regie','camera'],1,'Matchs en régie ou à la caméra : au moins {n}','image_oblig'),
         SUM(['regie','camera'],6,'Volume à l\'image (régie + caméra) : au moins {n} matchs','image_volume'),
         MIN('pannes_gerees',1,'Pannes gérées en direct avec succès : au moins {n}'),
-        MIN('sequences_publiees',1,'Résumés, replays ou montages publiés : au moins {n}'),
-        MIN('regie_sans_coupure',1,'Retransmissions de régie sans coupure d\'antenne : au moins {n}')
-      ]},
-      {id:'code-source',fam:'antenne',nom:'Code Source',court:'Code',sous:'Outils numériques',ind:[
-        MIN('outils_contribues',1,'Outils numériques MHBTV sur lesquels il a contribué : au moins {n}'),
-        MIN('outils_maintenus',1,'Outils maintenus sur toute la saison : au moins {n}'),
-        MIN('outils_documentes',1,'Outils documentés pour les autres membres : au moins {n}'),
-        MIN('corrections_direct',1,'Anomalies corrigées en direct pendant un match : au moins {n}'),
-        MIN('outils_adoptes',1,'Nouveaux outils proposés et adoptés : au moins {n}')
       ]},
       {id:'chef-orchestre',fam:'direction',nom:"Chef d'Orchestre",court:'Chef',sous:'Responsable de retransmission',ind:[
         TEST("Détenir l'accréditation Responsable de retransmission",['RR','RR_fin'],function(m){return accActive(m,'RR')},function(m){return libAcc(m,'RR')}),
         MIN('direction',3,'Retransmissions dirigées : au moins {n}'),
-        TEST("Tous les rapports d'incident rendus dans les délais (au moins 1 à rendre)",['rapports_dus','rapports_rendus'],function(m){return num(m,'rapports_dus')>=1&&num(m,'rapports_rendus')>=num(m,'rapports_dus')},function(m){return num(m,'rapports_rendus')+' / '+num(m,'rapports_dus')}),
         MIN('direction_academie',1,'Matchs de l\'Académie ou déplacements extérieurs dirigés : au moins {n}'),
         MIN('direction_enjeu',1,'Retransmissions à enjeu dirigées (finale, phase finale, grand événement) : au moins {n}')
       ]},
@@ -356,30 +345,23 @@
       {id:'passeur-savoir',fam:'direction',nom:'Passeur de Savoir',court:'Passeur',sous:'Transmission',ind:[
         MIN('nouveaux_accompagnes',1,'Nouveaux membres accompagnés sur un match : au moins {n}'),
         MIN('tutorats_periode',1,'Tutorats menés sur toute une période : au moins {n}'),
-        MIN('formations_animees',1,'Sessions de formation animées : au moins {n}'),
-        MIN('supports_rediges',1,'Supports de formation rédigés : au moins {n}'),
         MIN('nouveaux_valides',1,'Nouveaux membres ayant validé leur QCM grâce à son accompagnement : au moins {n}')
       ]},
       {id:'pilier-collectif',fam:'collectif',nom:'Pilier du Collectif',court:'Pilier',sous:'Vie associative',ind:[
         MIN('ag',1,'Assemblées générales auxquelles il a participé : au moins {n}'),
         MIN('commissions',1,'Commissions ou groupes de travail dont il est membre : au moins {n}'),
-        MIN('reglements_rediges',1,'Règlements ou textes officiels auxquels il a contribué : au moins {n}'),
         MIN('reunions',3,'Réunions d\'organisation suivies : au moins {n}'),
         MIN('actions_arbitrage',1,'Actions communes avec la commission d\'arbitrage : au moins {n}')
       ]},
       {id:'cap-academie',fam:'collectif',nom:'Cap Académie',court:'Académie',sous:'Jeunes, déplacements et clubs hôtes',ind:[
-        MIN('academie',1,'Matchs de l\'Académie couverts : au moins {n}'),
         TEST('Module « droit à l\'image des mineurs » validé',['module_image'],function(m){return num(m,'module_image')>=1},function(m){return num(m,'module_image')>=1?'Oui':'Non'}),
         MIN('deplacements',2,'Déplacements à l\'extérieur : au moins {n}','deplacements_volume'),
-        MIN('checklists',1,'Déplacements avec la checklist de pré-départ utilisée : au moins {n}'),
-        MIN('clubs_couverts',4,'Clubs membres différents couverts (sur 8) : au moins {n}')
+        MIN('clubs_couverts',4,'Clubs différents couverts (sur 8) : au moins {n}')
       ]},
       {id:'fair-play',fam:'collectif',nom:'Fair-Play Antenne',court:'Fair-play',sous:'Déontologie et fiabilité',ind:[
         TEST('Aucune mesure disciplinaire en cours (et au moins 1 retransmission dans la saison)',['discipline_en_cours','matchs'],function(m){return!m.discipline_en_cours&&num(m,'matchs')>=1},function(m){return m.discipline_en_cours?'Mesure en cours':'Aucune'}),
         TEST('Ponctualité totale : aucun retard ni absence non signalée (au moins 1 retransmission)',['retards','matchs'],function(m){return num(m,'matchs')>=1&&num(m,'retards')===0},function(m){return num(m,'retards')+' retard(s)'}),
-        MIN('qcm_reglements',100,'Note au QCM des règlements (sur 100) : au moins {n}'),
         TEST('Aucun manquement à la confidentialité des documents internes (au moins 1 retransmission)',['manquements_confidentialite','matchs'],function(m){return num(m,'matchs')>=1&&num(m,'manquements_confidentialite')===0},function(m){return num(m,'manquements_confidentialite')+' manquement(s)'}),
-        MIN('signalements',1,'Incidents ou risques signalés à temps : au moins {n}')
       ]}
     ];
     var LB_ID={},FAM_BY={},MAXI=0;

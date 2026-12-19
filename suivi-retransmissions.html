@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi des retransmissions | Meylan Handball TV</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero-suivi {
+      position: relative;
+      height: 340px;
+      display: flex;
+      align-items: flex-end;
+      padding: 3rem 4rem;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0005 50%, #0a0a0a 100%);
+    }
+    .hero-suivi::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(232,0,29,0.03) 60px, rgba(232,0,29,0.03) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(232,0,29,0.03) 60px, rgba(232,0,29,0.03) 61px);
+    }
+    .hero-suivi::after {
+      content: 'LIVE';
+      position: absolute;
+      right: -1rem; bottom: -2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20vw;
+      color: rgba(232,0,29,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-accent { position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(232,0,29,0.15) 0%, transparent 70%); pointer-events: none; }
+
+    /* Compteurs */
+    .compteurs { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .compteur { display: flex; align-items: baseline; gap: 0.6rem; }
+    .compteur-n { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; line-height: 1; color: var(--white); }
+    .compteur-l { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
+
+    /* Barre de filtres */
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 2.25rem; }
+    .chip {
+      --prio: var(--muted);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem; font-weight: 600; letter-spacing: 0.03em;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .chip::before { content: ''; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--prio); }
+    .chip:hover { border-color: var(--prio); color: var(--white); }
+    .chip[aria-pressed="true"] {
+      color: var(--white);
+      border-color: var(--prio);
+      background: color-mix(in srgb, var(--prio) 16%, var(--card));
+    }
+    .chip:focus-visible, .btn-team:focus-visible, .select-cat:focus-visible, .reset:focus-visible, .modal-close:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 2px;
+    }
+    .select-cat {
+      background: var(--card); color: var(--white);
+      border: 1px solid var(--border); border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 600;
+      padding: 0.4rem 0.7rem;
+    }
+    .reset {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; text-decoration: underline;
+      padding: 0.4rem 0.3rem;
+    }
+    .reset:hover { color: var(--white); }
+    .filtres-sep { width: 1px; height: 1.6rem; background: var(--border); margin: 0 0.4rem; }
+
+    /* Titres de bloc */
+    .bloc-titre {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--red);
+      margin: 0 0 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .bloc-titre::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Cartes à venir */
+    .grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3.5rem; }
+    .carte {
+      --prio: var(--muted);
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--prio);
+      border-radius: 10px;
+      padding: 1.25rem 1.25rem 1.1rem;
+      display: flex; flex-direction: column; gap: 0.9rem;
+    }
+    .carte-haut { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+    .badge-prio {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em;
+      color: var(--prio);
+      background: color-mix(in srgb, var(--prio) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--prio) 40%, transparent);
+      border-radius: 3px;
+      padding: 0.15rem 0.5rem;
+    }
+    .carte-cat { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; line-height: 0.9; color: var(--white); }
+    .carte-match { font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--white); letter-spacing: 0.02em; line-height: 1.15; }
+    .carte-match small { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); letter-spacing: 0.03em; margin-top: 0.2rem; }
+    .carte-quand { font-size: 0.92rem; color: var(--white); }
+    .carte-quand span { color: var(--muted); }
+
+    .alerte-date {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700;
+      color: var(--gold); border: 1px solid rgba(240,180,41,0.35);
+      background: rgba(240,180,41,0.1); border-radius: 3px; padding: 0.1rem 0.45rem;
+      display: inline-block; margin-top: 0.4rem;
+    }
+
+    /* Progression : programmée > équipe composée > diffusée */
+    .etapes { display: flex; align-items: flex-start; list-style: none; margin: 0; padding: 0; }
+    .etape { flex: 1; position: relative; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .etape::before {
+      content: ''; display: block; width: 0.8rem; height: 0.8rem; border-radius: 50%;
+      margin: 0 auto 0.35rem; background: var(--darker); border: 2px solid var(--border); position: relative; z-index: 1;
+    }
+    .etape::after {
+      content: ''; position: absolute; top: 0.4rem; left: -50%; width: 100%; height: 2px; background: var(--border); z-index: 0;
+    }
+    .etape:first-child::after { display: none; }
+    .etape.faite { color: var(--white); }
+    .etape.faite::before { background: var(--prio); border-color: var(--prio); }
+    .etape.faite::after { background: var(--prio); }
+
+    .btn-team {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border); border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 0.55rem 0.9rem; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-team:hover { border-color: var(--prio); background: color-mix(in srgb, var(--prio) 12%, transparent); }
+    .attente { font-size: 0.85rem; color: var(--muted); padding: 0.55rem 0; }
+
+    /* Lignes compactes (diffusées) */
+    .liste-compacte { display: flex; flex-direction: column; gap: 0.4rem; }
+    .ligne {
+      --prio: var(--muted);
+      display: grid;
+      grid-template-columns: 7.5rem 3.5rem 1fr auto auto;
+      align-items: center; gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--prio);
+      border-radius: 6px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.9rem;
+    }
+    .ligne-date { color: var(--muted); font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 600; }
+    .ligne-cat { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; line-height: 1; color: var(--white); }
+    .ligne-match { color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 600; }
+    .ligne-match span { color: var(--muted); font-weight: 500; font-size: 0.9rem; margin-left: 0.5rem; }
+    .ligne-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .lien-mini {
+      background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--muted);
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700;
+      padding: 0.15rem 0.55rem; cursor: pointer; text-decoration: none;
+    }
+    .lien-mini:hover { color: var(--white); border-color: var(--prio); }
+    .lien-mini:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .ligne-statut { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+
+    .vide { color: var(--muted); padding: 1.5rem 0 3rem; font-size: 0.95rem; }
+
+    /* Modal équipe */
+    .modal-fond {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .modal-fond.ouvert { display: flex; }
+    .modal {
+      --prio: var(--red);
+      width: min(520px, 100%); max-height: 85vh; overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--prio);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+    .modal-tete { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+    .modal-titre { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: 1; color: var(--white); margin: 0 0 0.35rem; }
+    .modal-sous { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    .modal-close {
+      background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--muted);
+      width: 2.2rem; height: 2.2rem; font-size: 1.2rem; line-height: 1; cursor: pointer; flex-shrink: 0;
+    }
+    .modal-close:hover { color: var(--white); border-color: var(--white); }
+    .equipe-liste { list-style: none; margin: 0; padding: 0; }
+    .equipe-liste li {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.7rem 0; border-top: 1px solid var(--border);
+    }
+    .equipe-liste li:last-child { border-bottom: 1px solid var(--border); }
+    .equipe-poste { color: var(--muted); font-size: 0.9rem; }
+    .equipe-nom { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); text-align: right; }
+    .modal-note { margin: 1.1rem 0 0; font-size: 0.9rem; color: var(--white); background: var(--darker); border-radius: 6px; padding: 0.75rem 0.9rem; }
+
+    @media (max-width: 1050px) { .grille { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 700px) {
+      .hero-suivi { padding: 2rem 1.5rem; height: 300px; }
+      .grille { grid-template-columns: 1fr; }
+      .ligne { grid-template-columns: 1fr auto; gap: 0.4rem 0.8rem; }
+      .ligne-date { grid-column: 1; }
+      .ligne-cat { grid-column: 2; text-align: right; }
+      .ligne-match { grid-column: 1 / -1; }
+      .ligne-actions { grid-column: 1 / -1; }
+      .ligne-statut { display: none; }
+      .filtres-sep { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <script src="nav.js"></script>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero-suivi">
+      <div class="hero-accent"></div>
+      <div class="hero-content" style="position:relative;z-index:1;">
+        <div class="hero-eyebrow">Saison 2026-2027</div>
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);line-height:0.9;color:var(--white);">Suivi des <em style="color:var(--red);font-style:normal;">retransmissions</em></h1>
+        <p class="hero-sub">Où en est la couverture de chaque match : programmée, équipe composée, diffusée.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="compteurs" id="compteurs" aria-live="polite"></div>
+
+      <div class="filtres" id="filtres" role="group" aria-label="Filtres"></div>
+
+      <h2 class="bloc-titre">À venir</h2>
+      <div id="a-venir"></div>
+
+      <h2 class="bloc-titre">Déjà diffusées</h2>
+      <div id="diffusees"></div>
+    </section>
+  </main>
+
+  <!-- Modal équipe -->
+  <div class="modal-fond" id="modal-fond">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+      <div class="modal-tete">
+        <div>
+          <h2 class="modal-titre" id="modal-titre"></h2>
+          <p class="modal-sous" id="modal-sous"></p>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Fermer">×</button>
+      </div>
+      <div id="modal-corps"></div>
+    </div>
+  </div>
+
+  <script src="retransmissions-data.js"></script>
+  <script>
+  (function () {
+    /* ---------- Utilitaires ---------- */
+    var ORDRE_STATUTS = ['programmee', 'equipe', 'diffusee'];
+
+    function esc(t) {
+      return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function cat(c) { return esc(String(c).replace(/^-/, '\u2212')); }
+    function horodatage(r) { return (r.date || '') + 'T' + (r.heure || '00:00'); }
+    function dateLongue(r) {
+      var d = new Date(r.date + 'T12:00:00');
+      if (isNaN(d)) return esc(r.date);
+      var s = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+    function dateCourte(r) {
+      var d = new Date(r.date + 'T12:00:00');
+      if (isNaN(d)) return esc(r.date);
+      return d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+    function heure(r) { return esc((r.heure || '').replace(':', ' h ')); }
+    function aujourdhui() {
+      var d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function prio(r) { return PRIORITES[r.priorite] || { libelle: 'Priorité non définie', couleur: '#888' }; }
+    function titreMatch(r) {
+      return r.domicile === false ? esc(r.adversaire) + ' \u2013 MHB' : 'MHB \u2013 ' + esc(r.adversaire);
+    }
+
+    /* ---------- État des filtres ---------- */
+    var filtrePrio = {};   // { 1: true, ... }
+    var filtreCat = '';
+
+    function visible(r) {
+      var prioActives = Object.keys(filtrePrio).filter(function (k) { return filtrePrio[k]; });
+      if (prioActives.length && !filtrePrio[r.priorite]) return false;
+      if (filtreCat && r.categorie !== filtreCat) return false;
+      return true;
+    }
+
+    /* ---------- Rendu : compteurs ---------- */
+    function rendreCompteurs() {
+      var html = ORDRE_STATUTS.map(function (s) {
+        var n = RETRANSMISSIONS.filter(function (r) { return r.statut === s; }).length;
+        var libelle = s === 'programmee' ? 'programmées' : s === 'equipe' ? 'équipes composées' : 'diffusées';
+        return '<div class="compteur"><span class="compteur-n">' + n + '</span><span class="compteur-l">' + libelle + '</span></div>';
+      }).join('');
+      document.getElementById('compteurs').innerHTML = html;
+    }
+
+    /* ---------- Rendu : filtres ---------- */
+    function rendreFiltres() {
+      var chips = Object.keys(PRIORITES).map(function (n) {
+        var p = PRIORITES[n];
+        return '<button type="button" class="chip" data-prio="' + n + '" aria-pressed="' + (!!filtrePrio[n]) + '" style="--prio:' + esc(p.couleur) + '">Niveau ' + n + '<span class="sr" style="position:absolute;left:-9999px"> ' + esc(p.libelle) + '</span></button>';
+      }).join('');
+      var options = '<option value="">Toutes les équipes</option>' + CATEGORIES.map(function (c) {
+        return '<option value="' + esc(c) + '"' + (c === filtreCat ? ' selected' : '') + '>' + cat(c) + '</option>';
+      }).join('');
+      var actif = filtreCat || Object.keys(filtrePrio).some(function (k) { return filtrePrio[k]; });
+      document.getElementById('filtres').innerHTML =
+        chips + '<span class="filtres-sep"></span>' +
+        '<select class="select-cat" id="select-cat" aria-label="Équipe du club">' + options + '</select>' +
+        (actif ? '<button type="button" class="reset" id="reset">Réinitialiser</button>' : '');
+
+      document.querySelectorAll('.chip').forEach(function (b) {
+        b.title = PRIORITES[b.dataset.prio].libelle;
+        b.addEventListener('click', function () {
+          filtrePrio[b.dataset.prio] = !filtrePrio[b.dataset.prio];
+          rendreTout();
+        });
+      });
+      document.getElementById('select-cat').addEventListener('change', function (e) {
+        filtreCat = e.target.value; rendreTout();
+      });
+      var rs = document.getElementById('reset');
+      if (rs) rs.addEventListener('click', function () { filtrePrio = {}; filtreCat = ''; rendreTout(); });
+    }
+
+    /* ---------- Rendu : cartes à venir ---------- */
+    function carteHtml(r) {
+      var p = prio(r);
+      var idx = ORDRE_STATUTS.indexOf(r.statut);
+      var etapes = ORDRE_STATUTS.map(function (s, i) {
+        return '<li class="etape' + (i <= idx ? ' faite' : '') + '"' + (i === idx ? ' aria-current="step"' : '') + '>' + esc(STATUTS[s]) + '</li>';
+      }).join('');
+      var depasse = r.date < aujourdhui();
+      var action = r.statut === 'equipe'
+        ? '<button type="button" class="btn-team" data-id="' + esc(r.id) + '">Voir l\u2019équipe (' + (r.equipe || []).length + ')</button>'
+        : '<div class="attente">Équipe non composée</div>';
+      var details = [r.competition, r.domicile === false ? 'Extérieur' : 'Domicile', r.lieu].filter(Boolean).map(esc).join(' \u2022 ');
+      return '<article class="carte" style="--prio:' + esc(p.couleur) + '">' +
+        '<div class="carte-haut">' +
+          '<div><span class="badge-prio">Niveau ' + esc(r.priorite) + ' \u2013 ' + esc(p.libelle) + '</span></div>' +
+          '<div class="carte-cat">' + cat(r.categorie) + '</div>' +
+        '</div>' +
+        '<div class="carte-match">' + titreMatch(r) + '<small>' + details + '</small></div>' +
+        '<div class="carte-quand">' + dateLongue(r) + ' <span>\u00e0 ' + heure(r) + '</span>' +
+          (depasse ? '<br><span class="alerte-date">Date dépassée : statut à mettre à jour</span>' : '') +
+        '</div>' +
+        '<ol class="etapes" aria-label="Avancement">' + etapes + '</ol>' +
+        action +
+      '</article>';
+    }
+
+    function rendreAVenir() {
+      var liste = RETRANSMISSIONS.filter(function (r) { return r.statut !== 'diffusee' && visible(r); })
+        .sort(function (a, b) { return horodatage(a) < horodatage(b) ? -1 : 1; });
+      var conteneur = document.getElementById('a-venir');
+      conteneur.innerHTML = liste.length
+        ? '<div class="grille">' + liste.map(carteHtml).join('') + '</div>'
+        : '<p class="vide">Aucune retransmission à venir ne correspond à ces filtres.</p>';
+    }
+
+    /* ---------- Rendu : lignes compactes diffusées ---------- */
+    function ligneHtml(r) {
+      var p = prio(r);
+      var actions = '';
+      if (r.equipe && r.equipe.length) actions += '<button type="button" class="lien-mini btn-team-mini" data-id="' + esc(r.id) + '">Équipe</button>';
+      if (r.replay) actions += '<a class="lien-mini" href="' + esc(r.replay) + '" target="_blank" rel="noopener">Replay</a>';
+      return '<div class="ligne" style="--prio:' + esc(p.couleur) + '" title="Niveau ' + esc(r.priorite) + ' \u2013 ' + esc(p.libelle) + '">' +
+        '<div class="ligne-date">' + dateCourte(r) + '</div>' +
+        '<div class="ligne-cat">' + cat(r.categorie) + '</div>' +
+        '<div class="ligne-match">' + titreMatch(r) + '<span>' + esc(r.competition || '') + '</span></div>' +
+        '<div class="ligne-actions">' + actions + '</div>' +
+        '<div class="ligne-statut">Niveau ' + esc(r.priorite) + '</div>' +
+      '</div>';
+    }
+
+    function rendreDiffusees() {
+      var liste = RETRANSMISSIONS.filter(function (r) { return r.statut === 'diffusee' && visible(r); })
+        .sort(function (a, b) { return horodatage(a) < horodatage(b) ? 1 : -1; });
+      document.getElementById('diffusees').innerHTML = liste.length
+        ? '<div class="liste-compacte">' + liste.map(ligneHtml).join('') + '</div>'
+        : '<p class="vide">Aucune retransmission diffusée ne correspond à ces filtres.</p>';
+    }
+
+    /* ---------- Modal ---------- */
+    var dernierDeclencheur = null;
+    function ouvrirModal(id, declencheur) {
+      var r = RETRANSMISSIONS.filter(function (x) { return x.id === id; })[0];
+      if (!r) return;
+      var p = prio(r);
+      document.getElementById('modal').style.setProperty('--prio', p.couleur);
+      document.getElementById('modal-titre').innerHTML = cat(r.categorie) + ' \u2022 ' + titreMatch(r);
+      document.getElementById('modal-sous').textContent =
+        dateLongue(r).replace(/&[^;]+;/g, '') + ' \u00e0 ' + (r.heure || '').replace(':', ' h ') +
+        ' \u2022 Niveau ' + r.priorite + ' \u2013 ' + p.libelle;
+      var equipe = r.equipe || [];
+      var corps = equipe.length
+        ? '<ul class="equipe-liste">' + equipe.map(function (m) {
+            return '<li><span class="equipe-poste">' + esc(m.poste) + '</span><span class="equipe-nom">' + esc(m.nom) + '</span></li>';
+          }).join('') + '</ul>'
+        : '<p class="vide" style="padding:0">Aucun membre renseigné pour cette retransmission.</p>';
+      if (r.note) corps += '<p class="modal-note">' + esc(r.note) + '</p>';
+      document.getElementById('modal-corps').innerHTML = corps;
+      dernierDeclencheur = declencheur || null;
+      document.getElementById('modal-fond').classList.add('ouvert');
+      document.getElementById('modal-close').focus();
+    }
+    function fermerModal() {
+      document.getElementById('modal-fond').classList.remove('ouvert');
+      if (dernierDeclencheur && document.body.contains(dernierDeclencheur)) dernierDeclencheur.focus();
+    }
+    document.getElementById('modal-close').addEventListener('click', fermerModal);
+    document.getElementById('modal-fond').addEventListener('click', function (e) {
+      if (e.target.id === 'modal-fond') fermerModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') fermerModal();
+    });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.btn-team, .btn-team-mini');
+      if (b) ouvrirModal(b.dataset.id, b);
+    });
+
+    /* ---------- Démarrage ---------- */
+    function rendreTout() {
+      rendreCompteurs();
+      rendreFiltres();
+      rendreAVenir();
+      rendreDiffusees();
+    }
+    rendreTout();
+  })();
+  </script>
+
+  <script src="footer.js"></script>
+</body>
+</html>

@@ -25,7 +25,7 @@ const STATUTS = {
 };
 
 /* --- Catégories d'équipes du club (ordre des filtres) -------------------- */
-const CATEGORIES = ["-11", "-13", "-15", "-18", "Séniors"];
+const CATEGORIES = ["-13G1", "-13G2", "-13F", "-15G1", "-15G2", "-15F1", "-15F2", "-18G1", "-18G2", "-18F", "SG1", "SG2", "SF1", "SF2"];
 
 /* --- Retransmissions ------------------------------------------------------
    statut     : "programmee" | "equipe" | "diffusee"
@@ -47,130 +47,117 @@ const CATEGORIES = ["-11", "-13", "-15", "-18", "Séniors"];
 const RETRANSMISSIONS = [
 
   {
-    id: "2026-11-22-moins15",
-    statut: "diffusee",
-    categorie: "-15",
-    adversaire: "Eybens",
-    domicile: false,
-    lieu: "Eybens",
-    competition: "Coupe Jacques Battu",
-    date: "2026-11-22",
-    heure: "15:00",
-    priorite: 3,
-    equipe: [
-      { poste: "Responsable de retransmission", nom: "Nicolas MARIN" },
-      { poste: "Cadreur",                       nom: "Tim TOUR" },
-      { poste: "Commentateur",                  nom: "Yoan DUSSERT" }
-    ],
-    replay: "",
-    note: ""
-  },
-
-  {
-    id: "2026-12-06-seniors",
-    statut: "diffusee",
-    categorie: "Séniors",
-    adversaire: "GSMH",
+    statut: "programmee",
+    categorie: "-18G1",
+    adversaire: "Drac Isère",
     domicile: true,
-    lieu: "Gymnase de Meylan",
+    lieu: "Gymnase des Buclos, Meylan",
     competition: "Championnat",
-    date: "2026-12-06",
-    heure: "20:30",
+    date: "",
+    heure: "",
     priorite: 2,
-    equipe: [
-      { poste: "Responsable de retransmission", nom: "Emmanuel ALVES DE MOURA" },
-      { poste: "Régie score / overlay",         nom: "Kylian TOUR" },
-      { poste: "Cadreur",                       nom: "Ennio ARIZZI" },
-      { poste: "Commentateur",                  nom: "Younes CHIKER" }
-    ],
+    /*equipe: [
+      { poste: "Responsable de retransmission", nom: "" },
+      { poste: "Cadreur",                       nom: "" },
+      { poste: "Commentateur",                  nom: "" }
+    ],*/
     replay: "",
     note: ""
   },
 
-  {
-    id: "2026-12-20-moins18",
-    statut: "equipe",
-    categorie: "-18",
-    adversaire: "Domène",
+   {
+    statut: "programmee",
+    categorie: "-18G2",
+    adversaire: "Chambéry",
     domicile: true,
-    lieu: "Gymnase de Meylan",
+    lieu: "Gymnase des Buclos, Meylan",
     competition: "Championnat",
-    date: "2026-12-20",
-    heure: "16:00",
+    date: "",
+    heure: "",
     priorite: 1,
-    equipe: [
-      { poste: "Directeur des Opérations",      nom: "Nicolas MARIN" },
-      { poste: "Responsable de retransmission", nom: "Emmanuel ALVES DE MOURA" },
-      { poste: "Cadreur",                       nom: "Tim TOUR" },
-      { poste: "Cadreur",                       nom: "Lancelot COMBAT" },
-      { poste: "Régie score / overlay",         nom: "Kylian TOUR" },
-      { poste: "Commentateur",                  nom: "Yoan DUSSERT" }
-    ],
-    note: "Arrivée de l'équipe à 14 h 30 pour l'installation."
-  },
-
-  {
-    id: "2027-01-10-seniors",
-    statut: "equipe",
-    categorie: "Séniors",
-    adversaire: "Voiron",
-    domicile: true,
-    lieu: "Gymnase de Meylan",
-    competition: "Championnat",
-    date: "2027-01-10",
-    heure: "15:00",
-    priorite: 2,
-    equipe: [
-      { poste: "Responsable de retransmission", nom: "Tanguy VIALLON" },
-      { poste: "Cadreur",                       nom: "Ennio ARIZZI" },
-      { poste: "Commentateur",                  nom: "Younes CHIKER" }
-    ],
+    /*equipe: [
+      { poste: "Responsable de retransmission", nom: "" },
+      { poste: "Cadreur",                       nom: "" },
+      { poste: "Commentateur",                  nom: "" }
+    ],*/
+    replay: "",
     note: ""
   },
 
-  {
-    id: "2027-01-17-moins13",
+   {
     statut: "programmee",
-    categorie: "-13",
-    adversaire: "Échirolles",
-    domicile: false,
-    lieu: "Échirolles",
-    competition: "Championnat",
-    date: "2027-01-17",
-    heure: "14:00",
-    priorite: 4,
-    equipe: [],
-    note: ""
-  },
-
-  {
-    id: "2027-01-24-moins15",
-    statut: "programmee",
-    categorie: "-15",
-    adversaire: "Saint-Égrève",
+    categorie: "-15G1",
+    adversaire: "St Genix",
     domicile: true,
-    lieu: "Gymnase de Meylan",
-    competition: "Coupe Jacques Battu",
-    date: "2027-01-24",
-    heure: "17:30",
+    lieu: "Gymnase des Buclos, Meylan",
+    competition: "Championnat",
+    date: "",
+    heure: "",
     priorite: 3,
-    equipe: [],
+    /*equipe: [
+      { poste: "Responsable de retransmission", nom: "" },
+      { poste: "Cadreur",                       nom: "" },
+      { poste: "Commentateur",                  nom: "" }
+    ],*/
+    replay: "",
     note: ""
   },
 
-  {
-    id: "2027-02-07-moins11",
+   {
     statut: "programmee",
-    categorie: "-11",
-    adversaire: "Fontaine",
+    categorie: "-15F2",
+    adversaire: "Crolles",
     domicile: true,
-    lieu: "Gymnase de Meylan",
-    competition: "Plateau",
-    date: "2027-02-07",
-    heure: "10:00",
-    priorite: 5,
-    equipe: [],
+    lieu: "Gymnase des Buclos, Meylan",
+    competition: "Championnat",
+    date: "",
+    heure: "",
+    priorite: 3,
+    /*equipe: [
+      { poste: "Responsable de retransmission", nom: "" },
+      { poste: "Cadreur",                       nom: "" },
+      { poste: "Commentateur",                  nom: "" }
+    ],*/
+    replay: "",
     note: ""
-  }
+  },
+
+   {
+    statut: "programmee",
+    categorie: "-13G1",
+    adversaire: "Albertville",
+    domicile: true,
+    lieu: "Gymnase des Buclos, Meylan",
+    competition: "Championnat",
+    date: "",
+    heure: "",
+    priorite: 2,
+    /*equipe: [
+      { poste: "Responsable de retransmission", nom: "" },
+      { poste: "Cadreur",                       nom: "" },
+      { poste: "Commentateur",                  nom: "" }
+    ],*/
+    replay: "",
+    note: ""
+  },
+
+   {
+    statut: "programmee",
+    categorie: "-13F1",
+    adversaire: "Chambéry/La Motte",
+    domicile: true,
+    lieu: "Gymnase des Buclos, Meylan",
+    competition: "Championnat",
+    date: "",
+    heure: "",
+    priorite: 1,
+    /*equipe: [
+      { poste: "Responsable de retransmission", nom: "" },
+      { poste: "Cadreur",                       nom: "" },
+      { poste: "Commentateur",                  nom: "" }
+    ],*/
+    replay: "",
+    note: ""
+  },
 
 ];

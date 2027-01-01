@@ -19,7 +19,6 @@ async function demarrer(pret) {
   let session = null;
   try { session = JSON.parse(sessionStorage.getItem("mhbtv_session")); } catch (e) {}
   if (!session) return; // garde.js redirige vers connexion.html
-  if (!MEMBRES[session.id]) return message("Ce compte n’est pas dans la liste des membres (dispo-data.js).");
   try {
     firebase.initializeApp(FIREBASE_CONFIG);
     message("Chargement…");
@@ -30,4 +29,20 @@ async function demarrer(pret) {
   } catch (err) {
     message("Lecture impossible. Vérifiez la configuration et les règles Firebase.");
   }
+}
+
+function stats(liste) {
+  document.getElementById("stats").replaceChildren(...liste.map(([valeur, libelle]) => {
+    const d = el("div", null, "stat-item");
+    d.append(el("span", valeur, "stat-value"), el("span", libelle, "stat-label"));
+    return d;
+  }));
+}
+function tableau(colonnes) {
+  const cadre = el("div", null, "tbl-wrap"), table = el("table", null, "reg");
+  const tete = table.createTHead().insertRow();
+  colonnes.forEach(c => tete.append(el("th", c)));
+  cadre.append(table);
+  document.getElementById("contenu").append(cadre);
+  return table.createTBody();
 }

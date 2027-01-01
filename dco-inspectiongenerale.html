@@ -1,705 +1,110 @@
 <!DOCTYPE html>
 <html lang="fr">
-<script src="garde.js"></script>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inspection générale — Espace DCO | Meylan Handball TV</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .hero-home{position:relative;min-height:360px;display:flex;align-items:center;padding:6rem 4rem 3rem;overflow:hidden;background:var(--black)}
-    .hero-home::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,0,29,.08) 0%,transparent 60%),repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(255,255,255,.015) 80px,rgba(255,255,255,.015) 81px)}
-    .hero-home::after{content:'DCO';position:absolute;right:-2rem;bottom:-3rem;font-family:'Bebas Neue',sans-serif;font-size:22vw;color:rgba(232,0,29,.04);line-height:1;pointer-events:none;user-select:none}
-    .hero-content{position:relative;z-index:1;max-width:720px}
-    .live-badge{display:inline-flex;align-items:center;background:var(--red);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.3rem .8rem;border-radius:3px;margin-bottom:1.5rem}
-    .hero-home h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6.5rem);line-height:.9;letter-spacing:.02em;color:var(--white);margin-bottom:1.25rem}
-    .hero-home h1 em{color:var(--red);font-style:normal;display:block}
-    .hero-home p{font-size:1.02rem;color:var(--muted);max-width:560px;line-height:1.7}
-    .restricted-banner{background:rgba(232,0,29,.07);border-bottom:1px solid rgba(232,0,29,.2);padding:.65rem 4rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-    .restricted-banner b{color:var(--red);letter-spacing:.18em}
-    .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-    .stat-item{padding:1.6rem;text-align:center;border-right:1px solid var(--border)}
-    .stat-item:last-child{border-right:none}
-    .stat-value{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--red);line-height:1;display:block}
-    .stat-value.warn{color:var(--gold)}
-    .stat-label{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-
-    .toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
-    .toolbar input,.toolbar select,.form input,.form select,.form textarea{background:var(--darker);border:1px solid var(--border);border-radius:4px;color:var(--white);padding:.55rem .75rem;font-size:.88rem;font-family:inherit}
-    .toolbar input:focus,.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--red)}
-    .toolbar .grow{flex:1;min-width:180px}
-    .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
-    .tab{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .8rem;border-radius:3px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer}
-    .tab.on{background:var(--red);border-color:var(--red);color:var(--white)}
-    .tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-    table.reg{width:100%;border-collapse:collapse;min-width:780px}
-    .reg th{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--border)}
-    .reg td{padding:.8rem 1rem;font-size:.88rem;color:var(--white);border-bottom:1px solid var(--border);vertical-align:top}
-    .reg tr.row{cursor:pointer;transition:background .15s}
-    .reg tr.row:hover{background:rgba(232,0,29,.06)}
-    .reg tr:last-child td{border-bottom:none}
-    .reg .sub{display:block;font-size:.75rem;color:var(--muted);margin-top:.15rem}
-    .badge{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .55rem;border-radius:3px;background:rgba(232,0,29,.12);color:var(--red);border:1px solid rgba(232,0,29,.3);white-space:nowrap}
-    .badge.gold{background:rgba(240,180,41,.15);color:var(--gold);border-color:rgba(240,180,41,.3)}
-    .badge.grey{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
-    .late{color:var(--red);font-weight:700}.soon{color:var(--gold);font-weight:700}
-    .empty{padding:2.5rem;text-align:center;color:var(--muted);font-size:.9rem}
-
-    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:2rem 1rem}
-    .overlay.open{display:flex}
-    .modal{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;width:100%;max-width:820px;padding:1.75rem}
-    .modal h3{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.04em;color:var(--white);margin-bottom:1rem}
-    .form{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-    .form .full{grid-column:1/-1}
-    .form label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
-    .form input,.form select,.form textarea{width:100%}
-    .form textarea{min-height:70px;resize:vertical}
-    .form p{color:var(--white);font-size:.9rem;line-height:1.5}
-    code{background:var(--darker);padding:.1rem .35rem;border-radius:3px;color:var(--gold)}
-    .form .chk{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);letter-spacing:0;text-transform:none;font-family:inherit;font-weight:400}
-    .form .chk input{width:auto;accent-color:#e8001d}
-    .info{background:rgba(240,180,41,.08);border-left:3px solid var(--gold);border-radius:4px;padding:.8rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.6}
-    .info b{color:var(--white)}
-    .info.red{background:rgba(232,0,29,.07);border-left-color:var(--red)}
-    .modal-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
-    .modal-actions .sp{flex:1}
-
-    .rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-    .rule-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.3rem;transition:border-color .2s}
-    .rule-card:hover{border-color:var(--red)}
-    .rule-card .art{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:700}
-    .rule-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin:.3rem 0}
-    .rule-card p{font-size:.84rem;color:var(--muted);line-height:1.6}
-    .bareme td,.bareme th{font-size:.82rem}
-    .bareme td:first-child{font-family:'Barlow Condensed',sans-serif;font-weight:700;white-space:nowrap}
-    @media(max-width:900px){
-      .hero-home{padding:5rem 1.5rem 3rem}.restricted-banner{padding:.65rem 1.5rem}
-      .stats-bar{grid-template-columns:1fr 1fr}.rules-grid,.form{grid-template-columns:1fr}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inspection générale — Espace DCO | Meylan Handball TV</title>
+<script src="garde.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.2rem}
+.box h3{font-family:'Barlow Condensed',sans-serif;color:var(--white);margin:0 0 .4rem}
+.box p,.box li,.note{color:var(--muted);font-size:.86rem;line-height:1.6}
+.box ul{padding-left:1.1rem;margin:0}
+.big{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--red);display:block}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.bar input,.bar select{background:var(--darker);color:var(--white);border:1px solid var(--border);border-radius:4px;padding:.5rem .7rem}
+.bar input{flex:1;min-width:180px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:.75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);font-size:.85rem;color:var(--white)}
+th{color:var(--muted);text-transform:uppercase;font-size:.72rem}
+small{display:block;color:var(--muted)}
+.late{color:var(--red);font-weight:700}
+details summary{cursor:pointer;color:var(--gold)}
+</style>
 </head>
 <body>
-  <script src="nav.js"></script>
-  <main class="page">
-    <div class="restricted-banner"><b>🔒 Accès réservé</b> Document interne destiné aux membres de la Direction de la Coordination Opérationnelle (DCO). Les dossiers sont confidentiels (art. 3). Ne pas diffuser.</div>
-
-    <section class="hero-home">
-      <div class="hero-content">
-        <div class="live-badge">Espace DCO</div>
-        <h1>Inspection<em>générale</em></h1>
-        <p>Suivi des dossiers disciplinaires de Meylan Handball TV selon le Règlement disciplinaire du 2 octobre 2026 : qualification par références du barème, échéances calculées et registre des dossiers traités.</p>
-      </div>
-    </section>
-
-    <div class="stats-bar">
-      <div class="stat-item"><span class="stat-value" id="s-total">0</span><span class="stat-label">Dossiers</span></div>
-      <div class="stat-item"><span class="stat-value" id="s-open">0</span><span class="stat-label">En cours</span></div>
-      <div class="stat-item"><span class="stat-value warn" id="s-late">0</span><span class="stat-label">Échéances dépassées</span></div>
-      <div class="stat-item"><span class="stat-value" id="s-sanc">0</span><span class="stat-label">Sanctions prononcées</span></div>
-    </div>
-
-    <!-- REGISTRE -->
-    <section class="section">
-      <h2 class="section-title">Registre <span>des dossiers</span></h2>
-      <div class="section-line"></div>
-      <div class="toolbar">
-        <input class="grow" id="q" type="search" placeholder="Rechercher (n° de dossier, mis en cause, signalant…)">
-        <button class="btn btn-outline" id="b-tpl" type="button">Copier un modèle de dossier</button>
-      </div>
-      <div class="tabs" id="tabs"></div>
-      <div class="tbl-wrap">
-        <table class="reg">
-          <thead><tr><th>Dossier</th><th>Mis en cause</th><th>Classe</th><th>Étape</th><th>Prochaine échéance</th><th>Sanction</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-        <div class="empty" id="empty" hidden>Aucun dossier à afficher.</div>
-      </div>
-      <p style="color:var(--muted);font-size:.8rem;margin-top:.9rem;max-width:760px">Les dossiers se saisissent dans le tableau <code>DOSSIERS</code> du script de cette page, avec un modèle commenté à copier. La classe, le palier, la prescription et les échéances sont calculés automatiquement. Cliquez sur une ligne pour ouvrir la fiche. Le registre officiel reste la référence.</p>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- DELAIS -->
-    <section class="section">
-      <h2 class="section-title">Procédure <span>et délais</span></h2>
-      <div class="section-line"></div>
-      <div class="rules-grid">
-        <div class="rule-card"><span class="art">Art. 8</span><h3>Signalement</h3><p>Adressé directement au Département, avec accusé de réception. Anonyme irrecevable sauf auto-saisine. Prescription : 4 mois dès la découverte des faits, 3 ans pour harcèlement, violence ou discrimination.</p></div>
-        <div class="rule-card"><span class="art">Art. 9</span><h3>Examen préliminaire · 3 jours</h3><p>Décision motivée, notifiée au signalant : classement, procédure simplifiée (classe 1) ou procédure complète (classes 2 à 4, ou faits contestés).</p></div>
-        <div class="rule-card"><span class="art">Art. 10</span><h3>Procédure simplifiée · 3 jours</h3><p>Le mis en cause est informé par écrit et dispose de 3 jours pour ses observations. Avertissement, blâme ou classement.</p></div>
-        <div class="rule-card"><span class="art">Art. 11</span><h3>Mesures conservatoires · 7 jours</h3><p>Retrait de poste, suspension d'accès ou retrait provisoire d'accréditation. 7 jours maximum, renouvelable une fois. Pas une sanction, déduite de la sanction éventuelle.</p></div>
-        <div class="rule-card"><span class="art">Art. 12</span><h3>Séance · 3 jours</h3><p>Visioconférence dans les 3 jours après l'ouverture de la procédure complète. Rapport, mis en cause, témoins ; le mis en cause parle en dernier. Un seul report en cas d'absence.</p></div>
-        <div class="rule-card"><span class="art">Art. 13</span><h3>Délibération et notification</h3><p>Huis clos le jour même, majorité (unanimité pour l'exclusion définitive). Décision transmise à la CG le lendemain, notifiée aux parties sous 2 jours, sans communication avant.</p></div>
-        <div class="rule-card"><span class="art">Art. 15</span><h3>Appel · 5 jours + 7 jours</h3><p>Appel motivé sous 5 jours, non suspensif, une seule fois. La formation d'appel statue sous 7 jours sans pouvoir aggraver. Décision notifiée sous 2 jours, définitive.</p></div>
-        <div class="rule-card"><span class="art">Art. 2 et 3</span><h3>Composition et déport</h3><p>Quorum de 3 membres, majorité. Tout conflit d'intérêts impose le déport et le remplacement. Récusation possible par écrit motivé, tranchée par les deux autres membres.</p></div>
-        <div class="rule-card"><span class="art">Art. 14</span><h3>Sanctions</h3><p>Avertissement, blâme, suspension de retransmission, suspension saison, exclusion temporaire, exclusion définitive, plus les accessoires de l'annexe (retrait d'accréditation, inéligibilité, formation, probatoire…).</p></div>
-      </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <section class="section">
-      <h2 class="section-title">Barème <span>des manquements</span></h2>
-      <div class="section-line"></div>
-      <div class="tbl-wrap"><table class="reg bareme">
-        <thead><tr><th>Classe</th><th>Palier 1 · sans aggravante</th><th>Palier 2 · aggravante(s)</th><th>Palier 3 · très aggravante(s)</th></tr></thead>
-        <tbody id="bar"></tbody>
-      </table></div>
-      <p style="color:var(--muted);font-size:.8rem;margin-top:.9rem;max-width:820px">Toute circonstance aggravante avérée impose au minimum le palier 2. Les atténuantes permettent le palier inférieur, jamais en classe 4. Récidive (même classe dans la saison) : palier supérieur au minimum. Période probatoire : tout nouveau manquement relève du palier 3. Cumul : trois avertissements, deux blâmes ou deux suspensions dans la saison entraînent la sanction du palier supérieur de la classe 2.</p>
-    </section>
-
-    <div class="divider"></div>
-
-    <section class="section">
-      <h2 class="section-title">Liste <span>des manquements</span></h2>
-      <div class="section-line"></div>
-      <p style="color:var(--muted);margin-bottom:1rem;max-width:760px">Ce sont les références à indiquer dans le champ <code>manquements</code> d'un dossier. La classe du dossier en est déduite automatiquement.</p>
-      <div class="toolbar"><input class="grow" id="mq-q" type="search" placeholder="Rechercher un manquement ou une référence (ex. VII, retard, matériel…)"></div>
-      <div class="tbl-wrap"><table class="reg bareme">
-        <thead><tr><th>Réf.</th><th>Manquement</th><th>Classe</th></tr></thead>
-        <tbody id="mq-rows"></tbody>
-      </table></div>
-    </section>
-  </main>
-
-  <div class="overlay" id="ov"><div class="modal">
-    <h3 id="m-title">Dossier</h3>
-    <div class="form" id="m-body"></div>
-    <div class="modal-actions">
-      <button class="btn btn-red" id="m-close" type="button">Fermer</button>
-      <span class="sp"></span>
-      <button class="btn btn-outline" id="m-copy" type="button">Copier le bloc du dossier</button>
-    </div>
-  </div></div>
-
-  <script>
-  /* ═══════════════════════════════════════════════════════════════════
-     DOSSIERS — C'EST ICI QU'ON AJOUTE LES DOSSIERS
-     ───────────────────────────────────────────────────────────────────
-     1. Copiez le MODÈLE ci-dessous (ou cliquez sur « Copier un modèle
-        de dossier » sur la page).
-     2. Collez-le entre les crochets [ ] du tableau DOSSIERS, à la suite
-        des autres dossiers (sans oublier la virgule après chaque }).
-     3. Remplacez les valeurs entre guillemets. Une date non connue reste "".
-     4. Les dates s'écrivent JJ/MM/AAAA. Pas besoin de calculer la classe,
-        le palier, la prescription ni les échéances : la page s'en charge.
-
-     MODÈLE :
-     {
-       numero: "IG-2026-001",           // Numéro du dossier
-       etape: "Examen préliminaire",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "08/11/2026",              // Date de réception du signalement
-       faits: "05/11/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Nom du signalant",   // ou "Auto-saisine"
-       mis_en_cause: "Nom du mis en cause",
-
-       // — La qualification —
-       manquements: ["III-10"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-     ═══════════════════════════════════════════════════════════════════ */
-  var DOSSIERS = [
-      {
-       numero: "IG-2026-010",           // Numéro du dossier
-       etape: "Clos",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "11/11/2026",              // Date de réception du signalement
-       faits: "11/11/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Emmanuel ALVES DE MOURA",   // ou "Auto-saisine"
-       mis_en_cause: "Younes CHIKER",
-
-       // — La qualification —
-       manquements: ["I-04", "I-11"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: true,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: ["récidive répétée"],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: true,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: true,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "11/11/2026",          // Date d'ouverture de la procédure complète
-       seance: "14/11/2026",                      // Date de la séance et de la délibération
-       notification: "19/11/2026",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "Exclusion temporaire de 10 retransmissions ferme et 54 retransmissions avec sursis",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-      {
-       numero: "IG-2026-009",           // Numéro du dossier
-       etape: "Clos",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "07/06/2026",              // Date de réception du signalement
-       faits: "07/06/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Xavier FINI",   // ou "Auto-saisine"
-       mis_en_cause: "Younes CHIKER",
-
-       // — La qualification —
-       manquements: ["I-11"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: true,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: ["récidive sur poste critique"],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: true,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "12/06/2026",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "Blame assorti d'un écartement des retransmissions réaliséees en  extérieur et de l'ensemble des matchs relevant de la Nationale 3 Féminine",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-      {
-       numero: "IG-2026-008",           // Numéro du dossier
-       etape: "Classé",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "28/08/2026",              // Date de réception du signalement
-       faits: "28/08/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Enzo ACHOUR",   // ou "Auto-saisine"
-       mis_en_cause: "Nabil SABAH",
-
-       // — La qualification —
-       manquements: ["I-19"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-      {
-       numero: "IG-2026-007",           // Numéro du dossier
-       etape: "Classé",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "08/11/2026",              // Date de réception du signalement
-       faits: "05/11/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Enzo ACHOUR",   // ou "Auto-saisine"
-       mis_en_cause: "Ennio ARIZZI",
-
-       // — La qualification —
-       manquements: ["I-02"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-      {
-       numero: "IG-2026-006",           // Numéro du dossier
-       etape: "Clos",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "18/04/2026",              // Date de réception du signalement
-       faits: "18/04/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Marie DAL ZOTTO",   // ou "Auto-saisine"
-       mis_en_cause: "Gaetan FERRE",
-
-       // — La qualification —
-       manquements: ["I-10"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "07/05/2026",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "Avertissement",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-      {
-       numero: "IG-2026-005",           // Numéro du dossier
-       etape: "Clos",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "07/05/2026",              // Date de réception du signalement
-       faits: "19/04/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Enzo ACHOUR",   // ou "Auto-saisine"
-       mis_en_cause: "Younes CHIKER",
-
-       // — La qualification —
-       manquements: ["I-11"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: ["récidive"],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: true,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "07/05/2026",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "Suspension de 3 retransmissions",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-      {
-       numero: "IG-2026-004",           // Numéro du dossier
-       etape: "Classé",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "03/04/2026",              // Date de réception du signalement
-       faits: "03/04/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "",   // ou "Auto-saisine"
-       mis_en_cause: "Gaetan FERRE",
-
-       // — La qualification —
-       manquements: ["I-10"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-      {
-       numero: "IG-2026-003",           // Numéro du dossier
-       etape: "Classé",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "21/03/2026",              // Date de réception du signalement
-       faits: "21/03/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "",   // ou "Auto-saisine"
-       mis_en_cause: "Younes CHIKER",
-
-       // — La qualification —
-       manquements: ["II-11", "II-04"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-      {
-       numero: "IG-2026-002",           // Numéro du dossier
-       etape: "Clos",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "31/01/2026",              // Date de réception du signalement
-       faits: "02/02/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "Enzo ACHOUR",   // ou "Auto-saisine"
-       mis_en_cause: "Dorina HELIE-JOLY",
-
-       // — La qualification —
-       manquements: ["III-03"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "01/02/2026",          // Date d'ouverture de la procédure complète
-       seance: "03/02/2026",                      // Date de la séance et de la délibération
-       notification: "14/02/2026",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "Accompagnement pédagogique sur le poste d'Officiel Technique Score",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-     {
-       numero: "IG-2026-001",           // Numéro du dossier
-       etape: "Classé",    // Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé
-
-       // — Le signalement —
-       recu: "08/02/2026",              // Date de réception du signalement
-       faits: "03/02/2026",             // Date de découverte des faits (départ de la prescription)
-       signalant: "",   // ou "Auto-saisine"
-       mis_en_cause: "Gaetan FERRE",
-
-       // — La qualification —
-       manquements: ["VIII-02"],         // Références de la liste en bas de page. Plusieurs : ["III-10", "VII-01"]
-       poste_critique: false,           // true si les faits concernent un poste critique (majore I-03 et II-03)
-       attenuantes: [],                 // ex. "absence d'antécédents", "reconnaissance spontanée des faits"
-       aggravantes: [],                 // ex. "faits après avertissement", "perturbation de la retransmission"
-       tres_aggravantes: [],            // ex. "récidive répétée", "victime mineure ou vulnérable"
-       recidive: false,                 // true si nouvelle faute de même classe dans la saison
-       probatoire: false,               // true si la personne est en période probatoire
-       deport: "",                      // Membre déporté et remplaçant, le cas échéant
-
-       // — Les dates de la procédure (laisser "" tant que ce n'est pas fait) —
-       mesure_conservatoire: "",        // Début de la mesure conservatoire
-       info_mis_en_cause: "",           // Procédure simplifiée : date d'information du mis en cause
-       ouverture_complete: "",          // Date d'ouverture de la procédure complète
-       seance: "",                      // Date de la séance et de la délibération
-       notification: "",                // Date de notification de la décision
-       appel: "",                       // Date de l'appel
-
-       // — L'issue —
-       decision: "",                    // Sanction prononcée ou classement motivé
-       notes: ""                        // Historique, remarques
-     },
-
-
-  ];
-  /* ════════════════════ FIN DE LA ZONE À MODIFIER ════════════════════ */
-
-  (function(){
-    var $=function(i){return document.getElementById(i)};
-    var ST=[["recu","Examen préliminaire"],["simplifiee","Procédure simplifiée"],["complete","Procédure complète"],["seance","Séance"],["notifie","Décision notifiée"],["appel","Appel"],["clos","Clos"],["classe","Classé"]];
-    var ROM=["I","II","III","IV","V","VI","VII","VIII"];
-    var CAT=["I — Présence, ponctualité et engagement","II — Accréditation, rôles et identité opérationnelle","III — Production, qualité technique et éditorial","IV — Matériel, équipements et ressources","V — Image du collectif et représentation externe","VI — Droits de diffusion, données personnelles et confidentialité","VII — Vie interne et relations entre membres","VIII — Responsabilités, gouvernance et atteintes à l'Inspection"];
-    var BAR={1:["Avertissement","Blâme","Suspension 2 retransmissions"],2:["Blâme","Suspension 3 retransmissions (+ formation si accréditation)","Suspension 5 retransmissions + retrait d'accréditation 1 mois"],3:["Suspension 4 retransmissions","Suspension saison + inéligibilité CG 1 an","Exclusion temporaire + inéligibilité CG 2 ans"],4:["Exclusion temporaire + retrait d'accréditation + inéligibilité CG 2 ans","Exclusion définitive","Exclusion définitive"]};
-    var LBL={1:"1 — Léger",2:"2 — Sérieux",3:"3 — Grave",4:"4 — Très grave"};
-    var RAW=["I-01|1|Absence prévenue 24h à 48h (72h poste critique), sans remplaçant proposé","I-02|1|Absence prévenue moins de 24h, motif légitime mais non prouvé ou tardif","I-03|2|Désistement de dernière minute sans motif légitime (classe 3 si poste critique)","I-04|3|Désistement de dernière minute ayant entraîné annulation ou direct dégradé","I-07|3|Désistements ou absences non justifiées répétés (2 ou plus sur la saison)","I-09|1|Départ anticipé avant la fin du bilan post-retransmission","I-10|2|Abandon de poste en cours de retransmission, poste secondaire","I-11|3|Abandon de poste en cours de retransmission, poste majeur ou critique","I-13|1|Retard injustifié de plus de 5 min entraînant un démarrage tardif","I-14|2|Retard de plus de 30 min sur un poste majeur ou critique","I-15|2|Retards injustifiés répétés (3 ou plus sur la saison)","I-16|1|Absence non justifiée à une réunion, un bilan ou une session obligatoire","I-17|2|Absence non justifiée à une formation obligatoire","I-18|3|Faux motif d'absence ou justificatif falsifié","I-19|2|Participation passive et volontaire lors d'une retransmission","I-20|2|Alcool ou substances avant ou pendant une retransmission",
-"II-01|1|Non-port du gilet MHBTV pendant la durée de l'événement","II-02|1|Changement de poste sans accord","II-03|2|Poste occupé sans accréditation valide (classe 3 si poste critique)","II-04|2|Refus d'appliquer une consigne du responsable de retransmission","II-05|3|Falsification d'une accréditation ou d'un questionnaire d'aptitude","II-06|4|Usurpation de rôle ou d'identité lors d'une retransmission",
-"III-01|2|Qualité image ou son volontairement négligée","III-02|1|Coupure intempestive du direct par négligence technique évitable","III-03|1|Matériel non vérifié avant la retransmission, dysfonctionnement","III-04|1|Non-respect du conducteur ou du plan de retransmission","III-05|2|Incident technique, comportemental ou matériel non déclaré","III-06|2|Effets, filtres, overlays ou incrustations non validés","III-07|2|Intervention non autorisée d'une personne extérieure en direct","III-08|1|Personnes non autorisées dans les espaces du collectif pendant une retransmission","III-09|3|Modification ou suppression non autorisée du générique, de l'habillage ou du jingle","III-10|3|Propos inappropriés en direct (insultes, humour déplacé, irrespectueux)","III-11|3|Prise de position polémique, partisane ou politique en direct","III-12|4|Dénigrement public d'un membre, du club ou d'un adversaire en direct",
-"IV-01|2|Non-respect des procédures d'utilisation ou de rangement, retour tardif du matériel","IV-02|3|Matériel utilisé à des fins personnelles ou prêté sans autorisation","IV-03|3|Dégradation de matériel par négligence","IV-04|3|Perte de matériel en déplacement sans signalement immédiat","IV-05|4|Dégradation volontaire de matériel ou d'équipements","IV-06|4|Détournement à profit personnel de ressources ou d'équipements","IV-07|3|Suppression non autorisée de fichiers, archives ou projets","IV-08|3|Accès non autorisé ou partage d'identifiants et de mots de passe",
-"V-01|2|Nom, logo ou identité visuelle MHBTV utilisés à des fins personnelles sans autorisation","V-02|2|Publication, modification ou suppression non autorisée de contenus au nom du collectif","V-03|3|Prise de parole publique au nom du collectif sans mandat, ou contenus attentatoires à son image","V-04|4|Compte ou page imitant le collectif ou l'un de ses membres","V-05|3|Contact non autorisé avec des partenaires ou sponsors au nom du collectif","V-06|4|Propos dénigrants ou diffamatoires envers le collectif ou ses membres","V-07|4|Fausses informations concernant le collectif ou ses membres",
-"VI-01|4|Retransmission non autorisée d'un événement privé ou protégé par des droits de diffusion","VI-02|3|Photos ou vidéos de membres publiées sans consentement explicite","VI-03|2|Enregistrement non autorisé d'une réunion interne","VI-04|3|Informations confidentielles révélées en direct","VI-05|3|Rushes, archives ou projets internes partagés à l'extérieur sans autorisation","VI-06|4|Informations confidentielles internes divulguées à l'extérieur (décisions, finances, données personnelles)",
-"VII-01|2|Comportement irrespectueux, moqueries ou propos humiliants envers un membre","VII-02|2|Comportement perturbateur en réunion ou session interne","VII-03|2|Refus persistant de coopérer avec un autre membre en production","VII-04|3|Commentaires blessants ou moqueries publiques envers un membre","VII-05|3|Mise à l'écart volontaire d'un membre (ostracisme)","VII-06|3|Conflit ouvert ou sabotage délibéré de la réputation d'un membre","VII-07|4|Propos ou attitudes discriminatoires, en direct ou non","VII-08|4|Cyberharcèlement envers un membre","VII-09|4|Harcèlement moral répété envers un membre","VII-10|4|Harcèlement sexuel","VII-11|4|Violence psychologique, manipulation ou intimidation envers un membre",
-"VIII-01|2|Conflit d'intérêts non déclaré dans une décision engageant le collectif","VIII-02|2|Non-réponse aux convocations de la Coordination générale dans un délai raisonnable","VIII-03|2|Inactivité caractérisée d'un responsable","VIII-04|3|Opacité, refus de rendre compte ou dépense non validée au nom du collectif","VIII-05|3|Abus de position hiérarchique","VIII-06|3|Décision engageant le collectif sans mandat, ou décision collective non respectée","VIII-07|4|Tentative d'intimidation ou de pression sur un membre de la commission disciplinaire","VIII-08|2|Absence de suppléant désigné sur un poste critique par la personne chargée de l'organisation"];
-    var MQ={};RAW.forEach(function(s){var p=s.split("|");MQ[p[0]]={c:+p[1],t:p[2]}});
-    var LONG3=["VII-07","VII-08","VII-09","VII-10","VII-11"];
-    var FD=[["Le dossier"],["numero","IG-2026-001","Numéro du dossier"],["etape","Examen préliminaire","Examen préliminaire | Procédure simplifiée | Procédure complète | Séance | Décision notifiée | Appel | Clos | Classé"],
-      ["Le signalement"],["recu","08/11/2026","Date de réception du signalement"],["faits","05/11/2026","Date de découverte des faits (départ de la prescription)"],["signalant","Nom du signalant","ou \"Auto-saisine\""],["mis_en_cause","Nom du mis en cause",""],
-      ["La qualification"],["manquements",["III-10"],"Références de la liste en bas de page. Plusieurs : [\"III-10\", \"VII-01\"]"],["poste_critique",false,"true si les faits concernent un poste critique (majore I-03 et II-03)"],["attenuantes",[],"ex. \"absence d'antécédents\", \"reconnaissance spontanée des faits\""],["aggravantes",[],"ex. \"faits après avertissement\", \"perturbation de la retransmission\""],["tres_aggravantes",[],"ex. \"récidive répétée\", \"victime mineure ou vulnérable\""],["recidive",false,"true si nouvelle faute de même classe dans la saison"],["probatoire",false,"true si la personne est en période probatoire"],["deport","","Membre déporté et remplaçant, le cas échéant"],
-      ["Les dates de la procédure (laisser \"\" tant que ce n'est pas fait)"],["mesure_conservatoire","","Début de la mesure conservatoire"],["info_mis_en_cause","","Procédure simplifiée : date d'information du mis en cause"],["ouverture_complete","","Date d'ouverture de la procédure complète"],["seance","","Date de la séance et de la délibération"],["notification","","Date de notification de la décision"],["appel","","Date de l'appel"],
-      ["L'issue"],["decision","","Sanction prononcée ou classement motivé"],["notes","","Historique, remarques"]];
-    var DB=DOSSIERS||[],cur=null,flt="all";
-
-    function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-    function pd(s){if(!s)return null;var m=String(s).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-      if(m)return new Date(+m[3],+m[2]-1,+m[1]);var p=String(s).split("-");return p.length==3?new Date(+p[0],+p[1]-1,+p[2]):null}
-    function add(s,n){var d=pd(s);if(!d)return null;d.setDate(d.getDate()+n);return d}
-    function fr(d){return d?d.toLocaleDateString("fr-FR"):"—"}
-    function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
-    function arr(a){return Array.isArray(a)?a:(a?[a]:[])}
-    function ek(d){var s=String(d.etape||"").toLowerCase().trim();for(var i=0;i<ST.length;i++)if(ST[i][0]==s||ST[i][1].toLowerCase()==s)return ST[i][0];return s||"recu"}
-    function el(d){for(var i=0;i<ST.length;i++)if(ST[i][0]==ek(d))return ST[i][1];return d.etape||"—"}
-    function isOpen(d){var k=ek(d);return k!="clos"&&k!="classe"}
-    function classe(d){var c=0;arr(d.manquements).forEach(function(r){var m=MQ[r];if(!m)return;var v=m.c;if((r=="I-03"||r=="II-03")&&d.poste_critique)v++;c=Math.max(c,Math.min(v,4))});return c}
-    function palier(d){var c=classe(d),a=arr(d.aggravantes).length,t=arr(d.tres_aggravantes).length,p=t?3:(a?2:1);
-      if(arr(d.attenuantes).length&&c&&c<4&&p>((a||t)?2:1))p--;
-      if(d.recidive)p=Math.min(p+1,3);if(d.probatoire)p=3;return p}
-    function sugg(d){var c=classe(d);return c?BAR[c][palier(d)-1]:null}
-    function presc(d){var f=pd(d.faits);if(!f)return null;
-      if(arr(d.manquements).some(function(r){return LONG3.indexOf(r)>-1}))f.setFullYear(f.getFullYear()+3);else f.setMonth(f.getMonth()+4);return f}
-    function next(d){
-      switch(ek(d)){
-        case"recu":return d.recu?{l:"Décision préliminaire",d:add(d.recu,3)}:null;
-        case"simplifiee":return d.info_mis_en_cause?{l:"Observations du mis en cause",d:add(d.info_mis_en_cause,3)}:null;
-        case"complete":return d.ouverture_complete?{l:"Séance",d:add(d.ouverture_complete,3)}:null;
-        case"seance":return d.seance?{l:"Notification aux parties",d:add(d.seance,2)}:null;
-        case"notifie":return d.notification?{l:"Limite d'appel",d:add(d.notification,5)}:null;
-        case"appel":return d.appel?{l:"Décision d'appel",d:add(d.appel,7)}:null;
-      }return null}
-    function late(d){var n=next(d);return !!(n&&isOpen(d)&&n.d<today())}
-    function dl(d){var n=next(d);if(!n||!isOpen(d))return"";var diff=Math.round((n.d-today())/864e5);
-      var c=diff<0?"late":(diff<=1?"soon":"");
-      var t=diff<0?"dépassée de "+(-diff)+" j":(diff==0?"aujourd'hui":"dans "+diff+" j");
-      return n.l+'<span class="sub '+c+'">'+fr(n.d)+" · "+t+"</span>"}
-
-    function render(){
-      var q=$("q").value.toLowerCase();
-      var list=DB.filter(function(d){
-        if(flt=="open"&&!isOpen(d))return false;
-        if(flt=="done"&&isOpen(d))return false;
-        if(flt=="late"&&!late(d))return false;
-        return !q||([d.numero,d.mis_en_cause,d.signalant,d.decision,arr(d.manquements).join(" ")].join(" ")).toLowerCase().indexOf(q)>-1});
-      list.sort(function(a,b){return ((pd(b.recu)||0)-(pd(a.recu)||0))});
-      $("rows").innerHTML=list.map(function(d){
-        var c=classe(d);
-        var cls=c?'<span class="badge '+(c>2?"":"gold")+'">'+esc(LBL[c])+'</span><span class="sub">'+esc(arr(d.manquements).join(", "))+"</span>":'<span class="badge grey">À qualifier</span>';
-        var sb=!isOpen(d)?"grey":(late(d)?"":"gold");
-        return '<tr class="row" data-i="'+DB.indexOf(d)+'"><td><b>'+esc(d.numero||"sans numéro")+'</b><span class="sub">Reçu le '+fr(pd(d.recu))+'</span></td><td>'+esc(d.mis_en_cause||"—")+'<span class="sub">Signalant : '+esc(d.signalant||"—")+'</span></td><td>'+cls+'</td><td><span class="badge '+sb+'">'+esc(el(d))+'</span></td><td>'+(dl(d)||'<span class="sub">—</span>')+'</td><td>'+esc(d.decision||"—")+'</td></tr>'}).join("");
-      $("empty").hidden=list.length>0;
-      $("empty").textContent=DB.length?"Aucun dossier ne correspond au filtre.":"Aucun dossier enregistré. Ajoutez-les dans le tableau DOSSIERS du script de cette page.";
-      $("s-total").textContent=DB.length;
-      $("s-open").textContent=DB.filter(isOpen).length;
-      $("s-late").textContent=DB.filter(late).length;
-      $("s-sanc").textContent=DB.filter(function(d){return d.decision&&ek(d)!="classe"}).length;
-      var T=[["all","Tous"],["open","En cours"],["late","Échéance dépassée"],["done","Clos et classés"]];
-      $("tabs").innerHTML=T.map(function(t){return '<button type="button" class="tab'+(flt==t[0]?" on":"")+'" data-f="'+t[0]+'">'+t[1]+"</button>"}).join("");
-    }
-
-    function show(d){
-      cur=d;$("m-title").textContent="Dossier "+(d.numero||"sans numéro");
-      var c=classe(d),l=arr(d.manquements);
-      var mqh=l.length?l.map(function(r){var m=MQ[r];return m?esc(r)+" — "+esc(m.t)+" (classe "+m.c+")":esc(r)+' — <span class="late">référence inconnue</span>'}).join("<br>"):"—";
-      var cir=[["Atténuantes",d.attenuantes],["Aggravantes",d.aggravantes],["Très aggravantes",d.tres_aggravantes]].map(function(x){return x[0]+" : "+(arr(x[1]).join(", ")||"aucune")}).join("<br>");
-      var f=[["Étape",el(d)],["Classe retenue",c?LBL[c]+(d.poste_critique?" (poste critique)":""):"À qualifier"],
-        ["Signalement reçu le",fr(pd(d.recu))],["Faits découverts le",fr(pd(d.faits))],
-        ["Auteur du signalement",d.signalant],["Personne mise en cause",d.mis_en_cause],
-        ["Mesure conservatoire depuis le",fr(pd(d.mesure_conservatoire))],["Mis en cause informé le",fr(pd(d.info_mis_en_cause))],
-        ["Procédure complète ouverte le",fr(pd(d.ouverture_complete))],["Séance / délibération le",fr(pd(d.seance))],
-        ["Décision notifiée le",fr(pd(d.notification))],["Appel formé le",fr(pd(d.appel))]];
-      var h=f.map(function(x){return "<div><label>"+x[0]+"</label><p>"+esc(x[1]||"—")+"</p></div>"}).join("");
-      h+='<div class="full"><label>Manquement(s) reprochés</label><p>'+mqh+"</p></div>";
-      h+='<div><label>Circonstances</label><p>'+(esc(cir).replace(/&lt;br&gt;/g,"<br>"))+"</p></div>";
-      h+='<div><label>Autres éléments</label><p>Récidive : '+(d.recidive?"oui":"non")+"<br>Période probatoire : "+(d.probatoire?"oui":"non")+"<br>Déport / récusation : "+esc(d.deport||"—")+"</p></div>";
-      h+='<div class="full"><label>Décision / sanction prononcée</label><p>'+esc(d.decision||"—")+"</p></div>";
-      var i=[],p=presc(d),n=next(d),s=sugg(d),k=ek(d);
-      if(p)i.push("<b>Prescription :</b> "+fr(p)+((d.recu&&pd(d.recu)>p)?' <span class="late">(signalement hors délai : classement possible, art. 9)</span>':""));
-      if(s)i.push("<b>Palier "+palier(d)+" · sanction du barème :</b> "+esc(s)+" <i>(à moduler par le Département, art. 14)</i>");
-      if(d.mesure_conservatoire)i.push("<b>Mesure conservatoire :</b> fin au plus tard le "+fr(add(d.mesure_conservatoire,7))+" (renouvelable une fois, art. 11)");
-      if(n&&isOpen(d))i.push("<b>Prochaine échéance :</b> "+n.l+" le "+fr(n.d));
-      if(k=="simplifiee"&&c>1)i.push('<span class="late">Classe '+c+' : la procédure simplifiée est réservée à la classe 1, ouvrir la procédure complète (art. 9).</span>');
-      if(k=="complete"&&c==1)i.push("Classe 1 : la procédure simplifiée est normalement applicable si les faits ne sont pas contestés (art. 9).");
-      if(c==4)i.push("Exclusion définitive : unanimité requise (art. 13).");
-      if(l.some(function(r){return r=="I-03"||r=="II-03"})&&!d.poste_critique)i.push("I-03 et II-03 passent en classe 3 si le poste est critique : indiquer <code>poste_critique: true</code> le cas échéant.");
-      i.push("Vérifier les conflits d'intérêts avant toute action (art. 3).");
-      h+='<div class="full info">'+i.join("<br>")+"</div>";
-      h+='<div class="full"><label>Notes et historique</label><p style="white-space:pre-wrap">'+esc(d.notes||"—")+"</p></div>";
-      $("m-body").innerHTML=h;$("ov").classList.add("open")}
-    function close(){$("ov").classList.remove("open");cur=null}
-
-    function bloc(d){
-      var o=["{"];
-      FD.forEach(function(f){
-        if(f.length==1){if(o.length>1)o.push("");o.push("  // — "+f[0]+" —");return}
-        var v;if(d){v=d[f[0]];if(v===undefined)v=Array.isArray(f[1])?[]:(typeof f[1]=="boolean"?false:"")}else v=f[1];
-        o.push("  "+f[0]+": "+JSON.stringify(v)+","+(d||!f[2]?"":"   // "+f[2]))});
-      o.push("},");return o.join("\n")}
-    function copy(btn,t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent=ok},function(){prompt("Copiez le texte :",t)})}
-
-    $("ov").addEventListener("click",function(e){if(e.target===$("ov"))close()});
-    $("m-close").onclick=close;
-    $("m-copy").onclick=function(){copy(this,bloc(cur||{}),"Copié ✓")};
-    $("b-tpl").onclick=function(){copy(this,bloc(null),"Modèle copié ✓")};
-    $("rows").addEventListener("click",function(e){var r=e.target.closest("tr.row");if(r)show(DB[+r.getAttribute("data-i")])});
-    $("tabs").addEventListener("click",function(e){var f=e.target.getAttribute("data-f");if(f){flt=f;render()}});
-    $("q").oninput=render;
-
-    $("bar").innerHTML=[1,2,3,4].map(function(c){return "<tr><td>"+LBL[c]+"</td>"+BAR[c].map(function(s){return "<td>"+s+"</td>"}).join("")+"</tr>"}).join("");
-    function renderMq(){
-      var q=$("mq-q").value.toLowerCase(),h="";
-      ROM.forEach(function(r,i){
-        var rows=RAW.filter(function(s){return s.split("|")[0].split("-")[0]==r}).filter(function(s){return !q||s.toLowerCase().indexOf(q)>-1||CAT[i].toLowerCase().indexOf(q)>-1});
-        if(!rows.length)return;
-        h+='<tr><td colspan="3" style="background:rgba(232,0,29,.06);font-family:\'Barlow Condensed\',sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem">'+CAT[i]+"</td></tr>";
-        rows.forEach(function(s){var p=s.split("|");h+="<tr><td style='color:var(--gold);font-weight:700;white-space:nowrap'>"+p[0]+"</td><td>"+esc(p[2])+"</td><td><span class='badge "+(+p[1]>2?"":"gold")+"'>"+p[1]+"</span></td></tr>"})});
-      $("mq-rows").innerHTML=h||'<tr><td colspan="3" class="empty">Aucun manquement trouvé.</td></tr>'}
-    $("mq-q").oninput=renderMq;
-    renderMq();render();
-  })();
-  </script>
-  <script src="footer.js"></script>
+<script src="nav.js"></script>
+<main class="page">
+<div class="wrap">
+  <p class="note">🔒 <b>Confidentiel.</b> Dossiers accessibles au seul Département et à la personne concernée. La Coordination générale ne reçoit que la décision (art. 11).</p>
+  <h1 class="section-title">Inspection <span>générale</span></h1>
+  <p class="note">Règlement disciplinaire, version du 13 décembre 2026.</p>
+  <div class="grid" id="stats"></div>
+
+  <h2 class="section-title">Registre <span>des dossiers</span></h2>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Rechercher un dossier, un nom…">
+    <select id="f"><option value="">Tous</option><option value="o">En cours</option><option value="c">Clos et classés</option></select>
+    <button class="btn btn-outline" id="tpl" type="button">Copier un modèle</button>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Dossier</th><th>Mis en cause</th><th>Qualification</th><th>Étape et échéance</th><th>Décision</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <h2 class="section-title">Niveaux <span>et mesures</span></h2>
+  <div class="grid">
+    <div class="box"><h3>Niveau 1 · léger</h3><p>Retard isolé, absence prévenue tard, oubli de gilet, consigne ou conducteur non respecté, remarque déplacée.</p><p><b>Procédure :</b> échange écrit ou oral.<br><b>Mesures :</b> rappel à l'ordre, avertissement, excuses ou réparation.<br><b>Effacement :</b> après une demi-saison sans nouveau fait.</p></div>
+    <div class="box"><h3>Niveau 2 · sérieux</h3><p>Désistement sans motif, absences ou retards répétés, abandon de poste, direct dégradé par négligence, poste sans accréditation, matériel dégradé ou prêté, usage non autorisé du nom, propos inappropriés, moqueries ou mise à l'écart.</p><p><b>Procédure :</b> faits écrits, 5 jours d'observations.<br><b>Mesures :</b> mentorat, mission collective, probatoire (1 saison max), poste restreint, suspension (5 retransmissions max), retrait d'accréditation (2 mois max).<br><b>Effacement :</b> après une saison.</p></div>
+    <div class="box"><h3>Niveau 3 · grave</h3><p>Direct annulé par désistement, falsification, dégradation volontaire, détournement, divulgation, fausses informations, parole sans mandat, discrimination, harcèlement, violence, pressions sur l'Inspection.</p><p><b>Procédure :</b> séance, parole en dernier, huis clos, un report.<br><b>Mesures :</b> retrait de fonction, inéligibilité DCO (7 mois max), retrait du vote en AG, suspension saison, mise à l'écart (2 saisons max, réexamen avant retour).<br><b>Unanimité :</b> suspension saison et mise à l'écart prolongée.<br><b>Conservation :</b> oui.</p></div>
+  </div>
+
+  <h2 class="section-title">Procédure <span>et repères</span></h2>
+  <div class="grid">
+    <div class="box"><h3>Composition (art. 2)</h3><p>Chef de l'Inspection (président), un chef d'un autre département à tour de rôle, un membre de la Coordination générale. Majorité. Déport si conflit d'intérêts, récusation possible.</p></div>
+    <div class="box"><h3>Saisine et examen (art. 6-7)</h3><p>Formulaire, écrit ou auto-saisine. Anonyme recevable si vérifiable. Décision sous 7 jours, délai prorogeable en informant les parties.</p></div>
+    <div class="box"><h3>Conservatoire (art. 8)</h3><p>7 jours max, renouvelable une fois. Déduite de la mesure.</p></div>
+    <div class="box"><h3>Appel (art. 12)</h3><p>Niveaux 2 et 3, sous 5 jours, non suspensif (suspension demandable). Jugé sous 7 jours, sans aggravation.</p></div>
+    <div class="box"><h3>Circonstances (art. 10)</h3><p><b>Atténuantes :</b> pas d'antécédent, aveu spontané, coopération, réparation.<br><b>Aggravantes :</b> abus de position, victime mineure ou vulnérable, préméditation, direct perturbé, atteinte aux instances.<br><b>Récidive :</b> niveau supérieur ou haut de fourchette. Sortie de fourchette motivée.</p></div>
+    <div class="box"><h3>Postes (art. 5)</h3><p><b>Critique :</b> réalisateur, OTSS.<br><b>Important :</b> commentateurs, caméra principale.<br><b>Secondaire :</b> autres caméras, interviews.<br>L'enjeu du poste peut justifier le niveau supérieur (art. 4).</p></div>
+  </div>
+</div>
+</main>
+<script>
+/* ═══ DOSSIERS : ajouter ici (dates JJ/MM/AAAA) ═══
+   niveau : 1, 2 ou 3 (à laisser vide pour les dossiers de l'ancien règlement)
+   etape : Examen | Observations | Séance | Décision notifiée | Appel | Clos | Classé
+   ancien : références de l'ancien barème, conservées pour l'historique */
+var DOSSIERS=[
+{numero:"IG-2026-010",etape:"Clos",recu:"11/11/2026",faits:"11/11/2026",signalant:"Emmanuel ALVES DE MOURA",mis_en_cause:"Younes CHIKER",ancien:["I-04","I-11"],poste_critique:true,tres_aggravantes:["récidive répétée"],recidive:true,probatoire:true,ouverture_complete:"11/11/2026",seance:"14/11/2026",notification:"19/11/2026",decision:"Exclusion temporaire de 10 retransmissions ferme et 54 retransmissions avec sursis"},
+{numero:"IG-2026-009",etape:"Clos",recu:"07/06/2026",faits:"07/06/2026",signalant:"Xavier FINI",mis_en_cause:"Younes CHIKER",ancien:["I-11"],poste_critique:true,tres_aggravantes:["récidive sur poste critique"],recidive:true,seance:"12/06/2026",decision:"Blame assorti d'un écartement des retransmissions réaliséees en  extérieur et de l'ensemble des matchs relevant de la Nationale 3 Féminine"},
+{numero:"IG-2026-008",etape:"Classé",recu:"28/08/2026",faits:"28/08/2026",signalant:"Enzo ACHOUR",mis_en_cause:"Nabil SABAH",ancien:["I-19"]},
+{numero:"IG-2026-007",etape:"Classé",recu:"08/11/2026",faits:"05/11/2026",signalant:"Enzo ACHOUR",mis_en_cause:"Ennio ARIZZI",ancien:["I-02"]},
+{numero:"IG-2026-006",etape:"Clos",recu:"18/04/2026",faits:"18/04/2026",signalant:"Marie DAL ZOTTO",mis_en_cause:"Gaetan FERRE",ancien:["I-10"],seance:"07/05/2026",decision:"Avertissement"},
+{numero:"IG-2026-005",etape:"Clos",recu:"07/05/2026",faits:"19/04/2026",signalant:"Enzo ACHOUR",mis_en_cause:"Younes CHIKER",ancien:["I-11"],aggravantes:["récidive"],recidive:true,seance:"07/05/2026",decision:"Suspension de 3 retransmissions"},
+{numero:"IG-2026-004",etape:"Classé",recu:"03/04/2026",faits:"03/04/2026",mis_en_cause:"Gaetan FERRE",ancien:["I-10"]},
+{numero:"IG-2026-003",etape:"Classé",recu:"21/03/2026",faits:"21/03/2026",mis_en_cause:"Younes CHIKER",ancien:["II-11","II-04"]},
+{numero:"IG-2026-002",etape:"Clos",recu:"31/01/2026",faits:"02/02/2026",signalant:"Enzo ACHOUR",mis_en_cause:"Dorina HELIE-JOLY",ancien:["III-03"],ouverture_complete:"01/02/2026",seance:"03/02/2026",notification:"14/02/2026",decision:"Accompagnement pédagogique sur le poste d'Officiel Technique Score"},
+{numero:"IG-2026-001",etape:"Classé",recu:"08/02/2026",faits:"03/02/2026",mis_en_cause:"Gaetan FERRE",ancien:["VIII-02"]}
+];
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pd(s){var m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s||"");return m?new Date(m[3],m[2]-1,m[1]):null}
+function open(d){return d.etape!="Clos"&&d.etape!="Classé"}
+function next(d){
+  var r={"Examen":["Décision",d.recu,7],"Observations":["Fin des observations",d.info_mis_en_cause,5],"Décision notifiée":["Limite d'appel",d.niveau>1&&d.notification,5],"Appel":["Décision d'appel",d.appel,7]}[d.etape];
+  if(!r||!pd(r[1]))return null;var x=pd(r[1]);x.setDate(x.getDate()+r[2]);return{l:r[0],d:x}}
+function late(d){var n=next(d),t=new Date();t.setHours(0,0,0,0);return !!n&&n.d<t}
+var LAB={recu:"Reçu",faits:"Faits",info_mis_en_cause:"Faits notifiés",mesure_conservatoire:"Mesure conservatoire",ouverture_complete:"Procédure ouverte",seance:"Séance",notification:"Notification",appel:"Appel",poste_critique:"Poste critique",attenuantes:"Atténuantes",aggravantes:"Aggravantes",tres_aggravantes:"Très aggravantes",recidive:"Récidive",probatoire:"Probatoire",deport:"Déport",notes:"Notes"};
+function detail(d){return Object.keys(LAB).filter(function(k){return d[k]}).map(function(k){var v=d[k];return "<small>"+LAB[k]+" : "+esc(v===true?"oui":[].concat(v).join(", "))+"</small>"}).join("")}
+function render(){
+  var q=$("q").value.toLowerCase(),f=$("f").value;
+  $("rows").innerHTML=DOSSIERS.filter(function(d){return(!f||(f=="o")==open(d))&&JSON.stringify(d).toLowerCase().indexOf(q)>-1}).map(function(d){
+    var n=next(d);
+    return "<tr><td><b>"+esc(d.numero)+"</b><details><summary>Fiche</summary>"+detail(d)+"</details></td><td>"+esc(d.mis_en_cause)+"<small>Signalant : "+esc(d.signalant||"—")+"</small></td><td>"+(d.niveau?"Niveau "+esc(d.niveau):d.ancien?"Ancien règlement<small>"+esc(d.ancien.join(", "))+"</small>":"À qualifier")+"</td><td>"+esc(d.etape)+(n?'<small class="'+(late(d)?"late":"")+'">'+n.l+" : "+n.d.toLocaleDateString("fr-FR")+"</small>":"")+"</td><td>"+esc(d.decision||"—")+"</td></tr>"}).join("")||'<tr><td colspan="5">Aucun dossier.</td></tr>';
+}
+$("stats").innerHTML=[["Dossiers",DOSSIERS.length],["En cours",DOSSIERS.filter(open).length],["Échéances dépassées",DOSSIERS.filter(late).length]].map(function(s){return '<div class="box"><span class="big">'+s[1]+"</span>"+s[0]+"</div>"}).join("");
+$("q").oninput=$("f").onchange=render;
+$("tpl").onclick=function(){var b=this,t='{numero:"IG-2027-001",etape:"Examen",niveau:"",recu:"",faits:"",signalant:"",mis_en_cause:"",info_mis_en_cause:"",mesure_conservatoire:"",seance:"",notification:"",appel:"",decision:"",notes:""},';
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copié ✓"},function(){prompt("Copiez :",t)})};
+render();
+})();
+</script>
+<script src="footer.js"></script>
 </body>
 </html>

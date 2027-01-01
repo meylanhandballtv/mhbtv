@@ -5,7 +5,7 @@ const NOMBRE = 15; // nombre de directs passés repris de la chaîne (50 maximum
 // lien : YouTube (watch, youtu.be, shorts, live), fichier MP4 (H.264), ou lien mega.nz/file/...
 // duree : durée exacte "minutes:secondes" (les valeurs ci-dessous sont à corriger)
 const PROGRAMME = [
-   { titre: "2ème Tour Coupe Jacques battu 15G Excellence: Meylan vs Voiron", lien: "https://www.youtube.com/live/sZFHxay8POE?is=BnD3KvWEQ_BsLivq", duree: "1:21:22" },
+   { titre: "Générique chaîne MHBTV", lien: "https://youtu.be/rIToAUyL9Fo", duree: "1:36" },
 ];
 const PAUSE = 10; // secondes de mire entre deux vidéos
 

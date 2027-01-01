@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disponibilités de l’équipe | MHBTV</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dispo.css">
+</head>
+<body>
+<main>
+<nav><a href="index.html">Accueil</a><a href="disponibilites.html">Mes disponibilités</a><button id="sortie">Se déconnecter</button></nav>
+<h1>Disponibilités de l’équipe</h1>
+<p id="message" role="status"></p>
+<div id="contenu"></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="dispo-data.js"></script>
+<script src="dispo-commun.js"></script>
+<script>
+demarrer(async db => {
+  const dispos = await db.collection("dispos").get();
+  const rep = {};
+  dispos.forEach(d => rep[d.id] = d.data().reponses || {});
+  const liste = Object.entries(MEMBRES).map(([id, nom]) => ({ id, nom })).sort((a, b) => a.nom.localeCompare(b.nom));
+  const matchs = matchsAVenir();
+  if (!matchs.length) return message("Aucun match à venir pour le moment.");
+  const table = el("table"), tete = table.insertRow();
+  tete.append(el("th", "Membre"));
+  matchs.forEach(m => {
+    const th = el("th", m.equipe + " contre " + m.adversaire);
+    th.append(el("br"), el("small", dateFr(m)));
+    tete.append(th);
+  });
+  liste.forEach(p => {
+    const tr = table.insertRow();
+    tr.append(el("th", p.nom));
+    matchs.forEach(m => {
+      const r = rep[p.id]?.[m.id];
+      tr.append(el("td", CHOIX[r] || "Sans réponse", CHOIX[r] ? r : ""));
+    });
+  });
+  const total = table.insertRow();
+  total.append(el("th", "Présents"));
+  matchs.forEach(m => total.append(el("td", liste.filter(p => rep[p.id]?.[m.id] === "oui").length)));
+  const zone = el("div", null, "tableau");
+  zone.append(table);
+  document.getElementById("contenu").append(zone);
+});
+</script>
+<script src="garde.js"></script>
+</body>
+</html>

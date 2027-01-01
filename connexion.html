@@ -193,7 +193,11 @@ const COMPTES = [
   { identifiant: 'tim.tour',              motDePasse: 'MeylanTV26!',      pages: ['tableau', 'dco', 'presence'] },
 ];
 
-COMPTES.forEach(c => c.pages.push('dispo', 'equipe'));
+const ACCES_EQUIPE = ['xavier.fini'];   // identifiants autorisés
+COMPTES.forEach(c => {
+  c.pages.push('dispo');
+  if (ACCES_EQUIPE.includes(c.identifiant)) c.pages.push('equipe');
+});
 
 /* 3) Sécurité */
 const MAX_TENTATIVES   = 5;         // tentatives avant blocage

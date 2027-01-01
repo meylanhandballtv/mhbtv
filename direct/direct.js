@@ -11,7 +11,7 @@ const PAUSE = 10; // secondes de mire entre deux vidéos
 
 // ===== DIRECT YOUTUBE =====
 const URL_LIVE = 'https://script.google.com/macros/s/AKfycbyRJRt_4Ofg4WJUHHmyK06diuqqW4jA0pP4VNaSTLdSAndaKMxl6dCLbpne8tUOfAI/exec';    // adresse .../exec de l'application web Apps Script (live.gs)
-const LIVE_MANUEL = ''; // secours : colle ici le lien du direct pour forcer la bascule
+const LIVE_MANUEL = 'https://youtube.com/live/r5NE4mWM2QA'; // secours : colle ici le lien du direct pour forcer la bascule
 
 const $ = id => document.getElementById(id);
 const video = $('video');

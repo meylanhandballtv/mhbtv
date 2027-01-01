@@ -2,57 +2,62 @@
 <html lang="fr">
 <head>
 <script src="garde.js"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disponibilités de l’équipe | MHBTV</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disponibilités de l’équipe | Meylan Handball TV</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="dispo.css">
 </head>
 <body>
 <script src="nav.js"></script>
 <main class="page">
-<div class="dispo">
-<h1>Disponibilités de l’équipe</h1>
-<p id="message" role="status"></p>
-<div id="contenu"></div>
-</div>
+  <div class="restricted-banner"><b>🔒 Accès réservé</b> Page réservée aux personnes habilitées. Ne pas diffuser.</div>
+  <section class="hero-home" data-fond="ÉQUIPE">
+    <div class="hero-content">
+      <div class="live-badge">Espace membres</div>
+      <h1>Disponibilités<em>de l’équipe</em></h1>
+      <p>Les réponses de tous les membres, match par match.</p>
+    </div>
+  </section>
+  <div class="stats-bar" id="stats"></div>
+  <section class="section">
+    <h2 class="section-title">Réponses <span>des membres</span></h2>
+    <div class="section-line"></div>
+    <p id="message" role="status"></p>
+    <div id="contenu"></div>
+  </section>
 </main>
-<script src="footer.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="dispo-data.js"></script>
 <script src="dispo-commun.js"></script>
 <script>
 demarrer(async db => {
-  const dispos = await db.collection("dispos").get();
   const rep = {};
-  dispos.forEach(d => rep[d.id] = d.data().reponses || {});
-  const liste = Object.entries(MEMBRES).map(([id, nom]) => ({ id, nom })).sort((a, b) => a.nom.localeCompare(b.nom));
+  (await db.collection("dispos").get()).forEach(d => rep[d.id] = d.data().reponses || {});
+  const liste = Object.entries(MEMBRES).sort((a, b) => a[1].localeCompare(b[1]));
   const matchs = matchsAVenir();
+  stats([
+    [liste.length, "Membres"],
+    [matchs.length, "Matchs à venir"],
+    [liste.filter(([id]) => matchs.some(m => !rep[id]?.[m.id])).length, "Réponses incomplètes"]]);
   if (!matchs.length) return message("Aucun match à venir pour le moment.");
-  const table = el("table"), tete = table.insertRow();
-  tete.append(el("th", "Membre"));
-  matchs.forEach(m => {
-    const th = el("th", m.equipe + " contre " + m.adversaire);
-    th.append(el("br"), el("small", dateFr(m)));
-    tete.append(th);
-  });
-  liste.forEach(p => {
+  const table = tableau(["Membre", ...matchs.map(m => m.equipe + " contre " + m.adversaire + " · " + dateFr(m)), ]);
+  const badge = { oui: "badge vert", peutetre: "badge gold", non: "badge" };
+  for (const [id, nom] of liste) {
     const tr = table.insertRow();
-    tr.append(el("th", p.nom));
-    matchs.forEach(m => {
-      const r = rep[p.id]?.[m.id];
-      tr.append(el("td", CHOIX[r] || "Sans réponse", CHOIX[r] ? r : ""));
-    });
-  });
+    tr.append(el("td", nom));
+    for (const m of matchs) {
+      const r = rep[id]?.[m.id], td = el("td");
+      td.append(el("span", CHOIX[r] || "Sans réponse", badge[r] || "badge grey"));
+      tr.append(td);
+    }
+  }
   const total = table.insertRow();
-  total.append(el("th", "Présents"));
-  matchs.forEach(m => total.append(el("td", liste.filter(p => rep[p.id]?.[m.id] === "oui").length)));
-  const zone = el("div", null, "tableau");
-  zone.append(table);
-  document.getElementById("contenu").append(zone);
+  total.append(el("td", "Total présents"));
+  matchs.forEach(m => total.append(el("td", liste.filter(([id]) => rep[id]?.[m.id] === "oui").length)));
 });
 </script>
+<script src="footer.js"></script>
 </body>
 </html>

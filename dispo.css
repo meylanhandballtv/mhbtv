@@ -1,0 +1,14 @@
+.dispo{max-width:960px;margin:auto;padding:24px 16px;font:18px/1.4 "Barlow Condensed",sans-serif}
+.dispo h1{font:400 48px/1 "Bebas Neue",sans-serif;margin:0 0 8px;border-bottom:4px solid #E8001D;padding-bottom:8px}
+.dispo .match{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.dispo small{display:block;color:var(--muted)}
+.dispo .choix{display:flex;gap:6px}
+.dispo button{font:inherit;padding:8px 14px;border:1px solid var(--border);border-radius:6px;background:var(--darker);color:var(--text);cursor:pointer}
+.dispo button:focus-visible{outline:3px solid #e8b23a}
+.dispo button.oui[aria-pressed=true],.dispo td.oui{background:#3fa66b;color:#000}
+.dispo button.peutetre[aria-pressed=true],.dispo td.peutetre{background:#e8b23a;color:#000}
+.dispo button.non[aria-pressed=true],.dispo td.non{background:#E8001D;color:#fff}
+.dispo .tableau{overflow-x:auto}
+.dispo table{border-collapse:collapse;width:100%}
+.dispo th,.dispo td{border:1px solid var(--border);padding:8px 10px;text-align:center;white-space:nowrap}
+.dispo th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}

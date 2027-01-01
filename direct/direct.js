@@ -1,15 +1,21 @@
-// ===== LE PROGRAMME : dans l'ordre de diffusion, en boucle =====
+// ===== RÉGLAGE =====
+const NOMBRE = 15; // nombre de directs passés repris de la chaîne (50 maximum)
+
+// ===== PROGRAMME DE SECOURS : utilisé seulement si la chaîne ne répond pas =====
 // lien : YouTube (watch, youtu.be, shorts, live), fichier MP4 (H.264), ou lien mega.nz/file/...
 // duree : durée exacte "minutes:secondes" (les valeurs ci-dessous sont à corriger)
 const PROGRAMME = [
-    { titre: "2ème Tour Coupe Jacques battu 15G Excellence: Meylan vs Voiron", lien: "https://www.youtube.com/live/sZFHxay8POE?is=BnD3KvWEQ_BsLivq", duree: "1:21:22" },
+   { titre: "2ème Tour Coupe Jacques battu 15G Excellence: Meylan vs Voiron", lien: "https://www.youtube.com/live/sZFHxay8POE?is=BnD3KvWEQ_BsLivq", duree: "1:21:22" },
 ];
 const PAUSE = 10; // secondes de mire entre deux vidéos
 
+// ===== DIRECT YOUTUBE =====
+const URL_LIVE = '';    // adresse .../exec de l'application web Apps Script (live.gs)
+const LIVE_MANUEL = ''; // secours : colle ici le lien du direct pour forcer la bascule
+
 const $ = id => document.getElementById(id);
 const video = $('video');
-const liste = PROGRAMME.map(p => ({ ...p, s: p.duree.split(':').reduce((a, n) => a * 60 + +n, 0) }));
-const total = liste.reduce((a, p) => a + p.s + PAUSE, 0);
+let liste = [], total = 0, signature = '';
 const cache = new Map();
 let actuel = -1, erreur = false;
 
@@ -23,7 +29,7 @@ cadre.hidden = true;
 cadre.append(document.createElement('div'));
 $('carte').before(cadre);
 
-if (liste.some(p => idYT(p.lien))) {
+if (URL_LIVE || LIVE_MANUEL || liste.some(p => idYT(p.lien))) {
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player(cadre.firstChild, {
       width: '100%', height: '100%',
@@ -53,6 +59,61 @@ function synchroniserYT(id, t, pause) {
   if (etat === 2 || etat === 5 || etat === -1) yt.playVideo();
   return etat === 1;
 }
+
+// ── Direct de la chaîne ──
+let idDirect = idYT(LIVE_MANUEL) || '', directAffiche = '';
+
+async function verifierDirect() {
+  if (!URL_LIVE) return;
+  try {
+    const r = await (await fetch(`${URL_LIVE}?n=${NOMBRE}`, { signal: AbortSignal.timeout(20000) })).json();
+    if (!LIVE_MANUEL) idDirect = r.id || '';
+    programmer(r.videos || []);
+  }
+  catch (e) { console.warn('Vérification du direct impossible', e); } // on garde l'état précédent
+}
+
+function modeDirect(actif) {
+  document.querySelector('aside').hidden = actif;
+  document.querySelector('main').style.gridTemplateColumns = actif ? 'minmax(0,1fr)' : '';
+  $('barre').hidden = actif;
+}
+
+function afficherDirect() {
+  if (directAffiche !== idDirect) { // le programme s'interrompt
+    directAffiche = idDirect;
+    actuel = ytCharge = -1;
+    erreur = false;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    cadre.hidden = false;
+    modeDirect(true);
+    yt.loadVideoById(idDirect);
+    video.muted ? yt.mute() : yt.unMute();
+  }
+  const etat = yt.getPlayerState();
+  if (etat === 2 || etat === 5 || etat === -1) yt.playVideo();
+  $('carte').hidden = etat === 1 && !erreur;
+  $('carte-titre').textContent = 'En direct';
+  $('carte-texte').textContent = erreur ? 'Lecture impossible ici : regardez le direct sur notre chaîne YouTube.'
+    : 'Connexion à la retransmission…';
+  $('titre').textContent = yt.getVideoData()?.title || 'Retransmission en direct';
+  $('reste').textContent = 'Retransmission en cours';
+  $('horloge').textContent = heure(Date.now());
+}
+
+function programmer(prog) {
+  const nouvelle = prog.map(p => ({ ...p, s: p.duree.split(':').reduce((a, n) => a * 60 + +n, 0) }))
+    .filter(p => p.s > 0);
+  const cle = nouvelle.map(p => p.lien).join();
+  if (!nouvelle.length || cle === signature) return;
+  signature = cle;
+  liste = nouvelle;
+  total = liste.reduce((a, p) => a + p.s + PAUSE, 0);
+  actuel = -1; // le programme a changé : on recharge
+}
+programmer(PROGRAMME);
 
 // Même instant = même image chez tous les visiteurs (calé sur l'horloge)
 function antenne() {
@@ -107,6 +168,13 @@ function grille(i, t) {
 }
 
 function synchroniser() {
+  if (idDirect && ytPret) return afficherDirect();
+  if (directAffiche) { // fin du direct : retour au programme
+    directAffiche = '';
+    actuel = -1;
+    yt.stopVideo();
+    modeDirect(false);
+  }
   const { i, t } = antenne(), p = liste[i], suivant = liste[(i + 1) % liste.length];
   if (i !== actuel) { actuel = i; charger(i); grille(i, t); }
   const pause = t >= p.s;
@@ -141,5 +209,8 @@ $('plein').onclick = () => {
   else video.webkitEnterFullscreen?.(); // iPhone
 };
 
-synchroniser();
-setInterval(synchroniser, 500);
+setInterval(verifierDirect, 60000);
+verifierDirect().finally(() => { // on attend la liste de la chaîne avant de démarrer
+  synchroniser();
+  setInterval(synchroniser, 500);
+});

@@ -191,6 +191,10 @@ const COMPTES = [
   { identifiant: 'tim.tour',              motDePasse: 'MeylanTV26!',      pages: ['tableau', 'dco', 'presence'] },
 ];
 
+PAGES.dispo  = { fichier: 'disponibilites.html',        nom: 'Mes disponibilités', icone: '📅', desc: 'Répondre pour chaque match' };
+PAGES.equipe = { fichier: 'disponibilites-equipe.html', nom: 'Dispos de l’équipe', icone: '👥', desc: 'Réponses de tous les membres' };
+COMPTES.forEach(c => c.pages.push('dispo', 'equipe'));
+
 /* 3) Sécurité */
 const MAX_TENTATIVES   = 5;         // tentatives avant blocage
 const LOCKOUT_SECONDES = 5 * 60;    // durée du blocage (5 min)

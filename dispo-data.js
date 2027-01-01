@@ -26,7 +26,7 @@ const MATCHS = [
   { id: "m017", date: "2027-01-30", heure: "19:00", equipe: "18G1", adversaire: "HBC2E", lieu: "Buclos" },
   { id: "m018", date: "2027-01-30", heure: "21:00", equipe: "SF1", adversaire: "Voiron", lieu: "Buclos" },
   { id: "m019", date: "2027-01-31", heure: "14:00", equipe: "11F1", adversaire: "Bourgoin", lieu: "Buclos" },
-  { id: "m020", date: "2027-01-31", heure: "16:00", equipe: "15F1", adversaire: "HBC2E/GSMH", lieu: "Buclos" },
+  { id: "m020", date: "2027-01-31", heure: "16:00", equipe: "15F1", adversaire: "HBC2E/GSMH", lieu: "Buclos" }
 ];
 // 3) Membres : identifiant de connexion.html -> nom affiché
 const MEMBRES = {

@@ -182,18 +182,25 @@ const PAGES = {
         • avec 2+ pages, une barre de navigation en bas de l'écran permet de passer de l'une à l'autre
       Pour ajouter un compte : copier une ligne et changer identifiant, motDePasse et pages.        */
 const COMPTES = [
-  { identifiant: 'xavier.fini',           motDePasse: 'MHBTV2026@',       pages: ['dco', 'pv', 'presence', 'tableau'] },   // 3 pages
-  { identifiant: 'cg.admin',              motDePasse: 'CG@Mhbtv26!',      pages: ['tableau', 'pv', 'dco', 'presence'] },          // 2 pages
-  { identifiant: 'icr.admin',             motDePasse: 'MhbtvICR2025!',    pages: ['dco'] },                    // 1 page
-  { identifiant: 'responsable',           motDePasse: 'Coord@MHBTV26',    pages: ['tableau', 'presence'] },               // 1 page
-  { identifiant: 'marie.dalzotto',        motDePasse: 'MHBTV-CG2026@',    pages: ['tableau', 'dco', 'presence'] },
-  { identifiant: 'emmanuel.alvesdemoura', motDePasse: 'MhbtvCoord#26',    pages: ['tableau', 'dco', 'presence'] },
-  { identifiant: 'nicolas.marin',         motDePasse: 'Coord-MHBTV2026*', pages: ['tableau', 'dco', 'presence'] },
-  { identifiant: 'enzo.achour',           motDePasse: 'Mhbtv-Retrans26!', pages: ['tableau', 'dco', 'presence'] },
-  { identifiant: 'tim.tour',              motDePasse: 'MeylanTV26!',      pages: ['tableau', 'dco', 'presence'] },
+  { identifiant: 'cg.admin',              motDePasse: 'CG@Mhbtv26!',      pages: ['tableau', 'pv', 'dco', 'presence'] },    
+  { identifiant: 'icr.admin',             motDePasse: 'MhbtvICR2025!',    pages: ['dco'] },              
+  { identifiant: 'xavier.fini',           motDePasse: 'MHBTV2026@',       pages: ['dco', 'pv', 'tableau'] },  
+  { identifiant: 'marie.dalzotto',        motDePasse: 'MHBTV-CG2026@',    pages: ['tableau', 'dco'] },
+  { identifiant: 'emmanuel.alvesdemoura', motDePasse: 'MhbtvCoord#26',    pages: ['tableau', 'dco'] },
+  { identifiant: 'nicolas.marin',         motDePasse: 'Coord-MHBTV2026*', pages: ['tableau', 'dco'] },
+  { identifiant: 'nabil.sabah',           motDePasse: 'MHBTV_7Kp!29Xq',   pages: ['dco'] },
+  { identifiant: 'enzo.achour',           motDePasse: 'Mhbtv-Retrans26!', pages: ['tableau', 'dco'] },
+  { identifiant: 'tanguy.viallon',        motDePasse: 'MHBTV_4Vn#82Ls',   pages: [] },
+  { identifiant: 'elisa.kere',            motDePasse: 'MHBTV_9Rt@53Mw',   pages: [] },
+  { identifiant: 'tim.tour',              motDePasse: 'MeylanTV26!',      pages: [] },
+  { identifiant: 'kylian.tour',           motDePasse: 'MHBTV_2Yx!76Bd',   pages: [] },
+  { identifiant: 'lancelot.combat',       motDePasse: 'MHBTV_8Qa$41Nz',   pages: [] },
+  { identifiant: 'yoan.dussert',          motDePasse: 'MHBTV_5Jm%93Tk',   pages: [] },
+  { identifiant: 'younes.chiker',         motDePasse: 'MHBTV_3Wp&68Hr',   pages: [] },
+  { identifiant: 'ennio.arizzi',          motDePasse: 'MHBTV_6Fc*27Pv',   pages: [] },
 ];
 
-const ACCES_EQUIPE = ['xavier.fini'];   // identifiants autorisés
+const ACCES_EQUIPE = ['xavier.fini', 'marie.dalzotto'];   // identifiants autorisés
 COMPTES.forEach(c => {
   c.pages.push('dispo');
   if (ACCES_EQUIPE.includes(c.identifiant)) c.pages.push('equipe');

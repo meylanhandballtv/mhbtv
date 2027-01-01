@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes disponibilités | MHBTV</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dispo.css">
+</head>
+<body>
+<main>
+<nav><a href="index.html">Accueil</a><a href="disponibilites-equipe.html">Voir toute l’équipe</a><button id="sortie">Se déconnecter</button></nav>
+<h1>Mes disponibilités</h1>
+<p id="message" role="status"></p>
+<div id="contenu"></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="dispo-data.js"></script>
+<script src="dispo-commun.js"></script>
+<script>
+demarrer(async (db, uid) => {
+  const doc = db.collection("dispos").doc(uid);
+  const reponses = (await doc.get()).data()?.reponses || {};
+  const zone = document.getElementById("contenu");
+  const matchs = matchsAVenir();
+  if (!matchs.length) return message("Aucun match à venir pour le moment.");
+  for (const m of matchs) {
+    const bloc = el("section", null, "match"), info = el("div"), choix = el("div", null, "choix");
+    info.append(el("strong", m.equipe + " contre " + m.adversaire), el("small", dateFr(m) + ", " + m.lieu));
+    for (const [cle, libelle] of Object.entries(CHOIX)) {
+      const b = el("button", libelle, cle);
+      b.setAttribute("aria-pressed", reponses[m.id] === cle);
+      b.onclick = async () => {
+        message("Enregistrement…");
+        try {
+          await doc.set({ reponses: { [m.id]: cle } }, { merge: true });
+          choix.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+          message("Réponse enregistrée.");
+        } catch (e) { message("Réponse non enregistrée. Réessayez."); }
+      };
+      choix.append(b);
+    }
+    bloc.append(info, choix);
+    zone.append(bloc);
+  }
+});
+</script>
+<script src="garde.js"></script>
+</body>
+</html>

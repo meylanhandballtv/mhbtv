@@ -38,7 +38,7 @@ const MEMBRES = {
   "enzo.achour": "Enzo Achour",
   "tanguy.viallon": "Tanguy Viallon",
   "elisa.kere": "Elisa Kere",
-  "tim.tour": "Tim Tour"
+  "tim.tour": "Tim Tour",
   "kylian.tour": "Kylian Tour",
   "lancelot.combat": "Lancelot Combat",
   "yoan.dussert": "Yoan Dussert",
